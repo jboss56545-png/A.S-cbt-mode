@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#060B19" />
+  <title>Super Admin | ASVIRO CBT MODE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/design-system.css" />
+</head>
+<body class="dashboard-body">
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-badge">A</span>
+        <div>
+          <span class="brand-title">ASVIRO <span class="text-cyan">ADMIN</span></span>
+          <span class="brand-sub">Platform Control</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Super Admin Navigation">
+        <button type="button" class="nav-item active" data-view="overview">📊 Platform Overview</button>
+        <button type="button" class="nav-item" data-view="institutes">🏛️ Institutes & Licenses</button>
+        <button type="button" class="nav-item" data-view="audit">🛡️ Audit Logs & Health</button>
+        <button type="button" class="nav-item" data-view="settings">⚙️ Platform Settings</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <span class="avatar-circle">SA</span>
+          <div class="user-chip-info">
+            <strong id="admin-name-display">Super Admin</strong>
+            <span class="text-cyan small-text">Root Access</span>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="page-heading">Platform Overview</h1>
+          <span class="badge badge-cyan">Multi-Tenant Control Plane</span>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="open-create-institute-btn" class="btn btn-primary btn-sm">+ New Institute</button>
+          <button type="button" id="mobile-logout-btn" class="btn btn-ghost btn-sm show-mobile-only">Exit</button>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- VIEW 1: OVERVIEW -->
+        <section id="view-overview" class="dashboard-view">
+          <div class="kpi-grid">
+            <div class="glass-card kpi-card">
+              <span class="kpi-label">Total Institutes</span>
+              <strong class="kpi-value" id="kpi-institutes">0</strong>
+              <span class="kpi-sub text-cyan" id="kpi-active-institutes">0 Active</span>
+            </div>
+            <div class="glass-card kpi-card">
+              <span class="kpi-label">Registered Students</span>
+              <strong class="kpi-value" id="kpi-students">0</strong>
+              <span class="kpi-sub text-muted" id="kpi-capacity">0 Total Seat Capacity</span>
+            </div>
+            <div class="glass-card kpi-card">
+              <span class="kpi-label">Registered Teachers</span>
+              <strong class="kpi-value" id="kpi-teachers">0</strong>
+              <span class="kpi-sub text-muted">Across all tenants</span>
+            </div>
+            <div class="glass-card kpi-card">
+              <span class="kpi-label">Pilot Stack Health</span>
+              <strong class="kpi-value text-green" id="kpi-health">Healthy</strong>
+              <span class="kpi-sub text-muted">Spark + Pages + Worker</span>
+            </div>
+          </div>
+
+          <div class="glass-card mt-lg">
+            <div class="card-header-row">
+              <div>
+                <h3>Active & Recent Institutes</h3>
+                <p class="text-muted small-text">Quickly inspect exam licenses, seat usage, and tenant status.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-goto-view="institutes">Manage All →</button>
+            </div>
+            <div id="overview-institutes-list" class="responsive-list">
+              <div class="skeleton-box"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: INSTITUTES -->
+        <section id="view-institutes" class="dashboard-view hidden">
+          <div class="filter-bar glass-card">
+            <input type="search" id="institute-search" class="input-field" placeholder="Search institute by name, code, or owner email..." />
+            <select id="institute-status-filter" class="input-field select-compact">
+              <option value="all">All Statuses</option>
+              <option value="active">Active</option>
+              <option value="suspended">Suspended</option>
+              <option value="archived">Archived</option>
+            </select>
+          </div>
+          <div id="institutes-management-list" class="cards-grid mt-md"></div>
+        </section>
+
+        <!-- VIEW 3: AUDIT LOGS & HEALTH -->
+        <section id="view-audit" class="dashboard-view hidden">
+          <div class="glass-card">
+            <div class="card-header-row">
+              <div>
+                <h3>Security & Provisioning Audit Trail</h3>
+                <p class="text-muted small-text">Immutable log of institute creation, role provisioning, and status changes.</p>
+              </div>
+              <button type="button" id="refresh-audit-btn" class="btn btn-secondary btn-sm">Refresh</button>
+            </div>
+            <div id="audit-logs-list" class="responsive-list mt-md"></div>
+          </div>
+
+          <div class="glass-card mt-lg">
+            <h3>Free-Tier Quota & Capacity Monitor</h3>
+            <div class="quota-grid mt-md">
+              <div class="quota-item">
+                <strong>Firestore Spark Plan</strong>
+                <p class="text-muted small-text">Limit: 50,000 reads/day • 20,000 writes/day • 1 GiB storage. Monitor usage in Firebase Console → Usage.</p>
+              </div>
+              <div class="quota-item">
+                <strong>Cloudflare Workers Free</strong>
+                <p class="text-muted small-text">Limit: 100,000 requests/day • 10ms CPU/request. Used for attempt start, server scoring & provisioning.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: PLATFORM SETTINGS -->
+        <section id="view-settings" class="dashboard-view hidden">
+          <div class="glass-card">
+            <h3>Global Platform Controls</h3>
+            <form id="platform-settings-form" class="stack-form mt-md">
+              <label class="checkbox-row">
+                <input type="checkbox" id="setting-maintenance" />
+                <span>Enable Maintenance Mode (Blocks new test starts across all institutes)</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="setting-ai-enabled" />
+                <span>Enable Future AI Extension Endpoints (Requires Worker AI API keys)</span>
+              </label>
+              <button type="submit" class="btn btn-primary">Save Platform Settings</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="bottom-nav-item active" data-view="overview">📊<span>Overview</span></button>
+    <button type="button" class="bottom-nav-item" data-view="institutes">🏛️<span>Institutes</span></button>
+    <button type="button" class="bottom-nav-item" data-view="audit">🛡️<span>Audit</span></button>
+    <button type="button" class="bottom-nav-item" data-view="settings">⚙️<span>Settings</span></button>
+  </nav>
+
+  <!-- CREATE / EDIT INSTITUTE MODAL -->
+  <div id="institute-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box glass-card modal-lg">
+      <div class="modal-header">
+        <h3 id="institute-modal-title">Create New Institute</h3>
+        <button type="button" class="icon-close" id="close-institute-modal">✕</button>
+      </div>
+      <form id="institute-form" class="stack-form">
+        <input type="hidden" id="inst-id" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="inst-name">Institute Name *</label>
+            <input type="text" id="inst-name" class="input-field" placeholder="e.g., Ambition Tutorials" required />
+          </div>
+          <div class="form-group">
+            <label for="inst-code">Short Code *</label>
+            <input type="text" id="inst-code" class="input-field uppercase-input" placeholder="e.g., AMBITION" maxlength="12" required />
+          </div>
+        </div>
+
+        <div class="grid-2" id="owner-provision-fields">
+          <div class="form-group">
+            <label for="inst-owner-name">Institute Owner Name *</label>
+            <input type="text" id="inst-owner-name" class="input-field" placeholder="Director Full Name" required />
+          </div>
+          <div class="form-group">
+            <label for="inst-owner-email">Owner Email *</label>
+            <input type="email" id="inst-owner-email" class="input-field" placeholder="owner@institute.com" required />
+          </div>
+        </div>
+        <div class="form-group" id="owner-password-field">
+          <label for="inst-owner-password">Initial Owner Password (min 8 chars) *</label>
+          <input type="password" id="inst-owner-password" class="input-field" placeholder="Temporary password for owner" minlength="8" />
+        </div>
+
+        <div class="form-group">
+          <label>Enabled Examination Categories *</label>
+          <div class="checkbox-group-row">
+            <label class="pill-check"><input type="checkbox" name="enabledExams" value="CUET" checked /> CUET</label>
+            <label class="pill-check"><input type="checkbox" name="enabledExams" value="NEET" /> NEET</label>
+            <label class="pill-check"><input type="checkbox" name="enabledExams" value="JEE" /> JEE Main</label>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="inst-max-students">Max Students</label>
+            <input type="number" id="inst-max-students" class="input-field" value="100" min="10" max="5000" required />
+          </div>
+          <div class="form-group">
+            <label for="inst-max-teachers">Max Teachers</label>
+            <input type="number" id="inst-max-teachers" class="input-field" value="15" min="1" max="500" required />
+          </div>
+          <div class="form-group">
+            <label for="inst-plan">Plan / Billing</label>
+            <select id="inst-plan" class="input-field">
+              <option value="pilot_free">Pilot (Manual)</option>
+              <option value="starter_100">Starter (100 Seats)</option>
+              <option value="growth_300">Growth (300 Seats)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="inst-logo">Logo URL (Optional)</label>
+            <input type="url" id="inst-logo" class="input-field" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <label for="inst-accent">Brand Accent Color</label>
+            <input type="color" id="inst-accent" class="input-field color-input" value="#06B6D4" />
+          </div>
+        </div>
+
+        <button type="submit" id="save-institute-btn" class="btn btn-primary btn-block">Save & Provision Institute</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/admin-app.js"></script>
+</body>
+</html>
