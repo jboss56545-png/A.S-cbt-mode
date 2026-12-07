@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#060B19" />
+  <title>Student Portal | ASVIRO CBT MODE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/design-system.css" />
+</head>
+<body class="dashboard-body">
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-badge" id="inst-logo-badge">S</span>
+        <div>
+          <span class="brand-title" id="inst-brand-name">Student Portal</span>
+          <span class="brand-sub">ASVIRO CBT Engine</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Student Navigation">
+        <button type="button" class="nav-item active" data-view="tests">🎯 Assigned Tests</button>
+        <button type="button" class="nav-item" data-view="analytics">📊 Performance Analytics</button>
+        <button type="button" class="nav-item" data-view="history">📜 Test History & Review</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <span class="avatar-circle">ST</span>
+          <div class="user-chip-info">
+            <strong id="student-name-display">Student</strong>
+            <span class="text-cyan small-text" id="student-batch-display">Candidate</span>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="page-heading">Assigned Tests</h1>
+          <!-- Dynamically populated ONLY with institute's enabled exams -->
+          <div id="student-exam-switcher" class="exam-switcher-pills" role="group" aria-label="Select Exam Category"></div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="mobile-logout-btn" class="btn btn-ghost btn-sm show-mobile-only">Exit</button>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- VIEW 1: ASSIGNED TESTS -->
+        <section id="view-tests" class="dashboard-view">
+          <div id="active-attempt-banner" class="glass-card alert-banner hidden">
+            <div>
+              <strong>⚡ Examination In Progress!</strong>
+              <p class="small-text" id="active-attempt-text">You have an unfinished attempt ready to resume.</p>
+            </div>
+            <a href="#" id="resume-attempt-link" class="btn btn-primary btn-sm">Resume Exam</a>
+          </div>
+
+          <div id="student-tests-list" class="cards-grid"></div>
+        </section>
+
+        <!-- VIEW 2: SEPARATED EXAM ANALYTICS -->
+        <section id="view-analytics" class="dashboard-view hidden">
+          <div class="kpi-grid">
+            <div class="glass-card kpi-card">
+              <span class="kpi-label">Tests Attempted (<span class="active-exam-label">CUET</span>)</span>
+              <strong class="kpi-value" id="ana-tests-count">0</strong>
+              <span class="kpi-sub text-muted" id="ana-available-count">0 Assigned</span>
+            </div>
+            <div class="glass-card kpi-card">
+              <span class="kpi-label">Average Score %</span>
+              <strong class="kpi-value text-cyan" id="ana-avg-score">0%</strong>
+              <span class="kpi-sub text-muted">Verified server marks</span>
+            </div>
+            <div class="glass-card kpi-card">
+              <span class="kpi-label">Overall Accuracy</span>
+              <strong class="kpi-value text-green" id="ana-accuracy">0%</strong>
+              <span class="kpi-sub text-muted">Correct / Attempted</span>
+            </div>
+            <div class="glass-card kpi-card">
+              <span class="kpi-label">Focus Topic</span>
+              <strong class="kpi-value small-kpi" id="ana-top-weak">Not enough data</strong>
+              <span class="kpi-sub text-warning">Priority revision area</span>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-lg">
+            <div class="glass-card">
+              <h3>Score Trend (<span class="active-exam-label">CUET</span>)</h3>
+              <p class="text-muted small-text">Chronological percentage progression across completed tests.</p>
+              <div id="score-trend-chart" class="chart-container mt-md"></div>
+            </div>
+
+            <div class="glass-card">
+              <h3>Subject-Wise Accuracy</h3>
+              <p class="text-muted small-text">Accumulated accuracy across subjects in this exam category.</p>
+              <div id="subject-breakdown-list" class="stack-bars mt-md"></div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-lg">
+            <div class="glass-card">
+              <h3 class="text-green">Strong Topics (≥ 75% Accuracy)</h3>
+              <div id="strong-topics-list" class="topic-pill-wrap mt-md"></div>
+            </div>
+            <div class="glass-card">
+              <h3 class="text-warning">Weak Topics (&lt; 60% Accuracy)</h3>
+              <div id="weak-topics-list" class="topic-pill-wrap mt-md"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: HISTORY & DETAILED RESULT ANALYSIS -->
+        <section id="view-history" class="dashboard-view hidden">
+          <div id="student-history-list" class="responsive-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="bottom-nav-item active" data-view="tests">🎯<span>Tests</span></button>
+    <button type="button" class="bottom-nav-item" data-view="analytics">📊<span>Analytics</span></button>
+    <button type="button" class="bottom-nav-item" data-view="history">📜<span>History</span></button>
+  </nav>
+
+  <!-- RESULT ANALYSIS MODAL -->
+  <div id="result-detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box glass-card modal-lg">
+      <div class="modal-header">
+        <h3 id="res-modal-title">Test Result Analysis</h3>
+        <button type="button" class="icon-close" id="close-result-modal">✕</button>
+      </div>
+      <div id="res-modal-body" class="stack-form"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/student-app.js"></script>
+</body>
+</html>
