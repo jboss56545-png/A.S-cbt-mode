@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#060B19" />
+  <title>Institute Dashboard | ASVIRO CBT MODE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/design-system.css" />
+</head>
+<body class="dashboard-body">
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand" id="white-label-brand">
+        <span class="brand-badge" id="inst-logo-badge">I</span>
+        <div>
+          <span class="brand-title" id="inst-brand-name">Loading Institute...</span>
+          <span class="brand-sub">Powered by ASVIRO CBT</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Institute Navigation">
+        <button type="button" class="nav-item active" data-view="overview">📊 Institute Overview</button>
+        <button type="button" class="nav-item" data-view="batches">📚 Batches</button>
+        <button type="button" class="nav-item" data-view="users">👥 Teachers & Students</button>
+        <button type="button" class="nav-item" data-view="codes">🎟️ Access Codes</button>
+        <button type="button" class="nav-item" data-view="branding">🎨 Branding & Profile</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <span class="avatar-circle">OW</span>
+          <div class="user-chip-info">
+            <strong id="owner-name-display">Owner</strong>
+            <span class="text-cyan small-text">Institute Admin</span>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="page-heading">Institute Overview</h1>
+          <div id="enabled-exams-badges" class="badge-row"></div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="mobile-logout-btn" class="btn btn-ghost btn-sm show-mobile-only">Exit</button>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- OVERVIEW -->
+        <section id="view-overview" class="dashboard-view">
+          <div class="kpi-grid">
+            <div class="glass-card kpi-card">
+              <span class="kpi-label">Students Enrolled</span>
+              <strong class="kpi-value" id="kpi-student-usage">0 / 0</strong>
+              <span class="kpi-sub text-cyan" id="kpi-student-remaining">Seats available</span>
+            </div>
+            <div class="glass-card kpi-card">
+              <span class="kpi-label">Faculty / Teachers</span>
+              <strong class="kpi-value" id="kpi-teacher-usage">0 / 0</strong>
+              <span class="kpi-sub text-muted">Active educators</span>
+            </div>
+            <div class="glass-card kpi-card">
+              <span class="kpi-label">Active Batches</span>
+              <strong class="kpi-value" id="kpi-batch-count">0</strong>
+              <span class="kpi-sub text-muted">Exam cohorts</span>
+            </div>
+            <div class="glass-card kpi-card">
+              <span class="kpi-label">Published Tests</span>
+              <strong class="kpi-value" id="kpi-test-count">0</strong>
+              <span class="kpi-sub text-muted">Across enabled exams</span>
+            </div>
+          </div>
+
+          <div class="glass-card mt-lg">
+            <h3>Recent Student Test Submissions</h3>
+            <p class="text-muted small-text">Latest verified results across your institute's enabled examinations.</p>
+            <div id="institute-recent-results" class="responsive-list mt-md"></div>
+          </div>
+        </section>
+
+        <!-- BATCHES -->
+        <section id="view-batches" class="dashboard-view hidden">
+          <div class="glass-card">
+            <h3>Create New Batch</h3>
+            <form id="create-batch-form" class="inline-form-grid mt-md">
+              <input type="text" id="batch-name" class="input-field" placeholder="Batch Name (e.g., CUET Target 2026)" required />
+              <select id="batch-exam-type" class="input-field" required></select>
+              <button type="submit" class="btn btn-primary">Create Batch</button>
+            </form>
+          </div>
+          <div id="batches-list" class="cards-grid mt-lg"></div>
+        </section>
+
+        <!-- TEACHERS & STUDENTS -->
+        <section id="view-users" class="dashboard-view hidden">
+          <div class="glass-card">
+            <h3>Direct User Provisioning</h3>
+            <p class="text-muted small-text">Create a Teacher or Student account immediately, or assign them to a batch.</p>
+            <form id="provision-member-form" class="grid-2 mt-md">
+              <input type="text" id="member-name" class="input-field" placeholder="Full Name" required />
+              <input type="email" id="member-email" class="input-field" placeholder="Email Address" required />
+              <input type="password" id="member-password" class="input-field" placeholder="Temporary Password (min 8 chars)" minlength="8" required />
+              <select id="member-role" class="input-field">
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+              </select>
+              <select id="member-batch" class="input-field">
+                <option value="">Select Batch (Optional)</option>
+              </select>
+              <button type="submit" id="provision-member-btn" class="btn btn-primary">Add Member</button>
+            </form>
+          </div>
+
+          <div class="glass-card mt-lg">
+            <div class="card-header-row">
+              <h3>Institute Directory</h3>
+              <select id="directory-role-filter" class="input-field select-compact">
+                <option value="all">All Roles</option>
+                <option value="teacher">Teachers</option>
+                <option value="student">Students</option>
+              </select>
+            </div>
+            <div id="institute-members-list" class="responsive-list mt-md"></div>
+          </div>
+        </section>
+
+        <!-- ACCESS CODES -->
+        <section id="view-codes" class="dashboard-view hidden">
+          <div class="glass-card">
+            <h3>Generate Self-Registration Access Code</h3>
+            <p class="text-muted small-text">Share this code with students or teachers so they can sign up on the login page and auto-join your institute.</p>
+            <form id="create-code-form" class="grid-2 mt-md">
+              <select id="code-role" class="input-field">
+                <option value="student">Student Access Code</option>
+                <option value="teacher">Teacher Access Code</option>
+              </select>
+              <select id="code-batch" class="input-field">
+                <option value="">Default Batch (Optional)</option>
+              </select>
+              <input type="number" id="code-max-uses" class="input-field" value="50" min="1" max="500" placeholder="Max Uses" required />
+              <button type="submit" class="btn btn-primary">Generate Code</button>
+            </form>
+          </div>
+          <div id="access-codes-list" class="cards-grid mt-lg"></div>
+        </section>
+
+        <!-- BRANDING -->
+        <section id="view-branding" class="dashboard-view hidden">
+          <div class="glass-card">
+            <h3>White-Label Branding Settings</h3>
+            <form id="branding-form" class="stack-form mt-md">
+              <div class="form-group">
+                <label for="brand-input-name">Institute Display Name</label>
+                <input type="text" id="brand-input-name" class="input-field" required />
+              </div>
+              <div class="form-group">
+                <label for="brand-input-logo">Institute Logo Image URL</label>
+                <input type="url" id="brand-input-logo" class="input-field" placeholder="https://example.com/logo.png" />
+              </div>
+              <div class="form-group">
+                <label for="brand-input-accent">Accent Color</label>
+                <input type="color" id="brand-input-accent" class="input-field color-input" />
+              </div>
+              <button type="submit" class="btn btn-primary">Update Branding</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="bottom-nav-item active" data-view="overview">📊<span>Home</span></button>
+    <button type="button" class="bottom-nav-item" data-view="batches">📚<span>Batches</span></button>
+    <button type="button" class="bottom-nav-item" data-view="users">👥<span>Members</span></button>
+    <button type="button" class="bottom-nav-item" data-view="codes">🎟️<span>Codes</span></button>
+    <button type="button" class="bottom-nav-item" data-view="branding">🎨<span>Brand</span></button>
+  </nav>
+
+  <!-- ASSIGN BATCH MODAL -->
+  <div id="assign-batch-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box glass-card">
+      <div class="modal-header">
+        <h3>Assign User to Batch</h3>
+        <button type="button" class="icon-close" id="close-assign-modal">✕</button>
+      </div>
+      <form id="assign-batch-form" class="stack-form">
+        <input type="hidden" id="assign-user-uid" />
+        <p id="assign-user-label" class="text-cyan"></p>
+        <div class="form-group">
+          <label for="assign-batch-select">Select Batch</label>
+          <select id="assign-batch-select" class="input-field" required></select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Assign Batch</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/institute-app.js"></script>
+</body>
+</html>
