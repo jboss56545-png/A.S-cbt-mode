@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#060B19" />
+  <title>CBT Examination | ASVIRO CBT MODE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/design-system.css" />
+  <link rel="stylesheet" href="/assets/css/exam-engine.css" />
+</head>
+<body class="exam-body">
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- SCREEN 1: PRE-EXAM INSTRUCTIONS -->
+  <main id="instructions-screen" class="exam-instructions-wrap">
+    <div class="glass-card instructions-card">
+      <div class="inst-exam-header">
+        <span class="badge badge-cyan" id="instr-exam-badge">LOADING</span>
+        <span class="text-muted small-text" id="instr-institute-name">ASVIRO CBT MODE</span>
+      </div>
+      <h1 id="instr-test-title">Preparing Examination...</h1>
+      <p class="text-muted" id="instr-subject-line">Please read the instructions carefully before starting.</p>
+
+      <div class="exam-meta-grid">
+        <div class="meta-pill">
+          <span class="text-muted small-text">Duration</span>
+          <strong id="instr-duration">-- Mins</strong>
+        </div>
+        <div class="meta-pill">
+          <span class="text-muted small-text">Questions</span>
+          <strong id="instr-qcount">--</strong>
+        </div>
+        <div class="meta-pill">
+          <span class="text-muted small-text">Marking Scheme</span>
+          <strong id="instr-marking">+-- / ---</strong>
+        </div>
+      </div>
+
+      <div class="rules-box">
+        <h3>Candidate Instructions</h3>
+        <ul>
+          <li>The countdown timer is synchronized with the authoritative ASVIRO server clock.</li>
+          <li>Your responses are automatically saved to the cloud and buffered locally against brief network drops.</li>
+          <li>If you refresh the page, your session will recover automatically from your last saved state.</li>
+          <li>When the timer reaches <strong>00:00</strong>, the test will submit automatically.</li>
+        </ul>
+        <div class="legend-row">
+          <span><i class="q-dot answered"></i> Answered</span>
+          <span><i class="q-dot review"></i> Marked for Review</span>
+          <span><i class="q-dot unanswered"></i> Not Answered</span>
+        </div>
+      </div>
+
+      <label class="checkbox-row mt-md">
+        <input type="checkbox" id="accept-instructions-cb" />
+        <span>I have read and understood all examination instructions.</span>
+      </label>
+
+      <div class="instr-actions mt-md">
+        <a href="/student/index.html" class="btn btn-ghost">Back to Dashboard</a>
+        <button type="button" id="start-exam-btn" class="btn btn-primary btn-lg" disabled>Start Examination</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- SCREEN 2: ACTIVE CBT INTERFACE -->
+  <div id="active-exam-screen" class="cbt-shell hidden">
+    <header class="cbt-header">
+      <div class="cbt-title-group">
+        <span class="badge badge-cyan" id="cbt-exam-tag">EXAM</span>
+        <strong id="cbt-test-name" class="truncate-text">Test Title</strong>
+      </div>
+
+      <div class="cbt-status-group">
+        <span id="autosave-indicator" class="save-badge saved">● Saved</span>
+        <div class="timer-box" id="cbt-timer" aria-live="off">--:--</div>
+        <button type="button" id="toggle-palette-btn" class="btn btn-secondary btn-sm show-mobile-only" aria-label="Open Question Palette">
+          Grid
+        </button>
+      </div>
+    </header>
+
+    <div class="cbt-workspace">
+      <!-- QUESTION AREA -->
+      <section class="cbt-question-pane">
+        <div class="q-top-bar">
+          <span class="q-number-label" id="q-number-label">Question 1 of 1</span>
+          <div class="q-meta-tags">
+            <span class="badge" id="q-topic-tag">Topic</span>
+            <span class="badge badge-green" id="q-marks-tag">+4 / -1</span>
+          </div>
+        </div>
+
+        <div class="q-content-scroll">
+          <div id="q-text-display" class="q-stem">Loading question...</div>
+          <div id="q-image-wrap" class="q-image-wrap hidden">
+            <img id="q-image-el" src="" alt="Question Diagram" loading="lazy" />
+          </div>
+          <div id="q-options-list" class="options-stack" role="radiogroup" aria-label="Answer Options"></div>
+        </div>
+
+        <footer class="cbt-bottom-bar">
+          <div class="cbt-nav-left">
+            <button type="button" id="prev-q-btn" class="btn btn-secondary btn-sm">← Prev</button>
+            <button type="button" id="clear-resp-btn" class="btn btn-ghost btn-sm">Clear</button>
+            <button type="button" id="mark-review-btn" class="btn btn-warning-outline btn-sm">Mark Review</button>
+          </div>
+          <div class="cbt-nav-right">
+            <button type="button" id="next-q-btn" class="btn btn-primary btn-sm">Save & Next →</button>
+            <button type="button" id="open-submit-modal-btn" class="btn btn-success btn-sm">Submit Test</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- QUESTION PALETTE SIDEBAR / MOBILE DRAWER -->
+      <aside class="cbt-palette-pane" id="cbt-palette-pane">
+        <div class="palette-header">
+          <strong>Question Palette</strong>
+          <button type="button" id="close-palette-btn" class="icon-close show-mobile-only">✕</button>
+        </div>
+        <div class="palette-summary" id="palette-summary-counts">
+          <span class="text-green">Answered: <b id="count-answered">0</b></span>
+          <span class="text-warning">Review: <b id="count-review">0</b></span>
+          <span class="text-muted">Left: <b id="count-left">0</b></span>
+        </div>
+        <div id="question-palette-grid" class="palette-grid"></div>
+        <div class="palette-footer">
+          <button type="button" id="palette-submit-btn" class="btn btn-success btn-block">Final Submit</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div id="submit-confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box glass-card">
+      <div class="modal-header">
+        <h3>Confirm Test Submission</h3>
+        <button type="button" class="icon-close" id="close-submit-modal">✕</button>
+      </div>
+      <p class="text-muted">Once submitted, you cannot change your answers. Your score will be calculated immediately by the server.</p>
+      <div class="summary-confirm-box" id="submit-summary-stats"></div>
+      <div class="modal-actions-row mt-md">
+        <button type="button" id="cancel-submit-btn" class="btn btn-secondary">Continue Test</button>
+        <button type="button" id="confirm-submit-btn" class="btn btn-success">Yes, Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/exam-app.js"></script>
+</body>
+</html>
