@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#060B19" />
+  <title>Sign In | ASVIRO CBT MODE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/design-system.css" />
+</head>
+<body class="auth-body">
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <main class="auth-wrapper">
+    <div class="auth-card glass-card">
+      <div class="auth-header">
+        <a href="/index.html" class="brand-logo">
+          <span class="brand-badge">A</span>
+          <div>
+            <span class="brand-title">ASVIRO <span class="text-cyan">CBT MODE</span></span>
+            <span class="brand-sub">Secure Examination Portal</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" id="tab-login" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="tab-btn" id="tab-register" role="tab" aria-selected="false">Join via Code</button>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <form id="login-form" class="stack-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" class="input-field" placeholder="name@institute.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <div class="label-row">
+            <label for="login-password">Password</label>
+            <button type="button" id="forgot-password-btn" class="link-btn">Forgot password?</button>
+          </div>
+          <input type="password" id="login-password" class="input-field" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">Sign In to Portal</button>
+      </form>
+
+      <!-- ACCESS CODE REGISTRATION FORM -->
+      <form id="register-form" class="stack-form hidden" novalidate>
+        <div class="info-banner">
+          Enter the Institute Access Code provided by your Institute Owner or Administrator.
+        </div>
+        <div class="form-group">
+          <label for="reg-code">Institute Access Code</label>
+          <input type="text" id="reg-code" class="input-field uppercase-input" placeholder="e.g., AMB-CUET-2026" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" class="input-field" placeholder="Enter your full name" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" class="input-field" placeholder="student@example.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Create Password (min 8 chars)</label>
+          <input type="password" id="reg-password" class="input-field" placeholder="Minimum 8 characters" minlength="8" autocomplete="new-password" required />
+        </div>
+        <button type="submit" id="register-submit-btn" class="btn btn-primary btn-block">Create Account & Join</button>
+      </form>
+
+      <div class="auth-footer">
+        <button type="button" id="open-bootstrap-modal" class="link-btn text-muted small-text">
+          Initial Platform Owner Setup
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ONE-TIME SUPER ADMIN BOOTSTRAP MODAL -->
+  <div id="bootstrap-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bootstrap-title">
+    <div class="modal-box glass-card">
+      <div class="modal-header">
+        <h3 id="bootstrap-title">Initial Super Admin Provisioning</h3>
+        <button type="button" class="icon-close" id="close-bootstrap-modal" aria-label="Close">✕</button>
+      </div>
+      <p class="text-muted small-text">
+        This one-time setup provisions the central ASVIRO Super Admin account using the secret key configured in your Cloudflare Worker. Once provisioned, this endpoint locks permanently.
+      </p>
+      <form id="bootstrap-form" class="stack-form">
+        <div class="form-group">
+          <label for="boot-name">Super Admin Name</label>
+          <input type="text" id="boot-name" class="input-field" placeholder="ASVIRO Founder" required />
+        </div>
+        <div class="form-group">
+          <label for="boot-email">Super Admin Email</label>
+          <input type="email" id="boot-email" class="input-field" placeholder="admin@asviro.in" required />
+        </div>
+        <div class="form-group">
+          <label for="boot-password">Password (min 8 chars)</label>
+          <input type="password" id="boot-password" class="input-field" minlength="8" required />
+        </div>
+        <div class="form-group">
+          <label for="boot-secret">Cloudflare Worker Bootstrap Secret</label>
+          <input type="password" id="boot-secret" class="input-field" placeholder="Enter BOOTSTRAP_SECRET" required />
+        </div>
+        <button type="submit" id="boot-submit-btn" class="btn btn-primary btn-block">Provision Super Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      loginWithEmail,
+      registerWithEmail,
+      sendPasswordReset,
+      observeAuthState,
+      getRedirectPathForRole,
+      refreshSessionClaims
+    } from '/services/auth-service.js';
+    import { workerPost } from '/services/worker-api.js';
+    import { showToast, setButtonLoading } from '/components/ui-components.js';
+
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+
+    function switchTab(mode) {
+      const isReg = mode === 'register';
+      tabLogin.classList.toggle('active', !isReg);
+      tabRegister.classList.toggle('active', isReg);
+      loginForm.classList.toggle('hidden', isReg);
+      registerForm.classList.toggle('hidden', !isReg);
+    }
+
+    tabLogin.addEventListener('click', () => switchTab('login'));
+    tabRegister.addEventListener('click', () => switchTab('register'));
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'register') switchTab('register');
+    if (params.get('code')) {
+      switchTab('register');
+      document.getElementById('reg-code').value = params.get('code').toUpperCase();
+    }
+
+    let isProcessingAuth = false;
+
+    observeAuthState((user, profile) => {
+      if (user && profile && profile.role && !isProcessingAuth) {
+        window.location.href = getRedirectPathForRole(profile.role);
+      }
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      if (!email || !password) {
+        showToast('Please enter email and password.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('login-submit-btn');
+      setButtonLoading(btn, true, 'Signing in...');
+      isProcessingAuth = true;
+
+      try {
+        const { profile } = await loginWithEmail(email, password);
+        if (!profile || !profile.role) {
+          showToast('Account found, but no role assigned yet. Contact your institute.', 'warning');
+          isProcessingAuth = false;
+          setButtonLoading(btn, false, 'Sign In to Portal');
+          return;
+        }
+        if (profile.status === 'suspended') {
+          showToast('Your account is suspended. Contact your administrator.', 'error');
+          isProcessingAuth = false;
+          setButtonLoading(btn, false, 'Sign In to Portal');
+          return;
+        }
+        showToast('Login successful! Redirecting...', 'success');
+        window.location.href = getRedirectPathForRole(profile.role);
+      } catch (err) {
+        isProcessingAuth = false;
+        showToast(err.message || 'Login failed. Check credentials.', 'error');
+        setButtonLoading(btn, false, 'Sign In to Portal');
+      }
+    });
+
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('reg-code').value.trim().toUpperCase();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+
+      if (!code || !name || !email || password.length < 8) {
+        showToast('Fill all fields. Password must be at least 8 characters.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('register-submit-btn');
+      setButtonLoading(btn, true, 'Verifying Access Code...');
+      isProcessingAuth = true;
+
+      try {
+        await registerWithEmail(email, password, name);
+        const res = await workerPost('/api/redeem-invite', { code, name });
+        await refreshSessionClaims();
+        showToast(`Welcome to ${res.instituteName || 'ASVIRO'}! Redirecting...`, 'success');
+        window.location.href = getRedirectPathForRole(res.role);
+      } catch (err) {
+        isProcessingAuth = false;
+        showToast(err.message || 'Registration failed. Check your Access Code.', 'error');
+        setButtonLoading(btn, false, 'Create Account & Join');
+      }
+    });
+
+    document.getElementById('forgot-password-btn').addEventListener('click', async () => {
+      const email = document.getElementById('login-email').value.trim();
+      if (!email) {
+        showToast('Enter your email address above first.', 'warning');
+        return;
+      }
+      try {
+        await sendPasswordReset(email);
+        showToast('Password reset link sent to your email.', 'success');
+      } catch (err) {
+        showToast(err.message || 'Could not send reset email.', 'error');
+      }
+    });
+
+    // Bootstrap Modal Handlers
+    const bootModal = document.getElementById('bootstrap-modal');
+    document.getElementById('open-bootstrap-modal').addEventListener('click', () => {
+      bootModal.classList.remove('hidden');
+    });
+    document.getElementById('close-bootstrap-modal').addEventListener('click', () => {
+      bootModal.classList.add('hidden');
+    });
+
+    document.getElementById('bootstrap-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('boot-name').value.trim();
+      const email = document.getElementById('boot-email').value.trim();
+      const password = document.getElementById('boot-password').value;
+      const bootstrapSecret = document.getElementById('boot-secret').value.trim();
+
+      const btn = document.getElementById('boot-submit-btn');
+      setButtonLoading(btn, true, 'Provisioning Super Admin...');
+      isProcessingAuth = true;
+
+      try {
+        await registerWithEmail(email, password, name);
+        await workerPost('/api/bootstrap-super-admin', { name, bootstrapSecret });
+        await refreshSessionClaims();
+        showToast('Super Admin provisioned! Opening dashboard...', 'success');
+        window.location.href = '/admin/index.html';
+      } catch (err) {
+        isProcessingAuth = false;
+        showToast(err.message || 'Bootstrap failed.', 'error');
+        setButtonLoading(btn, false, 'Provision Super Admin');
+      }
+    });
+  </script>
+</body>
+</html>
