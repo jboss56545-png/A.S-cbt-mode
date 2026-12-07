@@ -1,0 +1,10 @@
+{
+"name": "ASVIRO CBT MODE",
+"short_name": "ASVIRO CBT",
+"description": "One Examination Platform. Every Institute. Every Exam.",
+"start_url": "/index.html",
+"display": "standalone",
+"background_color": "#060B19",
+"theme_color": "#060B19",
+"orientation": "portrait-primary"
+}
