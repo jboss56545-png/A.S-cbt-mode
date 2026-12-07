@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#060B19" />
+  <meta name="description" content="ASVIRO CBT MODE — One Examination Platform. Every Institute. Every Exam. Multi-tenant Computer-Based Test SaaS for CUET, NEET & JEE." />
+  <title>ASVIRO CBT MODE | Multi-Institute Examination SaaS</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/design-system.css" />
+</head>
+<body>
+  <header class="glass-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-logo" aria-label="ASVIRO CBT MODE Home">
+        <span class="brand-badge">A</span>
+        <div>
+          <span class="brand-title">ASVIRO <span class="text-cyan">CBT MODE</span></span>
+          <span class="brand-sub">Enterprise Assessment Cloud</span>
+        </div>
+      </a>
+      <nav class="header-actions" id="landing-nav">
+        <a href="#features" class="btn btn-ghost hide-mobile">Architecture</a>
+        <a href="#exams" class="btn btn-ghost hide-mobile">Exam Engine</a>
+        <a href="/login.html" class="btn btn-primary" id="header-auth-btn">Portal Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <div class="pill-badge">
+          <span class="status-dot active"></span>
+          Multi-Tenant SaaS • CUET • NEET • JEE Main
+        </div>
+        <h1 class="hero-title">
+          One Examination Platform.<br />
+          <span class="gradient-text">Every Institute. Every Exam.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Launch your institute's white-label Computer-Based Testing portal with strict tenant isolation, server-verified scoring, real-time recovery, and deep topic-level student analytics.
+        </p>
+        <div class="hero-cta-group">
+          <a href="/login.html" class="btn btn-primary btn-lg" id="hero-primary-btn">Access Your Dashboard</a>
+          <a href="/login.html?mode=register" class="btn btn-secondary btn-lg">Join with Access Code</a>
+        </div>
+
+        <div class="stats-strip glass-card">
+          <div class="stat-strip-item">
+            <span class="stat-strip-val text-cyan">100%</span>
+            <span class="stat-strip-label">Tenant Data Isolation</span>
+          </div>
+          <div class="stat-strip-item">
+            <span class="stat-strip-val">Server-Side</span>
+            <span class="stat-strip-label">Protected Answer Keys & Scoring</span>
+          </div>
+          <div class="stat-strip-item">
+            <span class="stat-strip-val text-cyan">Auto-Sync</span>
+            <span class="stat-strip-label">Refresh & Offline Attempt Recovery</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="exams" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <h2>Configurable Multi-Exam Engine</h2>
+          <p class="text-muted">One unified test engine powered by versioned examination rules—enabled independently per institute.</p>
+        </div>
+        <div class="grid-3">
+          <article class="glass-card feature-card">
+            <div class="icon-box blue">CUET</div>
+            <h3>CUET UG Pattern</h3>
+            <p class="text-muted">Domain subjects, General Test & Languages with +5 / -1 marking, section rules, and topic-level accuracy tracking.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <div class="icon-box cyan">NEET</div>
+            <h3>NEET UG Pattern</h3>
+            <p class="text-muted">Physics, Chemistry, Botany & Zoology (200 mins, 720 marks, +4 / -1) with NTA-style question palette & review flags.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <div class="icon-box indigo">JEE</div>
+            <h3>JEE Main Pattern</h3>
+            <p class="text-muted">Physics, Chemistry & Mathematics (180 mins, 300 marks, +4 / -1) with time-per-question telemetry and weak-topic diagnosis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <h2>Four Dedicated Role Workspaces</h2>
+          <p class="text-muted">Strict role-based access control enforced on both database rules and trusted backend endpoints.</p>
+        </div>
+        <div class="grid-2">
+          <div class="glass-card">
+            <h3>ASVIRO Super Admin</h3>
+            <p class="text-muted">Onboard institutes, toggle CUET/NEET/JEE licenses, enforce student & teacher quotas, inspect audit logs, and monitor platform health.</p>
+          </div>
+          <div class="glass-card">
+            <h3>Institute Owner</h3>
+            <p class="text-muted">Configure white-label logo & branding, manage batches, generate student/teacher access codes, and track institute-wide performance.</p>
+          </div>
+          <div class="glass-card">
+            <h3>Faculty & Teachers</h3>
+            <p class="text-muted">Author structured tests for assigned batches, store answer keys securely on the server, and review batch-level weak topics.</p>
+          </div>
+          <div class="glass-card">
+            <h3>Students</h3>
+            <p class="text-muted">Attempt distraction-free CBT exams on mobile or desktop with automatic saving, instant verified results, and separated exam analytics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="text-muted">© 2026 ASVIRO CBT MODE. Built for scalable multi-institute assessments.</p>
+      <a href="/login.html" class="text-cyan">Sign In →</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { observeAuthState, getRedirectPathForRole } from '/services/auth-service.js';
+
+    observeAuthState((user, profile) => {
+      if (user && profile && profile.role) {
+        const target = getRedirectPathForRole(profile.role);
+        const headerBtn = document.getElementById('header-auth-btn');
+        const heroBtn = document.getElementById('hero-primary-btn');
+        if (headerBtn) {
+          headerBtn.textContent = 'Open Dashboard';
+          headerBtn.href = target;
+        }
+        if (heroBtn) {
+          heroBtn.textContent = 'Continue to Dashboard';
+          heroBtn.href = target;
+        }
+      }
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
