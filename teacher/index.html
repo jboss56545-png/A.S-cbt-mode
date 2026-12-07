@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#060B19" />
+  <title>Faculty Workspace | ASVIRO CBT MODE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/design-system.css" />
+</head>
+<body class="dashboard-body">
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-badge" id="inst-logo-badge">T</span>
+        <div>
+          <span class="brand-title" id="inst-brand-name">Faculty Portal</span>
+          <span class="brand-sub">ASVIRO CBT Engine</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Teacher Navigation">
+        <button type="button" class="nav-item active" data-view="tests">📝 My Tests</button>
+        <button type="button" class="nav-item" data-view="create-test">➕ Create New Test</button>
+        <button type="button" class="nav-item" data-view="results">📈 Student Results</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <span class="avatar-circle">TC</span>
+          <div class="user-chip-info">
+            <strong id="teacher-name-display">Teacher</strong>
+            <span class="text-cyan small-text">Educator</span>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="page-heading">My Tests & Assessments</h1>
+          <div id="enabled-exams-badges" class="badge-row"></div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-primary btn-sm" data-goto-view="create-test">+ Create Test</button>
+          <button type="button" id="mobile-logout-btn" class="btn btn-ghost btn-sm show-mobile-only">Exit</button>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- MY TESTS -->
+        <section id="view-tests" class="dashboard-view">
+          <div id="teacher-tests-list" class="cards-grid"></div>
+        </section>
+
+        <!-- CREATE TEST & PROTECTED ANSWER KEY -->
+        <section id="view-create-test" class="dashboard-view hidden">
+          <div class="glass-card">
+            <h3>Step 1: Examination Configuration</h3>
+            <p class="text-muted small-text">Only examination categories licensed to your institute are available below.</p>
+
+            <form id="create-test-form" class="stack-form mt-md">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="test-exam-type">Examination Category *</label>
+                  <select id="test-exam-type" class="input-field" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="test-subject">Subject / Paper *</label>
+                  <select id="test-subject" class="input-field" required></select>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="test-title">Test Title *</label>
+                  <input type="text" id="test-title" class="input-field" placeholder="e.g., CUET Physics Mock Test #1" required />
+                </div>
+                <div class="form-group">
+                  <label for="test-batch">Assign to Batch *</label>
+                  <select id="test-batch" class="input-field" required></select>
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="test-duration">Duration (Minutes)</label>
+                  <input type="number" id="test-duration" class="input-field" value="45" min="5" max="240" required />
+                </div>
+                <div class="form-group">
+                  <label for="test-pos-marks">Marks per Correct</label>
+                  <input type="number" id="test-pos-marks" class="input-field" value="5" step="0.5" min="1" required />
+                </div>
+                <div class="form-group">
+                  <label for="test-neg-marks">Negative Marks (Penalty)</label>
+                  <input type="number" id="test-neg-marks" class="input-field" value="1" step="0.25" min="0" required />
+                </div>
+              </div>
+
+              <div class="checkbox-group-row">
+                <label class="pill-check"><input type="checkbox" id="test-shuffle-q" /> Randomize Question Order</label>
+                <label class="pill-check"><input type="checkbox" id="test-shuffle-opt" /> Randomize Options</label>
+              </div>
+
+              <hr class="divider" />
+
+              <div class="card-header-row">
+                <div>
+                  <h3>Step 2: Questions & Protected Answer Key</h3>
+                  <p class="text-muted small-text">Correct answers are stored in a locked server collection—students can never inspect them in browser code.</p>
+                </div>
+                <button type="button" id="add-question-btn" class="btn btn-secondary btn-sm">+ Add Question</button>
+              </div>
+
+              <div id="questions-builder-container" class="stack-form"></div>
+
+              <button type="submit" id="publish-test-btn" class="btn btn-primary btn-lg btn-block">
+                Publish Test & Lock Answer Key
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- STUDENT RESULTS & FEEDBACK -->
+        <section id="view-results" class="dashboard-view hidden">
+          <div class="glass-card">
+            <h3>Verified Student Submissions</h3>
+            <p class="text-muted small-text">All marks shown below were computed on the server using protected answer keys.</p>
+            <div id="teacher-results-list" class="responsive-list mt-md"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="bottom-nav-item active" data-view="tests">📝<span>Tests</span></button>
+    <button type="button" class="bottom-nav-item" data-view="create-test">➕<span>Create</span></button>
+    <button type="button" class="bottom-nav-item" data-view="results">📈<span>Results</span></button>
+  </nav>
+
+  <script type="module" src="/js/teacher-app.js"></script>
+</body>
+</html>
