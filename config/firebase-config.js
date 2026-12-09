@@ -6,10 +6,6 @@ import {
   persistentMultipleTabManager
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-/**
- * ASVIRO CBT MODE — Production Configuration
- * Connected to Firebase Project ('as-cbt') & Live Cloudflare Worker
- */
 export const FIREBASE_WEB_CONFIG = {
   apiKey: 'AIzaSyCC0NeAmO-LG2EKpP5LEdhTM2H-k4CkRec',
   authDomain: 'as-cbt.firebaseapp.com',
@@ -32,7 +28,6 @@ export const isFirebaseConfigured = () => {
 const app = initializeApp(FIREBASE_WEB_CONFIG);
 export const auth = getAuth(app);
 
-// Multi-tab IndexedDB persistence reduces duplicate Firestore reads on mobile & desktop
 export const db = initializeFirestore(app, {
   localCache: persistentLocalCache({
     tabManager: persistentMultipleTabManager()
