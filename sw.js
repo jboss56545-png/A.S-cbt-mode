@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asviro-cbt-v3';
+const CACHE_VERSION = 'asviro-cbt-purge-v4';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -6,12 +6,11 @@ self.addEventListener('install', () => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+    caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
   );
   self.clients.claim();
 });
 
-self.addEventListener('fetch', (event) => {
-  // Always bypass cache so latest GitHub/Pages updates load immediately
-  return;
+self.addEventListener('fetch', () => {
+  // Always pass requests directly to the network
 });
