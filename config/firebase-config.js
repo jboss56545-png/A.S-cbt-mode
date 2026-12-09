@@ -7,20 +7,19 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 /**
- * REQUIRED CONFIGURATION VALUES:
- * 1. Obtain firebaseConfig from: Firebase Console -> Project Settings -> Your Apps -> Web App
- * 2. Obtain WORKER_API_BASE_URL from: Cloudflare Dashboard -> Workers & Pages -> your worker URL
+ * ASVIRO CBT MODE — Production Configuration
+ * Connected to Firebase Project ('as-cbt') & Live Cloudflare Worker
  */
 export const FIREBASE_WEB_CONFIG = {
-  apiKey: 'REPLACE_WITH_YOUR_FIREBASE_API_KEY',
-  authDomain: 'REPLACE_WITH_YOUR_PROJECT_ID.firebaseapp.com',
-  projectId: 'REPLACE_WITH_YOUR_PROJECT_ID',
-  storageBucket: 'REPLACE_WITH_YOUR_PROJECT_ID.appspot.com',
-  messagingSenderId: 'REPLACE_WITH_YOUR_MESSAGING_SENDER_ID',
-  appId: 'REPLACE_WITH_YOUR_FIREBASE_APP_ID'
+  apiKey: 'AIzaSyCC0NeAmO-LG2EKpP5LEdhTM2H-k4CkRec',
+  authDomain: 'as-cbt.firebaseapp.com',
+  projectId: 'as-cbt',
+  storageBucket: 'as-cbt.firebasestorage.app',
+  messagingSenderId: '350548396491',
+  appId: '1:350548396491:web:293b999a999ddd466bce4e'
 };
 
-export const WORKER_API_BASE_URL = 'https://asviro-cbt-worker.REPLACE_WITH_YOUR_SUBDOMAIN.workers.dev';
+export const WORKER_API_BASE_URL = 'https://round-surf-4e95asviro-cbt-worker.jboss56545.workers.dev';
 
 export const isFirebaseConfigured = () => {
   return (
