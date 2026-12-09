@@ -1,17 +1,27 @@
 import { auth, WORKER_API_BASE_URL } from '/config/firebase-config.js';
 
+const LIVE_WORKER_URL = 'https://round-surf-4e95asviro-cbt-worker.jboss56545.workers.dev';
+
+// Automatically clear any stale browser Service Worker cache
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then((regs) => {
+    regs.forEach((r) => r.unregister());
+  }).catch(() => {});
+}
+
 export async function workerPost(endpoint, body = {}) {
-  if (!WORKER_API_BASE_URL || WORKER_API_BASE_URL.includes('REPLACE_WITH_')) {
-    throw new Error('Cloudflare Worker URL is not configured in config/firebase-config.js.');
-  }
+  const baseUrl =
+    WORKER_API_BASE_URL && WORKER_API_BASE_URL.startsWith('https://')
+      ? WORKER_API_BASE_URL.replace(/\/$/, '')
+      : LIVE_WORKER_URL;
 
   const user = auth.currentUser;
   if (!user) {
     throw new Error('Authentication session expired. Please sign in again.');
   }
 
-  const idToken = await user.getIdToken();
-  const url = `${WORKER_API_BASE_URL.replace(/\/$/, '')}${endpoint}`;
+  const idToken = await user.getIdToken(true);
+  const url = `${baseUrl}${endpoint}`;
 
   let response;
   try {
@@ -23,15 +33,16 @@ export async function workerPost(endpoint, body = {}) {
       },
       body: JSON.stringify(body)
     });
-  } catch (networkErr) {
+  } catch (_) {
     throw new Error('Network unreachable. Check your internet connection and retry.');
   }
 
+  const rawText = await response.text();
   let data = {};
   try {
-    data = await response.json();
+    data = JSON.parse(rawText);
   } catch (_) {
-    data = {};
+    throw new Error(`Invalid response from server (${response.status}).`);
   }
 
   if (!response.ok) {
