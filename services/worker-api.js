@@ -2,7 +2,6 @@ import { auth, WORKER_API_BASE_URL } from '/config/firebase-config.js';
 
 const LIVE_WORKER_URL = 'https://round-surf-4e95asviro-cbt-worker.jboss56545.workers.dev';
 
-// Automatically clear any stale browser Service Worker cache
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations().then((regs) => {
     regs.forEach((r) => r.unregister());
@@ -37,16 +36,24 @@ export async function workerPost(endpoint, body = {}) {
     throw new Error('Network unreachable. Check your internet connection and retry.');
   }
 
+  const contentType = response.headers.get('content-type') || '';
   const rawText = await response.text();
+
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      `Backend returned non-JSON response (HTTP ${response.status}). Verify Worker deployment.`
+    );
+  }
+
   let data = {};
   try {
     data = JSON.parse(rawText);
   } catch (_) {
-    throw new Error(`Invalid response from server (${response.status}).`);
+    throw new Error(`Malformed JSON response from server (HTTP ${response.status}).`);
   }
 
-  if (!response.ok) {
-    throw new Error(data.error || `Server error (${response.status})`);
+  if (!response.ok || data.success === false) {
+    throw new Error(data.error || `Server error (HTTP ${response.status})`);
   }
 
   return data;
