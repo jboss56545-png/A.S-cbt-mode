@@ -18,11 +18,7 @@ export const FIREBASE_WEB_CONFIG = {
 export const WORKER_API_BASE_URL = 'https://round-surf-4e95asviro-cbt-worker.jboss56545.workers.dev';
 
 export const isFirebaseConfigured = () => {
-  return (
-    FIREBASE_WEB_CONFIG.apiKey &&
-    !FIREBASE_WEB_CONFIG.apiKey.startsWith('REPLACE_WITH_') &&
-    !FIREBASE_WEB_CONFIG.projectId.startsWith('REPLACE_WITH_')
-  );
+  return Boolean(FIREBASE_WEB_CONFIG.apiKey && FIREBASE_WEB_CONFIG.projectId);
 };
 
 const app = initializeApp(FIREBASE_WEB_CONFIG);
