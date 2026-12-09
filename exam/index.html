@@ -3,153 +3,575 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#060B19" />
-  <title>CBT Examination | ASVIRO CBT MODE</title>
+  <meta name="theme-color" content="#040711" />
+  <title>Live CBT Examination | ASVIRO CBT MODE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/design-system.css" />
-  <link rel="stylesheet" href="/assets/css/exam-engine.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background-color: #040711;
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
+    .hidden { display: none !important; }
+    .text-cyan { color: #22D3EE; }
+    .text-green { color: #34D399; }
+    .text-danger { color: #F87171; }
+    .text-muted { color: #94A3B8; }
+    .small-text { font-size: 0.82rem; }
+    .mt-md { margin-top: 1rem; }
+
+    .exam-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 11, 25, 0.94);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      backdrop-filter: blur(16px);
+      padding: 0.75rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .exam-meta { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
+    .exam-meta h1 { font-size: 1.05rem; }
+    .exam-controls { display: flex; align-items: center; gap: 0.6rem; }
+
+    .timer-box {
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #67E8F9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 10px;
+    }
+    .timer-box.danger {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: #EF4444;
+      color: #FCA5A5;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(6, 182, 212, 0.18);
+      color: #67E8F9;
+      border: 1px solid rgba(34, 211, 238, 0.36);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      min-height: 43px;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #2563EB, #06B6D4); color: #FFFFFF; }
+    .btn-secondary { background: rgba(30, 41, 59, 0.9); color: #F8FAFC; border-color: rgba(148, 163, 184, 0.25); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.05); color: #CBD5E1; border-color: rgba(148, 163, 184, 0.16); }
+    .btn-success { background: linear-gradient(135deg, #10B981, #059669); color: #FFFFFF; }
+    .btn-warning-outline { background: rgba(245, 158, 11, 0.16); color: #FCD34D; border-color: rgba(245, 158, 11, 0.42); }
+    .btn-sm { padding: 0.42rem 0.85rem; font-size: 0.82rem; min-height: 36px; }
+    .btn-block { width: 100%; }
+
+    .exam-workspace {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 1.15rem;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.2rem;
+    }
+
+    .glass-card {
+      background: linear-gradient(165deg, rgba(19, 29, 56, 0.9) 0%, rgba(9, 14, 30, 0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      padding: 1.3rem;
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.68);
+    }
+
+    .question-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      margin-bottom: 1.1rem;
+    }
+
+    .question-prompt-text {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #F8FAFC;
+      margin-bottom: 1.25rem;
+      white-space: pre-wrap;
+    }
+
+    .options-stack { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .option-card-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(8, 13, 28, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 13px;
+      padding: 0.9rem 1rem;
+      color: #F8FAFC;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: all 0.18s ease;
+    }
+    .option-card-btn:hover { border-color: rgba(34, 211, 238, 0.5); }
+    .option-card-btn.selected {
+      background: rgba(6, 182, 212, 0.18);
+      border-color: #22D3EE;
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25);
+    }
+    .opt-key-pill {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .option-card-btn.selected .opt-key-pill {
+      background: #22D3EE;
+      color: #040711;
+      border-color: #22D3EE;
+    }
+
+    .question-action-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .action-group { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+
+    .palette-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: #94A3B8;
+      margin-top: 0.75rem;
+    }
+    .leg-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 0.35rem;
+    }
+    .leg-dot.answered { background: #10B981; }
+    .leg-dot.review { background: #F59E0B; }
+    .leg-dot.unanswered { background: #475569; }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .palette-btn {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.9);
+      color: #CBD5E1;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .palette-btn.answered { background: rgba(16, 185, 129, 0.25); border-color: #10B981; color: #6EE7B7; }
+    .palette-btn.review { background: rgba(245, 158, 11, 0.25); border-color: #F59E0B; color: #FCD34D; }
+    .palette-btn.current { box-shadow: 0 0 0 2px #22D3EE; border-color: #22D3EE; color: #FFFFFF; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 15, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-box { width: 100%; max-width: 460px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+
+    .toast-container {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 340px;
+    }
+    .toast-item {
+      background: rgba(13, 20, 40, 0.96);
+      border: 1px solid #22D3EE;
+      color: #FFFFFF;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      font-size: 0.86rem;
+    }
+    .toast-item.error { border-color: #EF4444; }
+
+    @media (max-width: 860px) {
+      .exam-workspace { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body class="exam-body">
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="toast-container" class="toast-container"></div>
 
-  <!-- SCREEN 1: PRE-EXAM INSTRUCTIONS -->
-  <main id="instructions-screen" class="exam-instructions-wrap">
-    <div class="glass-card instructions-card">
-      <div class="inst-exam-header">
-        <span class="badge badge-cyan" id="instr-exam-badge">LOADING</span>
-        <span class="text-muted small-text" id="instr-institute-name">ASVIRO CBT MODE</span>
-      </div>
-      <h1 id="instr-test-title">Preparing Examination...</h1>
-      <p class="text-muted" id="instr-subject-line">Please read the instructions carefully before starting.</p>
-
-      <div class="exam-meta-grid">
-        <div class="meta-pill">
-          <span class="text-muted small-text">Duration</span>
-          <strong id="instr-duration">-- Mins</strong>
-        </div>
-        <div class="meta-pill">
-          <span class="text-muted small-text">Questions</span>
-          <strong id="instr-qcount">--</strong>
-        </div>
-        <div class="meta-pill">
-          <span class="text-muted small-text">Marking Scheme</span>
-          <strong id="instr-marking">+-- / ---</strong>
-        </div>
-      </div>
-
-      <div class="rules-box">
-        <h3>Candidate Instructions</h3>
-        <ul>
-          <li>The countdown timer is synchronized with the authoritative ASVIRO server clock.</li>
-          <li>Your responses are automatically saved to the cloud and buffered locally against brief network drops.</li>
-          <li>If you refresh the page, your session will recover automatically from your last saved state.</li>
-          <li>When the timer reaches <strong>00:00</strong>, the test will submit automatically.</li>
-        </ul>
-        <div class="legend-row">
-          <span><i class="q-dot answered"></i> Answered</span>
-          <span><i class="q-dot review"></i> Marked for Review</span>
-          <span><i class="q-dot unanswered"></i> Not Answered</span>
-        </div>
-      </div>
-
-      <label class="checkbox-row mt-md">
-        <input type="checkbox" id="accept-instructions-cb" />
-        <span>I have read and understood all examination instructions.</span>
-      </label>
-
-      <div class="instr-actions mt-md">
-        <a href="/student/index.html" class="btn btn-ghost">Back to Dashboard</a>
-        <button type="button" id="start-exam-btn" class="btn btn-primary btn-lg" disabled>Start Examination</button>
-      </div>
+  <header class="exam-topbar">
+    <div class="exam-meta">
+      <span class="badge" id="exam-category-badge">CBT</span>
+      <h1 id="exam-title-heading">Loading Examination...</h1>
     </div>
+    <div class="exam-controls">
+      <span class="small-text text-muted" id="autosave-indicator">Syncing...</span>
+      <div class="timer-box" id="exam-timer-display">--:--</div>
+      <button type="button" id="submit-exam-btn" class="btn btn-success btn-sm">Submit Test</button>
+    </div>
+  </header>
+
+  <main class="exam-workspace">
+    <section class="glass-card">
+      <div class="question-header-bar">
+        <span class="badge" id="question-subject-tag">Subject</span>
+        <span class="text-muted small-text" id="question-counter-text">Question 1 of 1</span>
+      </div>
+
+      <div id="question-prompt" class="question-prompt-text">Preparing secure question paper...</div>
+      <div id="options-container" class="options-stack"></div>
+
+      <div class="question-action-footer">
+        <div class="action-group">
+          <button type="button" id="mark-review-btn" class="btn btn-warning-outline btn-sm">🚩 Mark for Review</button>
+          <button type="button" id="clear-response-btn" class="btn btn-ghost btn-sm">Clear</button>
+        </div>
+        <div class="action-group">
+          <button type="button" id="prev-q-btn" class="btn btn-secondary btn-sm">← Prev</button>
+          <button type="button" id="next-q-btn" class="btn btn-primary btn-sm">Save & Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="glass-card">
+      <h3>Question Palette</h3>
+      <div class="palette-legend">
+        <span><i class="leg-dot answered"></i>Answered</span>
+        <span><i class="leg-dot review"></i>Review</span>
+        <span><i class="leg-dot unanswered"></i>Not Answered</span>
+      </div>
+      <div id="question-palette-grid" class="palette-grid"></div>
+      <button type="button" id="sidebar-submit-btn" class="btn btn-success btn-block mt-md">Finish & Submit Exam</button>
+    </aside>
   </main>
 
-  <!-- SCREEN 2: ACTIVE CBT INTERFACE -->
-  <div id="active-exam-screen" class="cbt-shell hidden">
-    <header class="cbt-header">
-      <div class="cbt-title-group">
-        <span class="badge badge-cyan" id="cbt-exam-tag">EXAM</span>
-        <strong id="cbt-test-name" class="truncate-text">Test Title</strong>
-      </div>
-
-      <div class="cbt-status-group">
-        <span id="autosave-indicator" class="save-badge saved">● Saved</span>
-        <div class="timer-box" id="cbt-timer" aria-live="off">--:--</div>
-        <button type="button" id="toggle-palette-btn" class="btn btn-secondary btn-sm show-mobile-only" aria-label="Open Question Palette">
-          Grid
-        </button>
-      </div>
-    </header>
-
-    <div class="cbt-workspace">
-      <!-- QUESTION AREA -->
-      <section class="cbt-question-pane">
-        <div class="q-top-bar">
-          <span class="q-number-label" id="q-number-label">Question 1 of 1</span>
-          <div class="q-meta-tags">
-            <span class="badge" id="q-topic-tag">Topic</span>
-            <span class="badge badge-green" id="q-marks-tag">+4 / -1</span>
-          </div>
-        </div>
-
-        <div class="q-content-scroll">
-          <div id="q-text-display" class="q-stem">Loading question...</div>
-          <div id="q-image-wrap" class="q-image-wrap hidden">
-            <img id="q-image-el" src="" alt="Question Diagram" loading="lazy" />
-          </div>
-          <div id="q-options-list" class="options-stack" role="radiogroup" aria-label="Answer Options"></div>
-        </div>
-
-        <footer class="cbt-bottom-bar">
-          <div class="cbt-nav-left">
-            <button type="button" id="prev-q-btn" class="btn btn-secondary btn-sm">← Prev</button>
-            <button type="button" id="clear-resp-btn" class="btn btn-ghost btn-sm">Clear</button>
-            <button type="button" id="mark-review-btn" class="btn btn-warning-outline btn-sm">Mark Review</button>
-          </div>
-          <div class="cbt-nav-right">
-            <button type="button" id="next-q-btn" class="btn btn-primary btn-sm">Save & Next →</button>
-            <button type="button" id="open-submit-modal-btn" class="btn btn-success btn-sm">Submit Test</button>
-          </div>
-        </footer>
-      </section>
-
-      <!-- QUESTION PALETTE SIDEBAR / MOBILE DRAWER -->
-      <aside class="cbt-palette-pane" id="cbt-palette-pane">
-        <div class="palette-header">
-          <strong>Question Palette</strong>
-          <button type="button" id="close-palette-btn" class="icon-close show-mobile-only">✕</button>
-        </div>
-        <div class="palette-summary" id="palette-summary-counts">
-          <span class="text-green">Answered: <b id="count-answered">0</b></span>
-          <span class="text-warning">Review: <b id="count-review">0</b></span>
-          <span class="text-muted">Left: <b id="count-left">0</b></span>
-        </div>
-        <div id="question-palette-grid" class="palette-grid"></div>
-        <div class="palette-footer">
-          <button type="button" id="palette-submit-btn" class="btn btn-success btn-block">Final Submit</button>
-        </div>
-      </aside>
-    </div>
-  </div>
-
-  <!-- SUBMIT CONFIRMATION MODAL -->
-  <div id="submit-confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div id="result-modal" class="modal-backdrop hidden">
     <div class="modal-box glass-card">
-      <div class="modal-header">
-        <h3>Confirm Test Submission</h3>
-        <button type="button" class="icon-close" id="close-submit-modal">✕</button>
-      </div>
-      <p class="text-muted">Once submitted, you cannot change your answers. Your score will be calculated immediately by the server.</p>
-      <div class="summary-confirm-box" id="submit-summary-stats"></div>
-      <div class="modal-actions-row mt-md">
-        <button type="button" id="cancel-submit-btn" class="btn btn-secondary">Continue Test</button>
-        <button type="button" id="confirm-submit-btn" class="btn btn-success">Yes, Submit Now</button>
-      </div>
+      <h2 class="text-cyan">🎉 Examination Submitted!</h2>
+      <p class="text-muted small-text" style="margin-top:0.25rem;">Your responses were graded securely on the server.</p>
+      <div id="result-summary-body" class="mt-md"></div>
+      <a href="/student/index.html" class="btn btn-primary btn-block mt-md">Return to Student Dashboard</a>
     </div>
   </div>
 
-  <script type="module" src="/js/exam-app.js"></script>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      updateDoc,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyCC0NeAmO-LG2EKpP5LEdhTM2H-k4CkRec',
+      authDomain: 'as-cbt.firebaseapp.com',
+      projectId: 'as-cbt',
+      storageBucket: 'as-cbt.firebasestorage.app',
+      messagingSenderId: '350548396491',
+      appId: '1:350548396491:web:293b999a999ddd466bce4e'
+    };
+
+    const WORKER_URL = 'https://round-surf-4e95asviro-cbt-worker.jboss56545.workers.dev';
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const testId = new URLSearchParams(window.location.search).get('testId');
+    let attemptId = null;
+    let questions = [];
+    let answers = {};
+    let markedForReview = new Set();
+    let currentIndex = 0;
+    let expiresAt = 0;
+    let timerInterval = null;
+    let isSubmitting = false;
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `toast-item ${type}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    async function callWorker(endpoint, payload) {
+      const token = await auth.currentUser.getIdToken(true);
+      const res = await fetch(`${WORKER_URL}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      let data = {};
+      try { data = JSON.parse(text); } catch (_) { throw new Error('Server error (' + res.status + ')'); }
+      if (!res.ok || data.success === false) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user || !testId) {
+        window.location.href = '/student/index.html';
+        return;
+      }
+
+      try {
+        const testSnap = await getDoc(doc(db, 'tests', testId));
+        if (!testSnap.exists()) throw new Error('Test not found');
+        const test = testSnap.data();
+
+        document.getElementById('exam-category-badge').textContent = test.examType;
+        document.getElementById('exam-title-heading').textContent = test.title;
+
+        const session = await callWorker('/api/start-attempt', { testId });
+        attemptId = session.attemptId;
+        questions = session.questions || [];
+        answers = session.answers || {};
+        markedForReview = new Set(session.markedForReview || []);
+        currentIndex = session.currentQuestionIndex || 0;
+        expiresAt = Number(session.expiresAt);
+
+        if (questions.length === 0) {
+          document.getElementById('question-prompt').textContent = 'No questions found in this test.';
+          return;
+        }
+
+        document.getElementById('autosave-indicator').textContent = 'Saved ✓';
+        startCountdown();
+        renderCurrentQuestion();
+        renderPalette();
+        setupControls();
+      } catch (err) {
+        showToast(err.message, 'error');
+        setTimeout(() => { window.location.href = '/student/index.html'; }, 2200);
+      }
+    });
+
+    function startCountdown() {
+      const timerEl = document.getElementById('exam-timer-display');
+      const tick = () => {
+        const remainingMs = Math.max(0, expiresAt - Date.now());
+        const totalSec = Math.floor(remainingMs / 1000);
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        if (totalSec <= 300) timerEl.classList.add('danger');
+        if (remainingMs <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      };
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    function renderCurrentQuestion() {
+      const q = questions[currentIndex];
+      if (!q) return;
+      document.getElementById('question-subject-tag').textContent = `${q.subject || 'General'} • ${q.topic || 'Topic'}`;
+      document.getElementById('question-counter-text').textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+      document.getElementById('question-prompt').textContent = q.text;
+
+      const selectedOpt = answers[q.id] || '';
+      const optsContainer = document.getElementById('options-container');
+      optsContainer.innerHTML = ['A', 'B', 'C', 'D'].map((key) => `
+        <button type="button" class="option-card-btn ${selectedOpt === key ? 'selected' : ''}" data-opt-key="${key}">
+          <span class="opt-key-pill">${key}</span>
+          <span>${escapeHtml(q.options?.[key] || '')}</span>
+        </button>
+      `).join('');
+
+      optsContainer.querySelectorAll('[data-opt-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          answers[q.id] = btn.dataset.optKey;
+          renderCurrentQuestion();
+          renderPalette();
+          syncProgress();
+        });
+      });
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('question-palette-grid');
+      grid.innerHTML = questions.map((q, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isReview = markedForReview.has(q.id);
+        const isAnswered = Boolean(answers[q.id]);
+        const cls = isReview ? 'review' : isAnswered ? 'answered' : '';
+        return `<button type="button" class="palette-btn ${cls} ${isCurrent ? 'current' : ''}" data-jump-idx="${idx}">${idx + 1}</button>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-jump-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentIndex = Number(btn.dataset.jumpIdx);
+          renderCurrentQuestion();
+          renderPalette();
+        });
+      });
+    }
+
+    async function syncProgress() {
+      if (!attemptId || isSubmitting) return;
+      const ind = document.getElementById('autosave-indicator');
+      ind.textContent = 'Saving...';
+      try {
+        await updateDoc(doc(db, 'attempts', attemptId), {
+          answers,
+          markedForReview: Array.from(markedForReview),
+          currentQuestionIndex: currentIndex,
+          lastSavedAt: serverTimestamp()
+        });
+        ind.textContent = 'Saved ✓';
+      } catch (_) {
+        ind.textContent = 'Offline';
+      }
+    }
+
+    function setupControls() {
+      document.getElementById('prev-q-btn').addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          renderCurrentQuestion();
+          renderPalette();
+        }
+      });
+
+      document.getElementById('next-q-btn').addEventListener('click', () => {
+        syncProgress();
+        if (currentIndex < questions.length - 1) {
+          currentIndex += 1;
+          renderCurrentQuestion();
+          renderPalette();
+        }
+      });
+
+      document.getElementById('clear-response-btn').addEventListener('click', () => {
+        const q = questions[currentIndex];
+        if (!q) return;
+        delete answers[q.id];
+        renderCurrentQuestion();
+        renderPalette();
+        syncProgress();
+      });
+
+      document.getElementById('mark-review-btn').addEventListener('click', () => {
+        const q = questions[currentIndex];
+        if (!q) return;
+        if (markedForReview.has(q.id)) markedForReview.delete(q.id);
+        else markedForReview.add(q.id);
+        renderPalette();
+        syncProgress();
+      });
+
+      document.getElementById('submit-exam-btn').addEventListener('click', () => submitExam(false));
+      document.getElementById('sidebar-submit-btn').addEventListener('click', () => submitExam(false));
+    }
+
+    async function submitExam(isAuto = false) {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      clearInterval(timerInterval);
+
+      const topBtn = document.getElementById('submit-exam-btn');
+      const sideBtn = document.getElementById('sidebar-submit-btn');
+      topBtn.disabled = true;
+      sideBtn.disabled = true;
+      topBtn.textContent = 'Grading...';
+
+      try {
+        const res = await callWorker('/api/submit-attempt', { attemptId, answers });
+        document.getElementById('result-summary-body').innerHTML = `
+          <div class="grid-2">
+            <div><span class="text-muted small-text">Final Score</span><div style="font-size:1.35rem;font-weight:800;" class="text-cyan">${res.score} / ${res.maxMarks}</div></div>
+            <div><span class="text-muted small-text">Accuracy</span><div style="font-size:1.35rem;font-weight:800;" class="text-green">${Math.round(res.accuracy || 0)}%</div></div>
+            <div><span class="text-muted small-text">Correct</span><div><strong>${res.correctCount}</strong></div></div>
+            <div><span class="text-muted small-text">Incorrect</span><div><strong>${res.incorrectCount}</strong></div></div>
+          </div>
+        `;
+        document.getElementById('result-modal').classList.remove('hidden');
+      } catch (err) {
+        isSubmitting = false;
+        topBtn.disabled = false;
+        sideBtn.disabled = false;
+        topBtn.textContent = 'Submit Test';
+        showToast(err.message, 'error');
+      }
+    }
+  </script>
 </body>
 </html>
