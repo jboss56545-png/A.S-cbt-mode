@@ -249,9 +249,6 @@
     .filter-bar .input-field:first-child { flex: 1; min-width: 210px; }
     .select-compact { width: auto; min-width: 155px; }
 
-    .quota-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
-    .quota-item { background: rgba(8, 13, 28, 0.75); border: 1px solid var(--border-glass); border-radius: 12px; padding: 1rem; }
-
     .empty-state {
       text-align: center;
       padding: 2rem 1rem;
@@ -345,7 +342,7 @@
     @media (max-width: 768px) {
       .sidebar { display: none; }
       .show-mobile-only { display: inline-flex !important; }
-      .grid-2, .grid-3, .quota-grid { grid-template-columns: 1fr; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .content-container { padding-bottom: 5.8rem; }
       .mobile-bottom-nav {
         display: flex;
@@ -444,8 +441,8 @@
             </div>
             <div class="glass-card kpi-card">
               <span class="kpi-label">Pilot Stack Health</span>
-              <strong class="kpi-value text-green" id="kpi-health">Healthy</strong>
-              <span class="kpi-sub text-muted">Spark + Pages + Worker</span>
+              <strong class="kpi-value text-green" id="kpi-health">Checking...</strong>
+              <span class="kpi-sub text-muted" id="kpi-worker-status">Verifying Worker API</span>
             </div>
           </div>
 
@@ -613,6 +610,13 @@
       serverTimestamp
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
+    // Purge any stale Service Worker cache immediately
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((r) => r.unregister());
+      }).catch(() => {});
+    }
+
     const FIREBASE_CONFIG = {
       apiKey: 'AIzaSyCC0NeAmO-LG2EKpP5LEdhTM2H-k4CkRec',
       authDomain: 'as-cbt.firebaseapp.com',
@@ -622,7 +626,8 @@
       appId: '1:350548396491:web:293b999a999ddd466bce4e'
     };
 
-    const WORKER_ENDPOINT = 'https://round-surf-4e95asviro-cbt-worker.jboss56545.workers.dev/api/create-institute';
+    const WORKER_BASE = 'https://round-surf-4e95asviro-cbt-worker.jboss56545.workers.dev';
+    const CREATE_INSTITUTE_URL = `${WORKER_BASE}/api/create-institute`;
 
     const app = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app);
@@ -637,7 +642,7 @@
       toast.className = `toast-item ${type}`;
       toast.textContent = message;
       container.appendChild(toast);
-      setTimeout(() => toast.remove(), 4800);
+      setTimeout(() => toast.remove(), 5000);
     }
 
     function escapeHtml(str) {
@@ -650,6 +655,31 @@
       const date = ts.toDate ? ts.toDate() : new Date(ts);
       if (Number.isNaN(date.getTime())) return 'Recently';
       return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    async function checkWorkerHealth() {
+      const healthEl = document.getElementById('kpi-health');
+      const subEl = document.getElementById('kpi-worker-status');
+      try {
+        const res = await fetch(`${WORKER_BASE}/api/health`, { method: 'GET', cache: 'no-store' });
+        const ct = res.headers.get('content-type') || '';
+        if (!res.ok || !ct.includes('application/json')) {
+          healthEl.textContent = 'Check Worker';
+          healthEl.className = 'kpi-value text-danger';
+          subEl.textContent = `Worker returned HTTP ${res.status} (${ct || 'non-JSON'})`;
+          return;
+        }
+        const data = await res.json();
+        if (data.success) {
+          healthEl.textContent = 'Healthy';
+          healthEl.className = 'kpi-value text-green';
+          subEl.textContent = 'Spark + Pages + Worker Online';
+        }
+      } catch (_) {
+        healthEl.textContent = 'Offline';
+        healthEl.className = 'kpi-value text-danger';
+        subEl.textContent = 'Worker unreachable';
+      }
     }
 
     async function handleLogout() {
@@ -692,6 +722,7 @@
       document.getElementById('mobile-logout-btn').addEventListener('click', handleLogout);
 
       initNavigation();
+      checkWorkerHealth();
       await loadInstitutes();
       setupInstituteModal();
       setupFilters();
@@ -754,6 +785,7 @@
             ${(inst.enabledExams || []).map((ex) => `<span class="badge badge-cyan">${escapeHtml(ex)}</span>`).join('')}
           </div>
           <div class="mt-md small-text text-secondary">
+            <div>Code: <strong>${escapeHtml(inst.code)}</strong></div>
             <div>Students: <strong>${inst.studentCount || 0} / ${inst.maxStudents || 100}</strong></div>
             <div>Teachers: <strong>${inst.teacherCount || 0} / ${inst.maxTeachers || 15}</strong></div>
           </div>
@@ -772,7 +804,10 @@
 
       manageEl.querySelectorAll('[data-status-inst]').forEach((btn) => {
         btn.addEventListener('click', async () => {
-          await updateDoc(doc(db, 'institutes', btn.dataset.statusInst), { status: btn.dataset.nextStatus, updatedAt: serverTimestamp() });
+          await updateDoc(doc(db, 'institutes', btn.dataset.statusInst), {
+            status: btn.dataset.nextStatus,
+            updatedAt: serverTimestamp()
+          });
           showToast(`Status updated to ${btn.dataset.nextStatus}.`, 'success');
           await loadInstitutes();
         });
@@ -787,7 +822,7 @@
         const status = statusSelect.value;
         renderInstitutesLists(institutesCache.filter((i) => {
           const okStatus = status === 'all' || i.status === status;
-          const okText = !term || (i.name || '').toLowerCase().includes(term) || (i.code || '').toLowerCase().includes(term);
+          const okText = !term || (i.name || '').toLowerCase().includes(term) || (i.code || '').toLowerCase().includes(term) || (i.ownerEmail || '').toLowerCase().includes(term);
           return okStatus && okText;
         }));
       };
@@ -840,7 +875,17 @@
 
         try {
           if (editId) {
-            await updateDoc(doc(db, 'institutes', editId), { name, code, enabledExams, maxStudents, maxTeachers, plan, logoUrl, accentColor, updatedAt: serverTimestamp() });
+            await updateDoc(doc(db, 'institutes', editId), {
+              name,
+              code,
+              enabledExams,
+              maxStudents,
+              maxTeachers,
+              plan,
+              logoUrl,
+              accentColor,
+              updatedAt: serverTimestamp()
+            });
             showToast('Institute updated.', 'success');
           } else {
             const ownerName = document.getElementById('inst-owner-name').value.trim();
@@ -852,31 +897,53 @@
             }
 
             const token = await auth.currentUser.getIdToken(true);
-            const res = await fetch(WORKER_ENDPOINT, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + token
-              },
-              body: JSON.stringify({
-                name, code, ownerName, ownerEmail, ownerPassword,
-                enabledExams, maxStudents, maxTeachers, plan, logoUrl, accentColor
-              })
-            });
-
-            const raw = await res.text();
-            let data = {};
+            let res;
             try {
-              data = JSON.parse(raw);
+              res = await fetch(CREATE_INSTITUTE_URL, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                  name,
+                  code,
+                  ownerName,
+                  ownerEmail,
+                  ownerPassword,
+                  enabledExams,
+                  maxStudents,
+                  maxTeachers,
+                  plan,
+                  logoUrl,
+                  accentColor
+                })
+              });
+            } catch (netErr) {
+              throw new Error(`Network error reaching Cloudflare Worker (${WORKER_BASE}). Check internet connection.`);
+            }
+
+            const contentType = res.headers.get('content-type') || '';
+            const rawBody = await res.text();
+
+            if (!contentType.includes('application/json')) {
+              throw new Error(
+                `Backend returned non-JSON response (HTTP ${res.status}). Ensure workers/cbt-worker.js is deployed on round-surf-4e95asviro-cbt-worker.`
+              );
+            }
+
+            let data;
+            try {
+              data = JSON.parse(rawBody);
             } catch (_) {
-              throw new Error(`Endpoint [${WORKER_ENDPOINT}] returned HTML (${res.status}): ${raw.slice(0, 80)}`);
+              throw new Error(`Malformed JSON from backend (HTTP ${res.status}).`);
             }
 
-            if (!res.ok) {
-              throw new Error(data.error || `Server error (${res.status})`);
+            if (!res.ok || data.success === false) {
+              throw new Error(data.error || `Backend error (HTTP ${res.status})`);
             }
 
-            showToast('Institute & Owner provisioned successfully!', 'success');
+            showToast(data.message || 'Institute & Owner provisioned successfully!', 'success');
           }
 
           modal.classList.add('hidden');
