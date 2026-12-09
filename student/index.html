@@ -3,16 +3,316 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#060B19" />
+  <meta name="theme-color" content="#040711" />
   <title>Student Portal | ASVIRO CBT MODE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/design-system.css" />
+  <style>
+    :root {
+      --bg-void: #040711;
+      --border-glass: rgba(148, 163, 184, 0.16);
+      --text-main: #F8FAFC;
+      --text-soft: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent-cyan: #22D3EE;
+      --blue: #3B82F6;
+      --green: #10B981;
+      --red: #EF4444;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(115px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.38;
+    }
+    body::before { top: -120px; left: -100px; background: radial-gradient(circle, #2563EB, transparent 70%); }
+    body::after { bottom: -140px; right: -100px; background: radial-gradient(circle, var(--accent-cyan), transparent 70%); }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--text-main); }
+    .hidden { display: none !important; }
+    .text-cyan { color: var(--accent-cyan); }
+    .text-green { color: #34D399; }
+    .text-danger { color: #F87171; }
+    .text-muted { color: var(--text-muted); }
+    .small-text { font-size: 0.82rem; }
+    .mt-md { margin-top: 1rem; }
+    .mt-lg { margin-top: 1.4rem; }
+
+    .app-shell { position: relative; z-index: 1; display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 270px;
+      background: rgba(7, 11, 25, 0.92);
+      border-right: 1px solid var(--border-glass);
+      backdrop-filter: blur(20px);
+      padding: 1.35rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #2563EB, var(--accent-cyan));
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-title { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.02rem; }
+    .brand-sub { display: block; font-size: 0.74rem; color: var(--text-muted); }
+
+    .sidebar-nav { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 1.7rem; flex: 1; }
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-soft);
+      padding: 0.76rem 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(6, 182, 212, 0.18));
+      border-color: rgba(34, 211, 238, 0.42);
+      color: #FFFFFF;
+    }
+
+    .sidebar-footer { border-top: 1px solid var(--border-glass); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .user-chip { display: flex; align-items: center; gap: 0.7rem; }
+    .avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(6, 182, 212, 0.2);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    .topbar {
+      min-height: 70px;
+      padding: 0.85rem 1.2rem;
+      background: rgba(4, 7, 17, 0.84);
+      border-bottom: 1px solid var(--border-glass);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
+    .topbar-left h1 { font-size: 1.22rem; }
+
+    .content-container { padding: 1.3rem 1.15rem; max-width: 1120px; width: 100%; margin: 0 auto; }
+    .dashboard-view { animation: fadeSlideUp 0.3s ease both; }
+
+    .glass-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(19, 29, 56, 0.88) 0%, rgba(9, 14, 30, 0.94) 100%);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 1.3rem;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.95rem; }
+    .kpi-card { display: flex; flex-direction: column; gap: 0.3rem; overflow: hidden; }
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--accent-cyan));
+    }
+    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 700; }
+    .kpi-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; color: #FFFFFF; }
+    .kpi-value.small-kpi { font-size: 1.05rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text-soft);
+    }
+    .badge-cyan { background: rgba(6, 182, 212, 0.18); color: #67E8F9; border: 1px solid rgba(34, 211, 238, 0.36); }
+    .badge-green { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-danger { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+    .exam-switcher-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .exam-pill-btn {
+      padding: 0.44rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 23, 42, 0.88);
+      color: var(--text-soft);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .exam-pill-btn.active { background: var(--accent-cyan); color: #040711; border-color: var(--accent-cyan); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      min-height: 43px;
+      text-decoration: none;
+    }
+    .btn-primary { background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%); color: #FFFFFF; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.42); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text-soft); border-color: rgba(148, 163, 184, 0.16); }
+    .btn-sm { padding: 0.42rem 0.85rem; font-size: 0.82rem; min-height: 36px; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    .card-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .responsive-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .list-row-card {
+      background: rgba(8, 13, 28, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 13px;
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .stack-bars { display: flex; flex-direction: column; gap: 0.85rem; }
+    .bar-row-item { display: flex; flex-direction: column; gap: 0.3rem; }
+    .bar-track { width: 100%; height: 10px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563EB, var(--accent-cyan)); }
+    .topic-pill-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .divider { border: none; border-top: 1px solid rgba(148, 163, 184, 0.16); margin: 0.9rem 0; }
+
+    .alert-banner {
+      border-color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      background: rgba(8, 13, 28, 0.55);
+      border: 1px dashed rgba(34, 211, 238, 0.28);
+      border-radius: 14px;
+    }
+
+    .mobile-bottom-nav { display: none; }
+    .show-mobile-only { display: none; }
+
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .show-mobile-only { display: inline-flex !important; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .content-container { padding-bottom: 5.8rem; }
+      .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0.65rem;
+        left: 0.75rem;
+        right: 0.75rem;
+        height: 64px;
+        background: rgba(9, 14, 30, 0.95);
+        border: 1px solid rgba(34, 211, 238, 0.28);
+        border-radius: 18px;
+        backdrop-filter: blur(20px);
+        z-index: 50;
+        justify-content: space-around;
+        align-items: center;
+      }
+      .bottom-nav-item {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.15rem;
+        font-size: 1.08rem;
+        cursor: pointer;
+        padding: 0.38rem 0.65rem;
+        border-radius: 12px;
+      }
+      .bottom-nav-item span { font-size: 0.7rem; font-weight: 700; }
+      .bottom-nav-item.active { color: var(--accent-cyan); background: rgba(34, 211, 238, 0.12); }
+    }
+  </style>
 </head>
 <body class="dashboard-body">
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
-
   <div class="app-shell">
     <aside class="sidebar">
       <div class="sidebar-brand">
@@ -23,18 +323,18 @@
         </div>
       </div>
 
-      <nav class="sidebar-nav" aria-label="Student Navigation">
-        <button type="button" class="nav-item active" data-view="tests">🎯 Assigned Tests</button>
-        <button type="button" class="nav-item" data-view="analytics">📊 Performance Analytics</button>
-        <button type="button" class="nav-item" data-view="history">📜 Test History & Review</button>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-view="tests">🖥️ Live & Assigned Tests</button>
+        <button type="button" class="nav-item" data-view="analytics">📊 My Performance Analytics</button>
+        <button type="button" class="nav-item" data-view="history">🏆 Attempt History</button>
       </nav>
 
       <div class="sidebar-footer">
         <div class="user-chip">
           <span class="avatar-circle">ST</span>
-          <div class="user-chip-info">
-            <strong id="student-name-display">Student</strong>
-            <span class="text-cyan small-text" id="student-batch-display">Candidate</span>
+          <div>
+            <strong id="student-name-display" style="display:block;font-size:0.88rem;">Student</strong>
+            <span class="text-cyan small-text">Candidate</span>
           </div>
         </div>
         <button type="button" id="logout-btn" class="btn btn-ghost btn-sm btn-block">Sign Out</button>
@@ -44,9 +344,8 @@
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <h1 id="page-heading">Assigned Tests</h1>
-          <!-- Dynamically populated ONLY with institute's enabled exams -->
-          <div id="student-exam-switcher" class="exam-switcher-pills" role="group" aria-label="Select Exam Category"></div>
+          <h1 id="page-heading">Assigned CBT Examinations</h1>
+          <div id="exam-filter-pills" class="exam-switcher-pills"></div>
         </div>
         <div class="topbar-right">
           <button type="button" id="mobile-logout-btn" class="btn btn-ghost btn-sm show-mobile-only">Exit</button>
@@ -54,95 +353,312 @@
       </header>
 
       <main class="content-container">
-        <!-- VIEW 1: ASSIGNED TESTS -->
-        <section id="view-tests" class="dashboard-view">
-          <div id="active-attempt-banner" class="glass-card alert-banner hidden">
-            <div>
-              <strong>⚡ Examination In Progress!</strong>
-              <p class="small-text" id="active-attempt-text">You have an unfinished attempt ready to resume.</p>
-            </div>
-            <a href="#" id="resume-attempt-link" class="btn btn-primary btn-sm">Resume Exam</a>
+        <div id="resume-attempt-banner" class="glass-card alert-banner hidden">
+          <div>
+            <strong class="text-cyan">⚡ Unfinished Test Session Detected</strong>
+            <p class="small-text text-muted" id="resume-attempt-text">Your previous answers are saved.</p>
           </div>
+          <a href="#" id="resume-attempt-link" class="btn btn-primary btn-sm">Resume Exam Now →</a>
+        </div>
 
-          <div id="student-tests-list" class="cards-grid"></div>
+        <section id="view-tests" class="dashboard-view">
+          <div id="student-tests-grid" class="cards-grid"></div>
         </section>
 
-        <!-- VIEW 2: SEPARATED EXAM ANALYTICS -->
         <section id="view-analytics" class="dashboard-view hidden">
           <div class="kpi-grid">
             <div class="glass-card kpi-card">
-              <span class="kpi-label">Tests Attempted (<span class="active-exam-label">CUET</span>)</span>
+              <span class="kpi-label">Tests Attempted</span>
               <strong class="kpi-value" id="ana-tests-count">0</strong>
-              <span class="kpi-sub text-muted" id="ana-available-count">0 Assigned</span>
             </div>
             <div class="glass-card kpi-card">
               <span class="kpi-label">Average Score %</span>
               <strong class="kpi-value text-cyan" id="ana-avg-score">0%</strong>
-              <span class="kpi-sub text-muted">Verified server marks</span>
             </div>
             <div class="glass-card kpi-card">
               <span class="kpi-label">Overall Accuracy</span>
               <strong class="kpi-value text-green" id="ana-accuracy">0%</strong>
-              <span class="kpi-sub text-muted">Correct / Attempted</span>
             </div>
             <div class="glass-card kpi-card">
-              <span class="kpi-label">Focus Topic</span>
-              <strong class="kpi-value small-kpi" id="ana-top-weak">Not enough data</strong>
-              <span class="kpi-sub text-warning">Priority revision area</span>
+              <span class="kpi-label">Active Exam Track</span>
+              <strong class="kpi-value small-kpi" id="ana-exam-track">-</strong>
             </div>
           </div>
 
           <div class="grid-2 mt-lg">
-            <div class="glass-card">
-              <h3>Score Trend (<span class="active-exam-label">CUET</span>)</h3>
-              <p class="text-muted small-text">Chronological percentage progression across completed tests.</p>
-              <div id="score-trend-chart" class="chart-container mt-md"></div>
-            </div>
-
             <div class="glass-card">
               <h3>Subject-Wise Accuracy</h3>
-              <p class="text-muted small-text">Accumulated accuracy across subjects in this exam category.</p>
-              <div id="subject-breakdown-list" class="stack-bars mt-md"></div>
-            </div>
-          </div>
-
-          <div class="grid-2 mt-lg">
-            <div class="glass-card">
-              <h3 class="text-green">Strong Topics (≥ 75% Accuracy)</h3>
-              <div id="strong-topics-list" class="topic-pill-wrap mt-md"></div>
+              <div id="subject-accuracy-bars" class="stack-bars mt-md"></div>
             </div>
             <div class="glass-card">
-              <h3 class="text-warning">Weak Topics (&lt; 60% Accuracy)</h3>
-              <div id="weak-topics-list" class="topic-pill-wrap mt-md"></div>
+              <h3>Topic Mastery & Focus Areas</h3>
+              <div class="mt-md">
+                <strong class="text-danger small-text">⚠️ Focus Needed (&lt; 60% Accuracy)</strong>
+                <div id="weak-topics-list" class="topic-pill-wrap mt-md"></div>
+              </div>
+              <hr class="divider" />
+              <div>
+                <strong class="text-green small-text">✅ Strong Chapters (&ge; 75% Accuracy)</strong>
+                <div id="strong-topics-list" class="topic-pill-wrap mt-md"></div>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- VIEW 3: HISTORY & DETAILED RESULT ANALYSIS -->
         <section id="view-history" class="dashboard-view hidden">
-          <div id="student-history-list" class="responsive-list"></div>
+          <div class="glass-card">
+            <h3>Completed Test Scorecards</h3>
+            <div id="student-results-history" class="responsive-list mt-md"></div>
+          </div>
         </section>
       </main>
     </div>
   </div>
 
-  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
-    <button type="button" class="bottom-nav-item active" data-view="tests">🎯<span>Tests</span></button>
+  <nav class="mobile-bottom-nav">
+    <button type="button" class="bottom-nav-item active" data-view="tests">🖥️<span>Tests</span></button>
     <button type="button" class="bottom-nav-item" data-view="analytics">📊<span>Analytics</span></button>
-    <button type="button" class="bottom-nav-item" data-view="history">📜<span>History</span></button>
+    <button type="button" class="bottom-nav-item" data-view="history">🏆<span>Results</span></button>
   </nav>
 
-  <!-- RESULT ANALYSIS MODAL -->
-  <div id="result-detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-box glass-card modal-lg">
-      <div class="modal-header">
-        <h3 id="res-modal-title">Test Result Analysis</h3>
-        <button type="button" class="icon-close" id="close-result-modal">✕</button>
-      </div>
-      <div id="res-modal-body" class="stack-form"></div>
-    </div>
-  </div>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getAuth, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      query,
+      where,
+      limit
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-  <script type="module" src="/js/student-app.js"></script>
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyCC0NeAmO-LG2EKpP5LEdhTM2H-k4CkRec',
+      authDomain: 'as-cbt.firebaseapp.com',
+      projectId: 'as-cbt',
+      storageBucket: 'as-cbt.firebasestorage.app',
+      messagingSenderId: '350548396491',
+      appId: '1:350548396491:web:293b999a999ddd466bce4e'
+    };
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentProfile = null;
+    let currentInstitute = null;
+    let selectedExamTrack = 'ALL';
+    let allTestsCache = [];
+    let allResultsCache = [];
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    async function handleLogout() {
+      await signOut(auth);
+      window.location.href = '/login.html';
+    }
+
+    function initNavigation() {
+      const navButtons = document.querySelectorAll('[data-view]');
+      const views = document.querySelectorAll('.dashboard-view');
+      const heading = document.getElementById('page-heading');
+      const titles = {
+        tests: 'Assigned CBT Examinations',
+        analytics: 'My Performance Analytics',
+        history: 'Completed Test Scorecards'
+      };
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.view;
+          views.forEach((el) => el.classList.toggle('hidden', el.id !== `view-${v}`));
+          navButtons.forEach((b) => b.classList.toggle('active', b.dataset.view === v));
+          if (heading && titles[v]) heading.textContent = titles[v];
+        });
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) { window.location.href = '/login.html'; return; }
+      const uSnap = await getDoc(doc(db, 'users', user.uid));
+      const profile = uSnap.exists() ? uSnap.data() : null;
+      if (!profile || profile.role !== 'student') {
+        window.location.href = '/login.html';
+        return;
+      }
+
+      currentProfile = { uid: user.uid, ...profile };
+      const iSnap = await getDoc(doc(db, 'institutes', profile.instituteId));
+      if (!iSnap.exists()) { window.location.href = '/login.html'; return; }
+      currentInstitute = { id: iSnap.id, ...iSnap.data() };
+
+      document.getElementById('inst-brand-name').textContent = currentInstitute.name || 'Student Portal';
+      document.getElementById('student-name-display').textContent = profile.name || 'Student';
+      const badge = document.getElementById('inst-logo-badge');
+      badge.innerHTML = currentInstitute.logoUrl
+        ? `<img src="${escapeHtml(currentInstitute.logoUrl)}" alt="Logo" />`
+        : escapeHtml((currentInstitute.name || 'S').charAt(0).toUpperCase());
+
+      if (currentInstitute.accentColor) {
+        document.documentElement.style.setProperty('--accent-cyan', currentInstitute.accentColor);
+      }
+
+      document.getElementById('logout-btn').addEventListener('click', handleLogout);
+      document.getElementById('mobile-logout-btn').addEventListener('click', handleLogout);
+
+      initNavigation();
+      setupExamSwitcher();
+      await loadStudentData();
+    });
+
+    function setupExamSwitcher() {
+      const enabled = currentInstitute.enabledExams || ['CUET'];
+      selectedExamTrack = enabled[0] || 'CUET';
+      const container = document.getElementById('exam-filter-pills');
+
+      function renderPills() {
+        container.innerHTML = enabled.map((ex) => `
+          <button type="button" class="exam-pill-btn ${selectedExamTrack === ex ? 'active' : ''}" data-track="${escapeHtml(ex)}">${escapeHtml(ex)}</button>
+        `).join('');
+
+        container.querySelectorAll('[data-track]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedExamTrack = btn.dataset.track;
+            renderPills();
+            renderTests();
+            renderAnalytics();
+          });
+        });
+      }
+
+      renderPills();
+    }
+
+    async function loadStudentData() {
+      const instId = currentInstitute.id;
+      const uid = currentProfile.uid;
+
+      const [tSnap, rSnap, aSnap] = await Promise.all([
+        getDocs(query(collection(db, 'tests'), where('instituteId', '==', instId), where('status', '==', 'published'), limit(60))),
+        getDocs(query(collection(db, 'results'), where('studentId', '==', uid), limit(60))),
+        getDocs(query(collection(db, 'attempts'), where('studentId', '==', uid), where('status', '==', 'in_progress'), limit(5)))
+      ]);
+
+      const enabled = currentInstitute.enabledExams || [];
+      allTestsCache = tSnap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((t) => enabled.includes(t.examType));
+      allResultsCache = rSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+      const activeAttempt = aSnap.docs.map((d) => ({ id: d.id, ...d.data() })).find((a) => Number(a.expiresAt) > Date.now());
+      if (activeAttempt) {
+        document.getElementById('resume-attempt-banner').classList.remove('hidden');
+        document.getElementById('resume-attempt-link').href = `/exam/index.html?testId=${encodeURIComponent(activeAttempt.testId)}`;
+      }
+
+      renderTests();
+      renderAnalytics();
+      renderHistory();
+    }
+
+    function renderTests() {
+      const list = allTestsCache.filter((t) => t.examType === selectedExamTrack);
+      const grid = document.getElementById('student-tests-grid');
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No published ${escapeHtml(selectedExamTrack)} tests available yet. Ask your faculty to publish a test.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((t) => {
+        const prevResult = allResultsCache.find((r) => r.testId === t.id);
+        return `
+          <article class="glass-card">
+            <div class="card-header-row">
+              <span class="badge badge-cyan">${escapeHtml(t.examType)} • ${escapeHtml(t.subject)}</span>
+              ${prevResult ? `<span class="badge badge-green">Scored ${prevResult.score}/${prevResult.maxMarks}</span>` : '<span class="badge">Ready</span>'}
+            </div>
+            <h3 class="mt-md">${escapeHtml(t.title)}</h3>
+            <div class="text-muted small-text mt-md">
+              ${t.questionCount} Questions • ${t.durationMinutes} Mins • +${t.positiveMarks} / -${t.negativeMarks}
+            </div>
+            <div class="mt-md">
+              ${prevResult
+                ? `<button type="button" class="btn btn-ghost btn-sm btn-block" disabled>Submitted (${Math.round(prevResult.percentage)}%)</button>`
+                : `<a href="/exam/index.html?testId=${encodeURIComponent(t.id)}" class="btn btn-primary btn-sm btn-block">Start CBT Exam →</a>`}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function renderAnalytics() {
+      document.getElementById('ana-exam-track').textContent = selectedExamTrack;
+      const trackResults = allResultsCache.filter((r) => r.examType === selectedExamTrack);
+
+      if (trackResults.length === 0) {
+        document.getElementById('ana-tests-count').textContent = '0';
+        document.getElementById('ana-avg-score').textContent = '0%';
+        document.getElementById('ana-accuracy').textContent = '0%';
+        document.getElementById('subject-accuracy-bars').innerHTML = '<div class="empty-state">Attempt a test to unlock subject analytics.</div>';
+        document.getElementById('weak-topics-list').innerHTML = '<span class="text-muted small-text">No data yet</span>';
+        document.getElementById('strong-topics-list').innerHTML = '<span class="text-muted small-text">No data yet</span>';
+        return;
+      }
+
+      const avgPct = trackResults.reduce((s, r) => s + Number(r.percentage || 0), 0) / trackResults.length;
+      const avgAcc = trackResults.reduce((s, r) => s + Number(r.accuracy || 0), 0) / trackResults.length;
+
+      document.getElementById('ana-tests-count').textContent = trackResults.length;
+      document.getElementById('ana-avg-score').textContent = `${Math.round(avgPct)}%`;
+      document.getElementById('ana-accuracy').textContent = `${Math.round(avgAcc)}%`;
+
+      const subAgg = {};
+      const weakSet = new Set();
+      const strongSet = new Set();
+
+      trackResults.forEach((r) => {
+        Object.entries(r.subjectBreakdown || {}).forEach(([sub, st]) => {
+          if (!subAgg[sub]) subAgg[sub] = { correct: 0, attempted: 0 };
+          subAgg[sub].correct += st.correct || 0;
+          subAgg[sub].attempted += st.attempted || 0;
+        });
+        (r.weakTopics || []).forEach((w) => weakSet.add(w));
+        (r.strongTopics || []).forEach((s) => strongSet.add(s));
+      });
+
+      document.getElementById('subject-accuracy-bars').innerHTML = Object.entries(subAgg).map(([sub, st]) => {
+        const pct = st.attempted > 0 ? Math.round((st.correct / st.attempted) * 100) : 0;
+        return `
+          <div class="bar-row-item">
+            <div class="card-header-row small-text"><span>${escapeHtml(sub)}</span><strong>${pct}%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('') || '<div class="empty-state">No subject breakdown available.</div>';
+
+      document.getElementById('weak-topics-list').innerHTML = Array.from(weakSet).map((t) => `<span class="badge badge-danger">${escapeHtml(t)}</span>`).join('') || '<span class="text-muted small-text">None detected</span>';
+      document.getElementById('strong-topics-list').innerHTML = Array.from(strongSet).map((t) => `<span class="badge badge-green">${escapeHtml(t)}</span>`).join('') || '<span class="text-muted small-text">Keep practicing!</span>';
+    }
+
+    function renderHistory() {
+      const el = document.getElementById('student-results-history');
+      el.innerHTML = allResultsCache.length === 0
+        ? '<div class="empty-state">No completed exams yet.</div>'
+        : allResultsCache.map((r) => `
+          <div class="list-row-card">
+            <div>
+              <strong>${escapeHtml(r.testTitle)}</strong> <span class="badge badge-cyan">${escapeHtml(r.examType)}</span>
+              <div class="text-muted small-text">Correct: ${r.correctCount} • Incorrect: ${r.incorrectCount} • Accuracy: ${Math.round(r.accuracy || 0)}%</div>
+            </div>
+            <strong class="text-cyan">${r.score} / ${r.maxMarks} (${Math.round(r.percentage)}%)</strong>
+          </div>
+        `).join('');
+    }
+  </script>
 </body>
 </html>
