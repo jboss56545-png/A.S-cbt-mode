@@ -3,35 +3,262 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#060B19" />
+  <meta name="theme-color" content="#050814" />
   <title>Sign In | ASVIRO CBT MODE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background-color: #050814;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.24), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.18), transparent 38%);
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+    .text-cyan { color: #22D3EE; }
+    .text-muted { color: #94A3B8; }
+    .small-text { font-size: 0.84rem; }
+
+    .auth-body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .auth-wrapper {
+      width: 100%;
+      max-width: 440px;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(17, 25, 48, 0.9) 0%, rgba(10, 16, 33, 0.94) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 18px;
+      padding: 1.45rem;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.7);
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #F8FAFC;
+      margin-bottom: 1.35rem;
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563EB, #06B6D4);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.35);
+    }
+    .brand-title {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: #94A3B8;
+    }
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(5, 8, 20, 0.9);
+      padding: 0.3rem;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      margin-bottom: 1.25rem;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #94A3B8;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.62rem;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2563EB, #06B6D4);
+      color: #FFFFFF;
+    }
+    .stack-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+    .form-group label, .label-row label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #CBD5E1;
+    }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .input-field {
+      width: 100%;
+      background: rgba(5, 8, 20, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      color: #F8FAFC;
+      padding: 0.72rem 0.9rem;
+      font-size: 0.95rem;
+      font-family: inherit;
+      min-height: 46px;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #22D3EE;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+    }
+    .uppercase-input { text-transform: uppercase; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      min-height: 46px;
+      width: 100%;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42);
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #22D3EE;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .info-banner {
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.84rem;
+      color: #CBD5E1;
+    }
+    .status-box {
+      padding: 0.78rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      margin-bottom: 0.95rem;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      background: rgba(6, 182, 212, 0.14);
+      color: #E0F2FE;
+    }
+    .status-box.error {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.16);
+      color: #FECACA;
+    }
+    .status-box.success {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.16);
+      color: #A7F3D0;
+    }
+    .auth-footer {
+      margin-top: 1.25rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      text-align: center;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .modal-header h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.12rem;
+    }
+    .icon-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #F8FAFC;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+  </style>
   <link rel="stylesheet" href="/assets/css/design-system.css" />
 </head>
 <body class="auth-body">
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
-
   <main class="auth-wrapper">
-    <div class="auth-card glass-card">
-      <div class="auth-header">
-        <a href="/index.html" class="brand-logo">
-          <span class="brand-badge">A</span>
-          <div>
-            <span class="brand-title">ASVIRO <span class="text-cyan">CBT MODE</span></span>
-            <span class="brand-sub">Secure Examination Portal</span>
-          </div>
-        </a>
-      </div>
+    <div class="glass-card">
+      <a href="/index.html" class="brand-logo">
+        <span class="brand-badge">A</span>
+        <div>
+          <span class="brand-title">ASVIRO <span class="text-cyan">CBT MODE</span></span>
+          <span class="brand-sub">Secure Examination Portal</span>
+        </div>
+      </a>
+
+      <div id="main-status-box" class="status-box hidden"></div>
 
       <div class="tab-bar" role="tablist">
-        <button type="button" class="tab-btn active" id="tab-login" role="tab" aria-selected="true">Sign In</button>
-        <button type="button" class="tab-btn" id="tab-register" role="tab" aria-selected="false">Join via Code</button>
+        <button type="button" class="tab-btn active" id="tab-login">Sign In</button>
+        <button type="button" class="tab-btn" id="tab-register">Join via Code</button>
       </div>
 
       <!-- SIGN IN FORM -->
-      <form id="login-form" class="stack-form" novalidate>
+      <form id="login-form" class="stack-form">
         <div class="form-group">
           <label for="login-email">Email Address</label>
           <input type="email" id="login-email" class="input-field" placeholder="name@institute.com" autocomplete="email" required />
@@ -43,35 +270,35 @@
           </div>
           <input type="password" id="login-password" class="input-field" placeholder="••••••••" autocomplete="current-password" required />
         </div>
-        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">Sign In to Portal</button>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary">Sign In to Portal</button>
       </form>
 
       <!-- ACCESS CODE REGISTRATION FORM -->
-      <form id="register-form" class="stack-form hidden" novalidate>
+      <form id="register-form" class="stack-form hidden">
         <div class="info-banner">
           Enter the Institute Access Code provided by your Institute Owner or Administrator.
         </div>
         <div class="form-group">
           <label for="reg-code">Institute Access Code</label>
-          <input type="text" id="reg-code" class="input-field uppercase-input" placeholder="e.g., AMB-CUET-2026" required />
+          <input type="text" id="reg-code" class="input-field uppercase-input" placeholder="e.g., AMB-STU-2026" required />
         </div>
         <div class="form-group">
           <label for="reg-name">Full Name</label>
-          <input type="text" id="reg-name" class="input-field" placeholder="Enter your full name" autocomplete="name" required />
+          <input type="text" id="reg-name" class="input-field" placeholder="Enter your full name" required />
         </div>
         <div class="form-group">
           <label for="reg-email">Email Address</label>
-          <input type="email" id="reg-email" class="input-field" placeholder="student@example.com" autocomplete="email" required />
+          <input type="email" id="reg-email" class="input-field" placeholder="student@example.com" required />
         </div>
         <div class="form-group">
           <label for="reg-password">Create Password (min 8 chars)</label>
-          <input type="password" id="reg-password" class="input-field" placeholder="Minimum 8 characters" minlength="8" autocomplete="new-password" required />
+          <input type="password" id="reg-password" class="input-field" placeholder="Minimum 8 characters" minlength="8" required />
         </div>
-        <button type="submit" id="register-submit-btn" class="btn btn-primary btn-block">Create Account & Join</button>
+        <button type="submit" id="register-submit-btn" class="btn btn-primary">Create Account & Join</button>
       </form>
 
       <div class="auth-footer">
-        <button type="button" id="open-bootstrap-modal" class="link-btn text-muted small-text">
+        <button type="button" id="open-bootstrap-modal" class="link-btn">
           Initial Platform Owner Setup
         </button>
       </div>
@@ -79,19 +306,22 @@
   </main>
 
   <!-- ONE-TIME SUPER ADMIN BOOTSTRAP MODAL -->
-  <div id="bootstrap-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bootstrap-title">
+  <div id="bootstrap-modal" class="modal-backdrop hidden">
     <div class="modal-box glass-card">
       <div class="modal-header">
-        <h3 id="bootstrap-title">Initial Super Admin Provisioning</h3>
-        <button type="button" class="icon-close" id="close-bootstrap-modal" aria-label="Close">✕</button>
+        <h3>Initial Super Admin Provisioning</h3>
+        <button type="button" class="icon-close" id="close-bootstrap-modal">✕</button>
       </div>
-      <p class="text-muted small-text">
-        This one-time setup provisions the central ASVIRO Super Admin account using the secret key configured in your Cloudflare Worker. Once provisioned, this endpoint locks permanently.
+      <p class="text-muted small-text" style="margin-bottom: 0.9rem;">
+        Provisions the root ASVIRO Super Admin account using your Cloudflare Worker secret key.
       </p>
+
+      <div id="boot-status-box" class="status-box hidden"></div>
+
       <form id="bootstrap-form" class="stack-form">
         <div class="form-group">
           <label for="boot-name">Super Admin Name</label>
-          <input type="text" id="boot-name" class="input-field" placeholder="ASVIRO Founder" required />
+          <input type="text" id="boot-name" class="input-field" placeholder="Arpit Kushwaha" required />
         </div>
         <div class="form-group">
           <label for="boot-email">Super Admin Email</label>
@@ -105,23 +335,77 @@
           <label for="boot-secret">Cloudflare Worker Bootstrap Secret</label>
           <input type="password" id="boot-secret" class="input-field" placeholder="Enter BOOTSTRAP_SECRET" required />
         </div>
-        <button type="submit" id="boot-submit-btn" class="btn btn-primary btn-block">Provision Super Admin</button>
+        <button type="submit" id="boot-submit-btn" class="btn btn-primary">Provision Super Admin</button>
       </form>
     </div>
   </div>
 
   <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import {
-      loginWithEmail,
-      registerWithEmail,
-      sendPasswordReset,
-      observeAuthState,
-      getRedirectPathForRole,
-      refreshSessionClaims
-    } from '/services/auth-service.js';
-    import { workerPost } from '/services/worker-api.js';
-    import { showToast, setButtonLoading } from '/components/ui-components.js';
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      sendPasswordResetEmail,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyCC0NeAmO-LG2EKpP5LEdhTM2H-k4CkRec',
+      authDomain: 'as-cbt.firebaseapp.com',
+      projectId: 'as-cbt',
+      storageBucket: 'as-cbt.firebasestorage.app',
+      messagingSenderId: '350548396491',
+      appId: '1:350548396491:web:293b999a999ddd466bce4e'
+    };
+
+    const WORKER_URL = 'https://round-surf-4e95asviro-cbt-worker.jboss56545.workers.dev';
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    function showStatus(boxId, message, type) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      box.textContent = message;
+      box.className = 'status-box ' + (type || '');
+      box.classList.remove('hidden');
+    }
+
+    function redirectByRole(role) {
+      if (role === 'super_admin') window.location.href = '/admin/index.html';
+      else if (role === 'institute_owner') window.location.href = '/institute/index.html';
+      else if (role === 'teacher') window.location.href = '/teacher/index.html';
+      else if (role === 'student') window.location.href = '/student/index.html';
+    }
+
+    async function callWorker(endpoint, payload) {
+      const user = auth.currentUser;
+      if (!user) throw new Error('Authentication session not active.');
+      const token = await user.getIdToken(true);
+      const res = await fetch(WORKER_URL + endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || ('Worker error (' + res.status + ')'));
+      }
+      return data;
+    }
+
+    // Tab switching
     const tabLogin = document.getElementById('tab-login');
     const tabRegister = document.getElementById('tab-register');
     const loginForm = document.getElementById('login-form');
@@ -145,94 +429,104 @@
       document.getElementById('reg-code').value = params.get('code').toUpperCase();
     }
 
-    let isProcessingAuth = false;
-
-    observeAuthState((user, profile) => {
-      if (user && profile && profile.role && !isProcessingAuth) {
-        window.location.href = getRedirectPathForRole(profile.role);
-      }
+    // Auto-redirect if already signed in with a role
+    let busy = false;
+    onAuthStateChanged(auth, async (user) => {
+      if (!user || busy) return;
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists() && snap.data().role) {
+          redirectByRole(snap.data().role);
+        }
+      } catch (_) {}
     });
 
+    // Sign In
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('login-email').value.trim();
       const password = document.getElementById('login-password').value;
-      if (!email || !password) {
-        showToast('Please enter email and password.', 'error');
-        return;
-      }
-
       const btn = document.getElementById('login-submit-btn');
-      setButtonLoading(btn, true, 'Signing in...');
-      isProcessingAuth = true;
+
+      busy = true;
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      showStatus('main-status-box', 'Verifying credentials...', '');
 
       try {
-        const { profile } = await loginWithEmail(email, password);
-        if (!profile || !profile.role) {
-          showToast('Account found, but no role assigned yet. Contact your institute.', 'warning');
-          isProcessingAuth = false;
-          setButtonLoading(btn, false, 'Sign In to Portal');
-          return;
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        const snap = await getDoc(doc(db, 'users', cred.user.uid));
+        if (!snap.exists() || !snap.data().role) {
+          throw new Error('Account exists, but no role is assigned yet. Use Initial Platform Owner Setup or Join via Code.');
         }
+        const profile = snap.data();
         if (profile.status === 'suspended') {
-          showToast('Your account is suspended. Contact your administrator.', 'error');
-          isProcessingAuth = false;
-          setButtonLoading(btn, false, 'Sign In to Portal');
-          return;
+          throw new Error('Your account is suspended. Contact administrator.');
         }
-        showToast('Login successful! Redirecting...', 'success');
-        window.location.href = getRedirectPathForRole(profile.role);
+        showStatus('main-status-box', 'Login successful! Opening dashboard...', 'success');
+        redirectByRole(profile.role);
       } catch (err) {
-        isProcessingAuth = false;
-        showToast(err.message || 'Login failed. Check credentials.', 'error');
-        setButtonLoading(btn, false, 'Sign In to Portal');
+        busy = false;
+        btn.disabled = false;
+        btn.textContent = 'Sign In to Portal';
+        showStatus('main-status-box', err.message || 'Sign in failed.', 'error');
       }
     });
 
+    // Join via Access Code
     registerForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const code = document.getElementById('reg-code').value.trim().toUpperCase();
       const name = document.getElementById('reg-name').value.trim();
       const email = document.getElementById('reg-email').value.trim();
       const password = document.getElementById('reg-password').value;
-
-      if (!code || !name || !email || password.length < 8) {
-        showToast('Fill all fields. Password must be at least 8 characters.', 'error');
-        return;
-      }
-
       const btn = document.getElementById('register-submit-btn');
-      setButtonLoading(btn, true, 'Verifying Access Code...');
-      isProcessingAuth = true;
+
+      busy = true;
+      btn.disabled = true;
+      btn.textContent = 'Verifying Access Code...';
+      showStatus('main-status-box', 'Creating account and verifying code...', '');
 
       try {
-        await registerWithEmail(email, password, name);
-        const res = await workerPost('/api/redeem-invite', { code, name });
-        await refreshSessionClaims();
-        showToast(`Welcome to ${res.instituteName || 'ASVIRO'}! Redirecting...`, 'success');
-        window.location.href = getRedirectPathForRole(res.role);
+        try {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await updateProfile(cred.user, { displayName: name });
+        } catch (authErr) {
+          if (authErr.code === 'auth/email-already-in-use') {
+            await signInWithEmailAndPassword(auth, email, password);
+          } else {
+            throw authErr;
+          }
+        }
+
+        const res = await callWorker('/api/redeem-invite', { code, name });
+        await auth.currentUser.getIdToken(true);
+        showStatus('main-status-box', 'Joined ' + (res.instituteName || 'institute') + '! Redirecting...', 'success');
+        redirectByRole(res.role);
       } catch (err) {
-        isProcessingAuth = false;
-        showToast(err.message || 'Registration failed. Check your Access Code.', 'error');
-        setButtonLoading(btn, false, 'Create Account & Join');
+        busy = false;
+        btn.disabled = false;
+        btn.textContent = 'Create Account & Join';
+        showStatus('main-status-box', err.message || 'Registration failed.', 'error');
       }
     });
 
+    // Forgot Password
     document.getElementById('forgot-password-btn').addEventListener('click', async () => {
       const email = document.getElementById('login-email').value.trim();
       if (!email) {
-        showToast('Enter your email address above first.', 'warning');
+        showStatus('main-status-box', 'Please enter your email address first.', 'error');
         return;
       }
       try {
-        await sendPasswordReset(email);
-        showToast('Password reset link sent to your email.', 'success');
+        await sendPasswordResetEmail(auth, email);
+        showStatus('main-status-box', 'Password reset email sent to ' + email, 'success');
       } catch (err) {
-        showToast(err.message || 'Could not send reset email.', 'error');
+        showStatus('main-status-box', err.message, 'error');
       }
     });
 
-    // Bootstrap Modal Handlers
+    // Super Admin Bootstrap Modal
     const bootModal = document.getElementById('bootstrap-modal');
     document.getElementById('open-bootstrap-modal').addEventListener('click', () => {
       bootModal.classList.remove('hidden');
@@ -247,21 +541,36 @@
       const email = document.getElementById('boot-email').value.trim();
       const password = document.getElementById('boot-password').value;
       const bootstrapSecret = document.getElementById('boot-secret').value.trim();
-
       const btn = document.getElementById('boot-submit-btn');
-      setButtonLoading(btn, true, 'Provisioning Super Admin...');
-      isProcessingAuth = true;
+
+      busy = true;
+      btn.disabled = true;
+      btn.textContent = 'Provisioning Super Admin...';
+      showStatus('boot-status-box', 'Step 1/2: Creating Firebase user...', '');
 
       try {
-        await registerWithEmail(email, password, name);
-        await workerPost('/api/bootstrap-super-admin', { name, bootstrapSecret });
-        await refreshSessionClaims();
-        showToast('Super Admin provisioned! Opening dashboard...', 'success');
+        try {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await updateProfile(cred.user, { displayName: name });
+        } catch (authErr) {
+          if (authErr.code === 'auth/email-already-in-use') {
+            await signInWithEmailAndPassword(auth, email, password);
+          } else {
+            throw authErr;
+          }
+        }
+
+        showStatus('boot-status-box', 'Step 2/2: Assigning Super Admin privileges via Worker...', '');
+        await callWorker('/api/bootstrap-super-admin', { name, bootstrapSecret });
+        await auth.currentUser.getIdToken(true);
+
+        showStatus('boot-status-box', 'Super Admin created! Opening Admin Dashboard...', 'success');
         window.location.href = '/admin/index.html';
       } catch (err) {
-        isProcessingAuth = false;
-        showToast(err.message || 'Bootstrap failed.', 'error');
-        setButtonLoading(btn, false, 'Provision Super Admin');
+        busy = false;
+        btn.disabled = false;
+        btn.textContent = 'Provision Super Admin';
+        showStatus('boot-status-box', err.message || 'Bootstrap failed.', 'error');
       }
     });
   </script>
