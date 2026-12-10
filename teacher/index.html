@@ -8,149 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/design-system.css" />
   <style>
-    :root {
-      --bg-void: #040711;
-      --border-glass: rgba(148, 163, 184, 0.16);
-      --text-main: #F8FAFC;
-      --text-soft: #CBD5E1;
-      --text-muted: #94A3B8;
-      --accent-cyan: #22D3EE;
-      --blue: #3B82F6;
-      --green: #10B981;
-      --amber: #F59E0B;
-      --red: #EF4444;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      background-color: var(--bg-void);
-      color: var(--text-main);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 15px;
-      line-height: 1.55;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--text-main); }
-    .hidden { display: none !important; }
-    .text-cyan { color: var(--accent-cyan); }
-    .text-green { color: #34D399; }
-    .text-amber { color: #FBBF24; }
-    .text-danger { color: #F87171; }
-    .text-muted { color: var(--text-muted); }
-    .small-text { font-size: 0.82rem; }
-    .mt-md { margin-top: 1rem; }
-    .mt-lg { margin-top: 1.4rem; }
-
-    .app-shell { display: flex; min-height: 100vh; }
-    .sidebar {
-      width: 270px;
-      background: rgba(7, 11, 25, 0.94);
-      border-right: 1px solid var(--border-glass);
-      padding: 1.35rem 1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      flex-shrink: 0;
-    }
-
-    .sidebar-brand { display: flex; align-items: center; gap: 0.75rem; }
-    .brand-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #2563EB, var(--accent-cyan));
-      color: #FFFFFF;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 1.2rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .brand-title { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.02rem; }
-    .brand-sub { display: block; font-size: 0.74rem; color: var(--text-muted); }
-
-    .sidebar-nav { display: flex; flex-direction: column; gap: 0.42rem; margin-top: 1.6rem; flex: 1; }
-    .nav-item {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-soft);
-      padding: 0.75rem 1rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .nav-item.active {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(6, 182, 212, 0.18));
-      border-color: rgba(34, 211, 238, 0.42);
-      color: #FFFFFF;
-    }
-
-    .sidebar-footer { border-top: 1px solid var(--border-glass); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
-    .user-chip { display: flex; align-items: center; gap: 0.7rem; }
-    .avatar-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: rgba(6, 182, 212, 0.2);
-      border: 1px solid var(--accent-cyan);
-      color: var(--accent-cyan);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.84rem;
-    }
-
-    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-    .topbar {
-      min-height: 70px;
-      padding: 0.85rem 1.2rem;
-      background: rgba(4, 7, 17, 0.88);
-      border-bottom: 1px solid var(--border-glass);
-      backdrop-filter: blur(18px);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-    .topbar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
-    .topbar-left h1 { font-size: 1.2rem; }
-    .topbar-right { display: flex; align-items: center; gap: 0.5rem; }
-
-    .content-container { padding: 1.25rem 1.1rem; max-width: 1140px; width: 100%; margin: 0 auto; }
-
-    .glass-card {
-      background: linear-gradient(165deg, rgba(19, 29, 56, 0.9) 0%, rgba(9, 14, 30, 0.96) 100%);
-      border: 1px solid var(--border-glass);
-      border-radius: 18px;
-      padding: 1.25rem;
-      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.68);
-    }
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
-    .kpi-card {
-      background: rgba(8, 13, 28, 0.88);
-      border: 1px solid rgba(34, 211, 238, 0.22);
-      border-radius: 14px;
-      padding: 0.95rem 1rem;
-    }
-    .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 700; display: block; }
-    .kpi-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 800; margin-top: 0.2rem; display: block; }
-
     .ai-modes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
     .ai-mode-card {
       background: rgba(15, 23, 42, 0.92);
@@ -171,80 +30,7 @@
     .ai-mode-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1rem; color: #FFFFFF; }
     .ai-mode-desc { font-size: 0.8rem; color: var(--text-muted); }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.24rem 0.66rem;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      font-weight: 700;
-      background: rgba(148, 163, 184, 0.16);
-      color: var(--text-soft);
-    }
-    .badge-cyan { background: rgba(6, 182, 212, 0.18); color: #67E8F9; border: 1px solid rgba(34, 211, 238, 0.36); }
-    .badge-green { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .badge-amber { background: rgba(245, 158, 11, 0.2); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.4); }
-    .badge-danger { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.65rem 1.15rem;
-      border-radius: 11px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      border: 1px solid transparent;
-      cursor: pointer;
-      min-height: 43px;
-    }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%); color: #FFFFFF; }
-    .btn-secondary { background: rgba(30, 41, 59, 0.92); color: #F8FAFC; border-color: rgba(148, 163, 184, 0.25); }
-    .btn-success { background: linear-gradient(135deg, #10B981, #059669); color: #FFFFFF; }
-    .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text-soft); border-color: rgba(148, 163, 184, 0.16); }
-    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.4); }
-    .btn-sm { padding: 0.42rem 0.85rem; font-size: 0.82rem; min-height: 36px; border-radius: 9px; }
-    .btn-block { width: 100%; }
-
-    .card-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
-    .responsive-list { display: flex; flex-direction: column; gap: 0.85rem; }
-
-    .list-row-card {
-      background: rgba(8, 13, 28, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 13px;
-      padding: 0.95rem 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .stack-form { display: flex; flex-direction: column; gap: 0.9rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.36rem; }
-    .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); }
-
-    .input-field {
-      width: 100%;
-      background: rgba(4, 7, 17, 0.94);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 11px;
-      color: #FFFFFF;
-      padding: 0.7rem 0.9rem;
-      font-size: 0.92rem;
-      font-family: inherit;
-      min-height: 44px;
-    }
     textarea.input-field { min-height: 92px; resize: vertical; }
-    .input-field:focus { outline: none; border-color: var(--accent-cyan); }
-
     .progress-bar-wrap {
       width: 100%;
       height: 12px;
@@ -259,7 +45,6 @@
       background: linear-gradient(90deg, #2563EB, #22D3EE);
       transition: width 0.3s ease;
     }
-
     .photo-preview-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
@@ -280,7 +65,6 @@
       border-radius: 8px;
       margin-bottom: 0.4rem;
     }
-
     .question-builder-card {
       background: rgba(8, 13, 28, 0.9);
       border: 1px solid rgba(34, 211, 238, 0.24);
@@ -290,77 +74,8 @@
       flex-direction: column;
       gap: 0.8rem;
     }
-
-    .empty-state {
-      text-align: center;
-      padding: 2rem 1rem;
-      color: var(--text-muted);
-      background: rgba(8, 13, 28, 0.55);
-      border: 1px dashed rgba(34, 211, 238, 0.28);
-      border-radius: 14px;
-    }
-
-    .toast-container {
-      position: fixed;
-      top: 1rem;
-      right: 1rem;
-      z-index: 95;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      max-width: 340px;
-      width: calc(100% - 2rem);
-    }
-    .toast-item {
-      background: rgba(13, 20, 40, 0.96);
-      border: 1px solid var(--accent-cyan);
-      color: #FFFFFF;
-      padding: 0.85rem 1rem;
-      border-radius: 12px;
-      font-size: 0.88rem;
-    }
-    .toast-item.error { border-color: var(--red); }
-    .toast-item.success { border-color: var(--green); }
-
-    .mobile-bottom-nav { display: none; }
-    .show-mobile-only { display: none; }
-
-    @media (max-width: 768px) {
-      .sidebar { display: none; }
-      .show-mobile-only { display: inline-flex !important; }
-      .grid-2, .grid-3, .kpi-grid { grid-template-columns: 1fr; }
-      .content-container { padding-bottom: 5.8rem; }
-      .mobile-bottom-nav {
-        display: flex;
-        position: fixed;
-        bottom: 0.65rem;
-        left: 0.5rem;
-        right: 0.5rem;
-        height: 64px;
-        background: rgba(9, 14, 30, 0.96);
-        border: 1px solid rgba(34, 211, 238, 0.28);
-        border-radius: 18px;
-        backdrop-filter: blur(20px);
-        z-index: 50;
-        justify-content: space-around;
-        align-items: center;
-      }
-      .bottom-nav-item {
-        background: none;
-        border: none;
-        color: var(--text-muted);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.12rem;
-        font-size: 1rem;
-        cursor: pointer;
-        padding: 0.35rem;
-        border-radius: 12px;
-      }
-      .bottom-nav-item span { font-size: 0.63rem; font-weight: 700; }
-      .bottom-nav-item.active { color: var(--accent-cyan); background: rgba(34, 211, 238, 0.12); }
-    }
+    .topbar-right { display: flex; align-items: center; gap: 0.5rem; }
+    .badge-amber { background: rgba(245, 158, 11, 0.2); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.4); }
   </style>
 </head>
 <body class="dashboard-body">
@@ -381,7 +96,7 @@
         <button type="button" class="nav-item" data-view="review">✅ Review Queue (<span id="review-badge-count">0</span>)</button>
         <button type="button" class="nav-item" data-view="bank">🗄️ My Question Bank</button>
         <button type="button" class="nav-item" data-view="create">➕ Build & Publish Test</button>
-        <button type="button" class="nav-item" data-view="tests">📝 My Tests & Results</button>
+        <button type="button" class="nav-item" data-view="tests">📊 My Tests & Results</button>
       </nav>
 
       <div class="sidebar-footer">
@@ -408,7 +123,6 @@
       </header>
 
       <main class="content-container">
-        <!-- 1. AI PAPER STUDIO -->
         <section id="view-ai-studio" class="dashboard-view">
           <div class="ai-modes-grid">
             <button type="button" class="ai-mode-card active" data-ai-card="topic">
@@ -419,17 +133,17 @@
             <button type="button" class="ai-mode-card" data-ai-card="pdf">
               <span class="ai-mode-icon">📄</span>
               <span class="ai-mode-title">Question Paper</span>
-              <span class="ai-mode-desc">Extract from PDF (up to 800 MB)</span>
+              <span class="ai-mode-desc">Extract or generate from PDF</span>
             </button>
             <button type="button" class="ai-mode-card" data-ai-card="notes">
               <span class="ai-mode-icon">📝</span>
               <span class="ai-mode-title">From Notes</span>
-              <span class="ai-mode-desc">AI generates MCQs from notes</span>
+              <span class="ai-mode-desc">AI generates MCQs from text</span>
             </button>
             <button type="button" class="ai-mode-card" data-ai-card="photo">
               <span class="ai-mode-icon">📷</span>
               <span class="ai-mode-title">From Photo</span>
-              <span class="ai-mode-desc">Extract from camera / image</span>
+              <span class="ai-mode-desc">Camera / gallery multi-page</span>
             </button>
           </div>
 
@@ -437,11 +151,7 @@
             <div class="grid-3">
               <div class="form-group">
                 <label>Exam Category *</label>
-                <select id="ai-exam-type" class="input-field">
-                  <option value="CUET">CUET UG (+5 / -1)</option>
-                  <option value="NEET">NEET UG (+4 / -1)</option>
-                  <option value="JEE">JEE Main (+4 / -1)</option>
-                </select>
+                <select id="ai-exam-type" class="input-field"></select>
               </div>
               <div class="form-group">
                 <label>Subject *</label>
@@ -470,7 +180,7 @@
                 <label>Chapter / Topic Name *</label>
                 <input type="text" id="ai-topic-input" class="input-field" placeholder="e.g., Electric Charges and Fields, Semiconductor Electronics..." />
               </div>
-              <button type="button" id="run-ai-topic-btn" class="btn btn-primary btn-block">🧪 Generate Custom MCQs with Dual-AI</button>
+              <button type="button" id="run-ai-topic-btn" class="btn btn-primary btn-block">🧪 Generate Custom MCQs with Gemini AI</button>
             </div>
 
             <div id="panel-ai-pdf" class="stack-form mt-md hidden">
@@ -488,16 +198,16 @@
                 </div>
               </div>
               <div class="form-group">
-                <label>Select PDF File (Supports Single Upload up to 800 MB) *</label>
-                <input type="file" id="ai-pdf-file" accept="application/pdf" class="input-field" />
+                <label>Select PDF File(s) (Supports Resumable Upload up to 800 MB) *</label>
+                <input type="file" id="ai-pdf-file" accept="application/pdf" multiple class="input-field" />
               </div>
-              <button type="button" id="run-ai-pdf-btn" class="btn btn-primary btn-block">📄 Upload & Process PDF with Dual-AI</button>
+              <button type="button" id="run-ai-pdf-btn" class="btn btn-primary btn-block">📄 Upload & Process PDF(s) with Gemini AI</button>
             </div>
 
             <div id="panel-ai-notes" class="stack-form mt-md hidden">
               <div class="form-group">
                 <label>Paste Study Notes / NCERT Paragraphs / Lecture Text *</label>
-                <textarea id="ai-notes-textarea" class="input-field" placeholder="Paste your notes or theory text here (Hindi or English)..."></textarea>
+                <textarea id="ai-notes-textarea" class="input-field" placeholder="Paste your notes or theory text here..."></textarea>
               </div>
               <button type="button" id="run-ai-notes-btn" class="btn btn-primary btn-block">📝 Generate MCQs from Notes</button>
             </div>
@@ -531,7 +241,7 @@
 
             <div id="ai-job-progress-box" class="mt-md hidden">
               <div class="card-header-row small-text">
-                <strong class="text-cyan" id="ai-job-status-text">Initializing Dual-AI pipeline...</strong>
+                <strong class="text-cyan" id="ai-job-status-text">Initializing AI pipeline...</strong>
                 <strong id="ai-job-pct-text">0%</strong>
               </div>
               <div class="progress-bar-wrap">
@@ -541,48 +251,47 @@
           </div>
         </section>
 
-        <!-- 2. REVIEW QUEUE -->
         <section id="view-review" class="dashboard-view hidden">
           <div class="glass-card">
             <div class="card-header-row">
               <div>
                 <h3>AI Draft Review & Verification Queue</h3>
-                <p class="text-muted small-text">Only your own AI drafts appear here. Approve them to add to your Question Bank.</p>
+                <p class="text-muted small-text">Teacher approval is mandatory before AI questions enter your Question Bank or live tests.</p>
               </div>
-              <button type="button" id="approve-all-review-btn" class="btn btn-success btn-sm">✅ Approve All Drafts</button>
+              <button type="button" id="approve-all-review-btn" class="btn btn-success btn-sm">✅ Approve All Ready Drafts</button>
             </div>
             <div id="review-queue-list" class="responsive-list mt-md"></div>
           </div>
         </section>
 
-        <!-- 3. MY QUESTION BANK -->
         <section id="view-bank" class="dashboard-view hidden">
           <div class="glass-card">
             <div class="card-header-row">
               <div>
                 <h3>My Approved Question Bank</h3>
-                <p class="text-muted small-text">Select questions below to assemble a CBT paper for your students.</p>
+                <p class="text-muted small-text">Filter and select approved questions to reuse in tests.</p>
               </div>
               <button type="button" id="use-selected-bank-btn" class="btn btn-primary btn-sm">➕ Use Selected in Test Builder (<span id="selected-bank-count">0</span>)</button>
+            </div>
+            <div class="filter-bar mt-md">
+              <input type="search" id="bank-search-input" class="input-field" placeholder="Search by question text or topic..." />
+              <select id="bank-exam-filter" class="input-field select-compact">
+                <option value="all">All Exams</option>
+              </select>
             </div>
             <div id="question-bank-list" class="responsive-list mt-md"></div>
           </div>
         </section>
 
-        <!-- 4. BUILD & PUBLISH CBT TEST -->
         <section id="view-create" class="dashboard-view hidden">
           <form id="create-test-form" class="stack-form">
             <div class="glass-card">
               <h3>CBT Examination Paper Builder</h3>
-              <p class="text-muted small-text">Once published, multiple students in the selected batch can attempt this test simultaneously, and all results will come exclusively to your dashboard.</p>
+              <p class="text-muted small-text">Once published, assigned students can take the CBT exam and results appear strictly in your dashboard.</p>
               <div class="grid-2 mt-md">
                 <div class="form-group">
                   <label>Examination Category *</label>
-                  <select id="test-exam-type" class="input-field" required>
-                    <option value="CUET">CUET UG (+5 / -1)</option>
-                    <option value="NEET">NEET UG (+4 / -1)</option>
-                    <option value="JEE">JEE Main (+4 / -1)</option>
-                  </select>
+                  <select id="test-exam-type" class="input-field" required></select>
                 </div>
                 <div class="form-group">
                   <label>Primary Subject *</label>
@@ -615,6 +324,16 @@
                   <input type="number" id="test-neg-marks" class="input-field" value="1" min="0" max="5" step="0.25" required />
                 </div>
               </div>
+              <div class="checkbox-group-row mt-md">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="test-randomize" />
+                  <span>Randomize question order per student</span>
+                </label>
+                <label class="checkbox-row">
+                  <input type="checkbox" id="test-release-results" checked />
+                  <span>Release scorecards immediately on submission</span>
+                </label>
+              </div>
             </div>
 
             <div class="glass-card">
@@ -632,13 +351,12 @@
           </form>
         </section>
 
-        <!-- 5. MY TESTS & ISOLATED STUDENT RESULTS -->
         <section id="view-tests" class="dashboard-view hidden">
           <div class="glass-card">
             <div class="card-header-row">
               <div>
                 <h3>My Conducted CBT Tests & Student Results</h3>
-                <p class="text-muted small-text">Strictly isolated: Only tests created by you and results of students who attempted your tests are shown here.</p>
+                <p class="text-muted small-text">Strictly isolated: Only tests created by you and results of students who attempted your tests appear here.</p>
               </div>
               <button type="button" id="refresh-my-results-btn" class="btn btn-secondary btn-sm">🔄 Refresh Results</button>
             </div>
@@ -650,18 +368,18 @@
               </select>
             </div>
 
-            <div class="kpi-grid mt-md">
-              <div class="kpi-card">
+            <div class="kpi-grid mt-md" style="grid-template-columns:repeat(3,1fr);">
+              <div class="glass-card kpi-card">
                 <span class="kpi-label">My Conducted Tests</span>
-                <strong class="kpi-val text-cyan" id="kpi-my-tests">0</strong>
+                <strong class="kpi-value text-cyan" id="kpi-my-tests">0</strong>
               </div>
-              <div class="kpi-card">
+              <div class="glass-card kpi-card">
                 <span class="kpi-label">Student Submissions</span>
-                <strong class="kpi-val text-green" id="kpi-my-submissions">0</strong>
+                <strong class="kpi-value text-green" id="kpi-my-submissions">0</strong>
               </div>
-              <div class="kpi-card">
+              <div class="glass-card kpi-card">
                 <span class="kpi-label">Average Accuracy</span>
-                <strong class="kpi-val" id="kpi-my-avg-acc">0%</strong>
+                <strong class="kpi-value" id="kpi-my-avg-acc">0%</strong>
               </div>
             </div>
 
@@ -685,10 +403,10 @@
   </nav>
 
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-    import { getAuth, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import { auth, db } from '/config/firebase-config.js';
+    import { apiPost } from '/services/worker-api.js';
+    import { signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import {
-      getFirestore,
       collection,
       doc,
       getDoc,
@@ -701,21 +419,6 @@
       limit,
       serverTimestamp
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-
-    const FIREBASE_CONFIG = {
-      apiKey: 'AIzaSyCC0NeAmO-LG2EKpP5LEdhTM2H-k4CkRec',
-      authDomain: 'as-cbt.firebaseapp.com',
-      projectId: 'as-cbt',
-      storageBucket: 'as-cbt.firebasestorage.app',
-      messagingSenderId: '350548396491',
-      appId: '1:350548396491:web:293b999a999ddd466bce4e'
-    };
-
-    const WORKER_URL = 'https://round-surf-4e95asviro-cbt-worker.jboss56545.workers.dev';
-
-    const app = initializeApp(FIREBASE_CONFIG);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
 
     let currentProfile = null;
     let currentInstitute = null;
@@ -738,24 +441,6 @@
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    async function callWorker(endpoint, payload) {
-      if (!auth.currentUser) throw new Error('Session loading, please wait 2 seconds and retry.');
-      const token = await auth.currentUser.getIdToken(true);
-      const res = await fetch(`${WORKER_URL}${endpoint}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify(payload)
-      });
-      const ct = res.headers.get('content-type') || '';
-      const raw = await res.text();
-      if (!ct.includes('application/json')) {
-        throw new Error(`Worker returned HTTP ${res.status} (non-JSON). Please redeploy workers/cbt-worker.js.`);
-      }
-      const data = JSON.parse(raw);
-      if (!res.ok || data.success === false) throw new Error(data.error || 'Request failed');
-      return data;
     }
 
     function setProgress(pct, label) {
@@ -867,10 +552,11 @@
         if (!topic) { showToast('Enter a topic name first.', 'error'); return; }
         const btn = document.getElementById('run-ai-topic-btn');
         btn.disabled = true;
-        setProgress(35, 'Generating MCQs with Primary Gemini + Groq Backup...');
+        setProgress(35, 'Generating structured MCQs with Gemini AI...');
         try {
-          const res = await callWorker('/api/ai/process-content', {
+          const res = await apiPost('/api/ai/process-content', {
             sourceType: 'topic',
+            sourceDocument: `Topic: ${topic}`,
             mode: 'generate',
             examType: document.getElementById('ai-exam-type').value,
             subject: document.getElementById('ai-subject').value,
@@ -889,68 +575,74 @@
       });
 
       document.getElementById('run-ai-pdf-btn').addEventListener('click', async () => {
-        const file = document.getElementById('ai-pdf-file').files?.[0];
-        if (!file) { showToast('Select a PDF file first.', 'error'); return; }
+        const files = Array.from(document.getElementById('ai-pdf-file').files || []);
+        if (files.length === 0) { showToast('Select at least one PDF file first.', 'error'); return; }
         const btn = document.getElementById('run-ai-pdf-btn');
         btn.disabled = true;
+        let totalGenerated = 0;
 
         try {
-          setProgress(10, `Initializing resumable stream (${(file.size / (1024 * 1024)).toFixed(1)} MB)...`);
-          const init = await callWorker('/api/ai/init-resumable-upload', {
-            fileName: file.name,
-            mimeType: file.type || 'application/pdf',
-            fileSize: file.size
-          });
-
-          const CHUNK_SIZE = 8 * 1024 * 1024;
-          let offset = 0;
-          let uploadedFileUri = '';
-
-          while (offset < file.size) {
-            const end = Math.min(offset + CHUNK_SIZE, file.size);
-            const chunk = file.slice(offset, end);
-            const isFinal = end >= file.size;
-            const command = isFinal ? 'upload, finalize' : 'upload';
-
-            const uploadRes = await fetch(init.uploadUrl, {
-              method: 'POST',
-              headers: {
-                'X-Goog-Upload-Offset': String(offset),
-                'X-Goog-Upload-Command': command
-              },
-              body: chunk
+          for (let fIdx = 0; fIdx < files.length; fIdx++) {
+            const file = files[fIdx];
+            setProgress(10, `File ${fIdx + 1}/${files.length}: Initializing upload (${(file.size / (1024 * 1024)).toFixed(1)} MB)...`);
+            const init = await apiPost('/api/ai/init-resumable-upload', {
+              fileName: file.name,
+              mimeType: file.type || 'application/pdf',
+              fileSize: file.size
             });
 
-            if (!uploadRes.ok) {
-              throw new Error(`Upload interrupted at ${(offset / (1024 * 1024)).toFixed(1)} MB (HTTP ${uploadRes.status}).`);
+            const CHUNK_SIZE = 8 * 1024 * 1024;
+            let offset = 0;
+            let uploadedFileUri = '';
+
+            while (offset < file.size) {
+              const end = Math.min(offset + CHUNK_SIZE, file.size);
+              const chunk = file.slice(offset, end);
+              const isFinal = end >= file.size;
+              const command = isFinal ? 'upload, finalize' : 'upload';
+
+              const uploadRes = await fetch(init.uploadUrl, {
+                method: 'POST',
+                headers: {
+                  'X-Goog-Upload-Offset': String(offset),
+                  'X-Goog-Upload-Command': command
+                },
+                body: chunk
+              });
+
+              if (!uploadRes.ok) {
+                throw new Error(`Upload interrupted at ${(offset / (1024 * 1024)).toFixed(1)} MB (HTTP ${uploadRes.status}).`);
+              }
+
+              if (isFinal) {
+                const meta = await uploadRes.json();
+                uploadedFileUri = meta.file?.uri || '';
+              }
+
+              offset = end;
+              const uploadPct = 10 + (offset / file.size) * 45;
+              setProgress(uploadPct, `Uploaded ${(offset / (1024 * 1024)).toFixed(1)} / ${(file.size / (1024 * 1024)).toFixed(1)} MB...`);
             }
 
-            if (isFinal) {
-              const meta = await uploadRes.json();
-              uploadedFileUri = meta.file?.uri || '';
-            }
+            if (!uploadedFileUri) throw new Error('PDF upload completed, but file URI was not returned.');
 
-            offset = end;
-            const uploadPct = 10 + (offset / file.size) * 45;
-            setProgress(uploadPct, `Uploaded ${(offset / (1024 * 1024)).toFixed(1)} / ${(file.size / (1024 * 1024)).toFixed(1)} MB...`);
+            setProgress(68, `AI extracting structured questions from ${file.name}...`);
+            const result = await apiPost('/api/ai/process-file-uri', {
+              jobId: init.jobId,
+              fileUri: uploadedFileUri,
+              fileName: file.name,
+              mimeType: file.type || 'application/pdf',
+              mode: document.getElementById('ai-pdf-mode').value,
+              examType: document.getElementById('ai-exam-type').value,
+              subject: document.getElementById('ai-subject').value,
+              count: Number(document.getElementById('ai-count').value),
+              pageRange: document.getElementById('ai-pdf-pages').value.trim() || 'all'
+            });
+            totalGenerated += result.count || 0;
           }
 
-          if (!uploadedFileUri) throw new Error('PDF upload completed, but file URI was not returned.');
-
-          setProgress(65, 'AI reading PDF & extracting structured CBT questions...');
-          const result = await callWorker('/api/ai/process-file-uri', {
-            jobId: init.jobId,
-            fileUri: uploadedFileUri,
-            mimeType: file.type || 'application/pdf',
-            mode: document.getElementById('ai-pdf-mode').value,
-            examType: document.getElementById('ai-exam-type').value,
-            subject: document.getElementById('ai-subject').value,
-            count: Number(document.getElementById('ai-count').value),
-            pageRange: document.getElementById('ai-pdf-pages').value.trim() || 'all'
-          });
-
-          setProgress(100, `Done! Extracted ${result.count} questions into Review Queue.`);
-          showToast(`${result.count} questions ready for review!`, 'success');
+          setProgress(100, `Done! Added ${totalGenerated} questions into Review Queue.`);
+          showToast(`${totalGenerated} questions ready for teacher review!`, 'success');
           await loadQuestionBank();
           document.querySelector('[data-view="review"]').click();
         } catch (err) {
@@ -967,8 +659,9 @@
         btn.disabled = true;
         setProgress(45, 'Generating MCQs from notes...');
         try {
-          const res = await callWorker('/api/ai/process-content', {
+          const res = await apiPost('/api/ai/process-content', {
             sourceType: 'notes',
+            sourceDocument: 'Pasted Study Notes',
             mode: 'generate',
             examType: document.getElementById('ai-exam-type').value,
             subject: document.getElementById('ai-subject').value,
@@ -1004,8 +697,9 @@
         btn.disabled = true;
         setProgress(50, `Scanning ${capturedPhotos.length} page image(s) with Vision AI...`);
         try {
-          const res = await callWorker('/api/ai/process-content', {
+          const res = await apiPost('/api/ai/process-content', {
             sourceType: 'photo',
+            sourceDocument: `Scanned Pages (${capturedPhotos.length})`,
             mode: document.getElementById('ai-photo-mode').value,
             examType: document.getElementById('ai-exam-type').value,
             subject: document.getElementById('ai-subject').value,
@@ -1058,60 +752,121 @@
         <div class="question-builder-card">
           <div class="card-header-row">
             <div class="badge-row">
-              <span class="badge badge-cyan">${escapeHtml(q.subject)} • ${escapeHtml(q.topic)}</span>
+              <span class="badge badge-cyan">${escapeHtml(q.examType)} • ${escapeHtml(q.subject)} • ${escapeHtml(q.topic)}</span>
+              ${q.sourcePage ? `<span class="badge">Page ${q.sourcePage}</span>` : ''}
               <span class="badge ${q.reviewStatus === 'needs_review' ? 'badge-amber' : 'badge-green'}">
-                ${q.reviewStatus === 'needs_review' ? '⚠️ Needs Review' : 'Ready'} (${Math.round((q.confidence || 0.9) * 100)}%)
+                ${q.reviewStatus === 'needs_review' ? '⚠️ Flagged: Verify Answer' : 'Ready for Approval'}
               </span>
             </div>
             <div class="badge-row">
+              <button type="button" class="btn btn-secondary btn-sm" data-regen-q="${q.id}">🔄 Regenerate</button>
               <button type="button" class="btn btn-success btn-sm" data-approve-q="${q.id}">✅ Approve</button>
               <button type="button" class="btn btn-danger btn-sm" data-reject-q="${q.id}">✕ Reject</button>
             </div>
           </div>
-          <p><strong>Q:</strong> ${escapeHtml(q.question)}</p>
+          <textarea class="input-field" data-edit-draft-q="${q.id}">${escapeHtml(q.question)}</textarea>
           <div class="grid-2 small-text">
             <div><strong>A:</strong> ${escapeHtml(q.options?.A)}</div>
             <div><strong>B:</strong> ${escapeHtml(q.options?.B)}</div>
             <div><strong>C:</strong> ${escapeHtml(q.options?.C)}</div>
             <div><strong>D:</strong> ${escapeHtml(q.options?.D)}</div>
           </div>
-          <div class="small-text text-green"><strong>Correct Answer:</strong> Option ${escapeHtml(q.correctOption)} ${q.explanation ? `• ${escapeHtml(q.explanation)}` : ''}</div>
+          <div class="card-header-row small-text">
+            <div class="text-green"><strong>Correct Option:</strong>
+              <select class="input-field" style="width:auto;display:inline-block;min-height:34px;padding:0.2rem 0.5rem;" data-edit-draft-ans="${q.id}">
+                ${['A', 'B', 'C', 'D'].map((opt) => `<option value="${opt}" ${q.correctOption === opt ? 'selected' : ''}>Option ${opt}</option>`).join('')}
+              </select>
+            </div>
+            <span class="text-muted">${escapeHtml(q.explanation || '')}</span>
+          </div>
         </div>
       `).join('');
 
       el.querySelectorAll('[data-approve-q]').forEach((btn) => {
         btn.addEventListener('click', async () => {
-          await updateDoc(doc(db, 'questionBank', btn.dataset.approveQ), { reviewStatus: 'approved' });
-          showToast('Question approved & saved to your Question Bank!', 'success');
+          const id = btn.dataset.approveQ;
+          const editedText = el.querySelector(`[data-edit-draft-q="${id}"]`)?.value.trim();
+          const editedAns = el.querySelector(`[data-edit-draft-ans="${id}"]`)?.value;
+          const updates = { reviewStatus: 'approved', uncertain: false };
+          if (editedText) updates.question = editedText;
+          if (editedAns) updates.correctOption = editedAns;
+          await updateDoc(doc(db, 'questionBank', id), updates);
+          showToast('Question approved & saved to Question Bank!', 'success');
           await loadQuestionBank();
+        });
+      });
+
+      el.querySelectorAll('[data-regen-q]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.regenQ;
+          const draft = drafts.find((d) => d.id === id);
+          if (!draft) return;
+          btn.disabled = true;
+          btn.textContent = 'Regenerating...';
+          try {
+            const res = await apiPost('/api/ai/regenerate-question', {
+              examType: draft.examType,
+              subject: draft.subject,
+              topic: draft.topic,
+              question: draft.question
+            });
+            if (res.question) {
+              await updateDoc(doc(db, 'questionBank', id), {
+                question: res.question.question,
+                options: res.question.options,
+                correctOption: res.question.correctOption,
+                explanation: res.question.explanation,
+                reviewStatus: 'pending',
+                uncertain: false
+              });
+              showToast('Question regenerated!', 'success');
+              await loadQuestionBank();
+            }
+          } catch (err) {
+            showToast(err.message, 'error');
+            btn.disabled = false;
+            btn.textContent = '🔄 Regenerate';
+          }
         });
       });
 
       el.querySelectorAll('[data-reject-q]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           await deleteDoc(doc(db, 'questionBank', btn.dataset.rejectQ));
-          showToast('Draft removed.', 'info');
+          showToast('Draft deleted.', 'info');
           await loadQuestionBank();
         });
       });
     }
 
     document.getElementById('approve-all-review-btn').addEventListener('click', async () => {
-      const drafts = bankQuestionsCache.filter((q) => q.reviewStatus === 'pending' || q.reviewStatus === 'needs_review');
-      for (const d of drafts) {
+      const readyDrafts = bankQuestionsCache.filter((q) => q.reviewStatus === 'pending');
+      if (readyDrafts.length === 0) {
+        showToast('No unflagged drafts ready for bulk approval.', 'warning');
+        return;
+      }
+      for (const d of readyDrafts) {
         await updateDoc(doc(db, 'questionBank', d.id), { reviewStatus: 'approved' });
       }
-      showToast(`Approved ${drafts.length} questions into your Question Bank!`, 'success');
+      showToast(`Approved ${readyDrafts.length} ready questions into your Question Bank!`, 'success');
       await loadQuestionBank();
     });
 
     function renderApprovedBank(approved) {
+      const term = (document.getElementById('bank-search-input')?.value || '').trim().toLowerCase();
+      const examFilter = document.getElementById('bank-exam-filter')?.value || 'all';
+      const filtered = approved.filter((q) => {
+        const okExam = examFilter === 'all' || q.examType === examFilter;
+        const okText = !term || (q.question || '').toLowerCase().includes(term) || (q.topic || '').toLowerCase().includes(term);
+        return okExam && okText;
+      });
+
       const el = document.getElementById('question-bank-list');
-      if (approved.length === 0) {
-        el.innerHTML = '<div class="empty-state">No approved questions in your bank yet. Approve drafts from the Review Queue!</div>';
+      if (filtered.length === 0) {
+        el.innerHTML = '<div class="empty-state">No approved questions match your filter.</div>';
         return;
       }
-      el.innerHTML = approved.map((q) => `
+      el.innerHTML = filtered.map((q) => `
         <div class="question-builder-card">
           <div class="card-header-row">
             <label style="display:flex;align-items:center;gap:0.55rem;cursor:pointer;">
@@ -1132,6 +887,13 @@
         });
       });
     }
+
+    document.getElementById('bank-search-input')?.addEventListener('input', () => {
+      renderApprovedBank(bankQuestionsCache.filter((q) => q.reviewStatus === 'approved'));
+    });
+    document.getElementById('bank-exam-filter')?.addEventListener('change', () => {
+      renderApprovedBank(bankQuestionsCache.filter((q) => q.reviewStatus === 'approved'));
+    });
 
     document.getElementById('use-selected-bank-btn').addEventListener('click', () => {
       const chosen = bankQuestionsCache.filter((q) => selectedBankIds.has(q.id));
@@ -1175,12 +937,12 @@
             );
 
         const resultsQuery = currentProfile.role === 'institute_owner'
-          ? query(collection(db, 'results'), where('instituteId', '==', currentInstitute.id), limit(200))
+          ? query(collection(db, 'results'), where('instituteId', '==', currentInstitute.id), limit(250))
           : query(
               collection(db, 'results'),
               where('instituteId', '==', currentInstitute.id),
               where('teacherId', '==', currentProfile.uid),
-              limit(200)
+              limit(250)
             );
 
         const [tSnap, rSnap] = await Promise.all([getDocs(testsQuery), getDocs(resultsQuery)]);
@@ -1227,7 +989,12 @@
                 </div>
                 <h3 class="mt-md">${escapeHtml(t.title)}</h3>
                 <p class="text-muted small-text mt-md">${t.questionCount} Qs • ${t.durationMinutes} Mins • Batch: ${escapeHtml(t.batchId || 'General')}</p>
-                <button type="button" class="btn btn-secondary btn-sm btn-block mt-md" data-filter-test="${t.id}">View This Test's Results →</button>
+                <div class="badge-row mt-md">
+                  <button type="button" class="btn btn-secondary btn-sm" data-filter-test="${t.id}">View Results →</button>
+                  ${t.releaseResults === false
+                    ? `<button type="button" class="btn btn-success btn-sm" data-release-test="${t.id}">Release Results</button>`
+                    : `<span class="badge badge-green">Results Released</span>`}
+                </div>
               </article>
             `;
           }).join('');
@@ -1239,9 +1006,17 @@
         });
       });
 
+      document.querySelectorAll('[data-release-test]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await updateDoc(doc(db, 'tests', btn.dataset.releaseTest), { releaseResults: true });
+          showToast('Results released to students!', 'success');
+          await loadMyTestsAndResults();
+        });
+      });
+
       const resEl = document.getElementById('teacher-isolated-results-list');
       if (filteredResults.length === 0) {
-        resEl.innerHTML = '<div class="empty-state">No students have submitted this test yet. Once students finish, their rank & scorecards will appear here automatically!</div>';
+        resEl.innerHTML = '<div class="empty-state">No student submissions recorded for this test yet.</div>';
         return;
       }
 
@@ -1281,7 +1056,8 @@
       });
 
       document.getElementById('add-manual-q-btn').addEventListener('click', () => {
-        builderQuestions.push({ text: '', optA: '', optB: '', optC: '', optD: '', correct: 'A', topic: 'General', subject: 'Physics', explanation: '' });
+        const defaultSub = document.getElementById('test-subject').value || 'Physics';
+        builderQuestions.push({ text: '', optA: '', optB: '', optC: '', optD: '', correct: 'A', topic: 'General', subject: defaultSub, explanation: '' });
         renderBuilderQuestions();
       });
 
@@ -1312,6 +1088,8 @@
             durationMinutes: Number(document.getElementById('test-duration').value) || 45,
             positiveMarks: Number(document.getElementById('test-pos-marks').value) || 4,
             negativeMarks: Number(document.getElementById('test-neg-marks').value) || 1,
+            randomizeQuestions: document.getElementById('test-randomize').checked,
+            releaseResults: document.getElementById('test-release-results').checked,
             questionCount: sanitized.length,
             status: 'published',
             createdBy: currentProfile.uid,
@@ -1343,16 +1121,23 @@
           </div>
           <textarea class="input-field" data-bq-f="text" data-bq-i="${i}">${escapeHtml(q.text)}</textarea>
           <div class="grid-2">
-            <input type="text" class="input-field" data-bq-f="optA" data-bq-i="${i}" value="${escapeHtml(q.optA)}" />
-            <input type="text" class="input-field" data-bq-f="optB" data-bq-i="${i}" value="${escapeHtml(q.optB)}" />
-            <input type="text" class="input-field" data-bq-f="optC" data-bq-i="${i}" value="${escapeHtml(q.optC)}" />
-            <input type="text" class="input-field" data-bq-f="optD" data-bq-i="${i}" value="${escapeHtml(q.optD)}" />
+            <input type="text" class="input-field" data-bq-f="optA" data-bq-i="${i}" value="${escapeHtml(q.optA)}" placeholder="Option A" />
+            <input type="text" class="input-field" data-bq-f="optB" data-bq-i="${i}" value="${escapeHtml(q.optB)}" placeholder="Option B" />
+            <input type="text" class="input-field" data-bq-f="optC" data-bq-i="${i}" value="${escapeHtml(q.optC)}" placeholder="Option C" />
+            <input type="text" class="input-field" data-bq-f="optD" data-bq-i="${i}" value="${escapeHtml(q.optD)}" placeholder="Option D" />
+          </div>
+          <div class="grid-2">
+            <select class="input-field" data-bq-f="correct" data-bq-i="${i}">
+              ${['A', 'B', 'C', 'D'].map((opt) => `<option value="${opt}" ${q.correct === opt ? 'selected' : ''}>Correct: ${opt}</option>`).join('')}
+            </select>
+            <input type="text" class="input-field" data-bq-f="topic" data-bq-i="${i}" value="${escapeHtml(q.topic)}" placeholder="Topic" />
           </div>
         </div>
       `).join('');
 
       document.querySelectorAll('[data-bq-f]').forEach((el) => {
         el.addEventListener('input', () => { builderQuestions[Number(el.dataset.bqI)][el.dataset.bqF] = el.value; });
+        el.addEventListener('change', () => { builderQuestions[Number(el.dataset.bqI)][el.dataset.bqF] = el.value; });
       });
       document.querySelectorAll('[data-rm-bq]').forEach((btn) => {
         btn.addEventListener('click', () => { builderQuestions.splice(Number(btn.dataset.rmBq), 1); renderBuilderQuestions(); });
@@ -1384,7 +1169,7 @@
 
       document.getElementById('inst-brand-name').textContent = currentInstitute.name || 'Faculty Portal';
       document.getElementById('teacher-name-display').textContent = profile.name || 'Teacher';
-      const enabled = currentInstitute.enabledExams || ['CUET', 'NEET', 'JEE'];
+      const enabled = currentInstitute.enabledExams || ['CUET'];
       const lockedSubject = profile.role === 'teacher' && profile.assignedSubject && profile.assignedSubject !== 'ALL'
         ? profile.assignedSubject
         : '';
@@ -1406,10 +1191,16 @@
       const examLabels = {
         CUET: 'CUET UG (+5 / -1)',
         NEET: 'NEET UG (+4 / -1)',
-        JEE: 'JEE Main (+4 / -1)'
+        JEE: 'JEE Main (+4 / -1)',
+        NDA: 'NDA (+2.5 / -0.83)',
+        CTET: 'CTET (+1 / 0)',
+        PTET: 'PTET (+3 / 0)',
+        UPSC: 'UPSC Prelims (+2 / -0.66)',
+        SCHOOL: 'School / College (+1 / 0)'
       };
       document.getElementById('ai-exam-type').innerHTML = enabled.map((ex) => `<option value="${escapeHtml(ex)}">${escapeHtml(examLabels[ex] || ex)}</option>`).join('');
       document.getElementById('test-exam-type').innerHTML = enabled.map((ex) => `<option value="${escapeHtml(ex)}">${escapeHtml(examLabels[ex] || ex)}</option>`).join('');
+      document.getElementById('bank-exam-filter').innerHTML = `<option value="all">All Exams</option>` + enabled.map((ex) => `<option value="${escapeHtml(ex)}">${escapeHtml(ex)}</option>`).join('');
 
       document.getElementById('test-exam-type').addEventListener('change', (e) => {
         const val = e.target.value;
