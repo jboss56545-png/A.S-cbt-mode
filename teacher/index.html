@@ -4,19 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#040711" />
-  <title>Student Portal & AI Self-Practice | ASVIRO CBT MODE</title>
+  <title>Faculty AI Studio & Isolated Results | ASVIRO CBT MODE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #070A12;
+      --bg-void: #040711;
       --border-glass: rgba(148, 163, 184, 0.16);
       --text-main: #F8FAFC;
       --text-soft: #CBD5E1;
       --text-muted: #94A3B8;
       --accent-cyan: #22D3EE;
-      --accent-purple: #8B5CF6;
       --blue: #3B82F6;
       --green: #10B981;
       --amber: #F59E0B;
@@ -48,7 +47,7 @@
     .app-shell { display: flex; min-height: 100vh; }
     .sidebar {
       width: 270px;
-      background: rgba(10, 14, 26, 0.96);
+      background: rgba(7, 11, 25, 0.94);
       border-right: 1px solid var(--border-glass);
       padding: 1.35rem 1rem;
       display: flex;
@@ -73,26 +72,27 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
     .brand-title { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.02rem; }
     .brand-sub { display: block; font-size: 0.74rem; color: var(--text-muted); }
 
-    .sidebar-nav { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 1.7rem; flex: 1; }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 0.42rem; margin-top: 1.6rem; flex: 1; }
     .nav-item {
       width: 100%;
       text-align: left;
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-soft);
-      padding: 0.76rem 1rem;
+      padding: 0.75rem 1rem;
       border-radius: 12px;
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
     }
     .nav-item.active {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(6, 182, 212, 0.18));
-      border-color: rgba(139, 92, 246, 0.5);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(6, 182, 212, 0.18));
+      border-color: rgba(34, 211, 238, 0.42);
       color: #FFFFFF;
     }
 
@@ -114,9 +114,9 @@
 
     .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .topbar {
-      min-height: 68px;
+      min-height: 70px;
       padding: 0.85rem 1.2rem;
-      background: rgba(7, 10, 18, 0.9);
+      background: rgba(4, 7, 17, 0.88);
       border-bottom: 1px solid var(--border-glass);
       backdrop-filter: blur(18px);
       display: flex;
@@ -130,98 +130,69 @@
     }
     .topbar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
     .topbar-left h1 { font-size: 1.2rem; }
+    .topbar-right { display: flex; align-items: center; gap: 0.5rem; }
 
-    .content-container { padding: 1.2rem 1rem; max-width: 960px; width: 100%; margin: 0 auto; }
+    .content-container { padding: 1.25rem 1.1rem; max-width: 1140px; width: 100%; margin: 0 auto; }
 
     .glass-card {
-      background: linear-gradient(180deg, rgba(22, 28, 45, 0.94) 0%, rgba(14, 19, 32, 0.98) 100%);
+      background: linear-gradient(165deg, rgba(19, 29, 56, 0.9) 0%, rgba(9, 14, 30, 0.96) 100%);
       border: 1px solid var(--border-glass);
       border-radius: 18px;
-      padding: 1.2rem;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+      padding: 1.25rem;
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.68);
     }
 
-    .practice-grid-4 {
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+    .kpi-card {
+      background: rgba(8, 13, 28, 0.88);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+    }
+    .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 700; display: block; }
+    .kpi-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 800; margin-top: 0.2rem; display: block; }
+
+    .ai-modes-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.85rem;
-      margin-top: 0.75rem;
     }
-    .practice-card-btn {
-      background: rgba(24, 30, 48, 0.95);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+    .ai-mode-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 16px;
       padding: 1.15rem 1rem;
       text-align: left;
       cursor: pointer;
       transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
     }
-    .practice-card-btn:hover {
-      border-color: var(--accent-purple);
+    .ai-mode-card:hover, .ai-mode-card.active {
+      border-color: var(--accent-cyan);
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.22), rgba(6, 182, 212, 0.14));
       transform: translateY(-2px);
     }
-    .practice-card-icon { font-size: 1.75rem; display: block; margin-bottom: 0.45rem; }
-    .practice-card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.02rem; color: #FFFFFF; display: block; }
-    .practice-card-sub { font-size: 0.8rem; color: var(--text-muted); display: block; margin-top: 0.15rem; }
-
-    .stream-pills-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-top: 0.85rem;
-    }
-    .stream-pill {
-      padding: 0.48rem 1rem;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(24, 30, 48, 0.95);
-      color: var(--text-soft);
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .stream-pill.active {
-      background: linear-gradient(135deg, #8B5CF6, #7C3AED);
-      border-color: #A78BFA;
-      color: #FFFFFF;
-      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4);
-    }
-
-    .subject-topic-card {
-      background: rgba(18, 23, 38, 0.96);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-top: 3px solid #3B82F6;
-      border-radius: 16px;
-      padding: 1.1rem;
-      margin-top: 0.9rem;
-    }
-    .subject-topic-card.chem { border-top-color: #F59E0B; }
-    .subject-topic-card.bio { border-top-color: #10B981; }
-    .subject-topic-card.math { border-top-color: #8B5CF6; }
-
-    .weak-topic-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.7rem 0;
-      border-top: 1px solid rgba(148, 163, 184, 0.1);
-      gap: 0.5rem;
-    }
-    .weak-topic-row:first-child { border-top: none; }
+    .ai-mode-icon { font-size: 1.65rem; margin-bottom: 0.2rem; }
+    .ai-mode-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1rem; color: #FFFFFF; }
+    .ai-mode-desc { font-size: 0.8rem; color: var(--text-muted); }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 0.25rem 0.68rem;
+      padding: 0.24rem 0.66rem;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       background: rgba(148, 163, 184, 0.16);
       color: var(--text-soft);
     }
     .badge-cyan { background: rgba(6, 182, 212, 0.18); color: #67E8F9; border: 1px solid rgba(34, 211, 238, 0.36); }
-    .badge-green { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .badge-danger { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .badge-green { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-amber { background: rgba(245, 158, 11, 0.2); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-danger { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     .btn {
       display: inline-flex;
@@ -235,18 +206,22 @@
       border: 1px solid transparent;
       cursor: pointer;
       min-height: 43px;
-      text-decoration: none;
     }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%); color: #FFFFFF; }
+    .btn-secondary { background: rgba(30, 41, 59, 0.92); color: #F8FAFC; border-color: rgba(148, 163, 184, 0.25); }
+    .btn-success { background: linear-gradient(135deg, #10B981, #059669); color: #FFFFFF; }
     .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text-soft); border-color: rgba(148, 163, 184, 0.16); }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.4); }
     .btn-sm { padding: 0.42rem 0.85rem; font-size: 0.82rem; min-height: 36px; border-radius: 9px; }
     .btn-block { width: 100%; }
 
     .card-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
-    .responsive-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+    .responsive-list { display: flex; flex-direction: column; gap: 0.85rem; }
+
     .list-row-card {
-      background: rgba(15, 20, 35, 0.9);
+      background: rgba(8, 13, 28, 0.88);
       border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 13px;
       padding: 0.95rem 1.05rem;
@@ -257,9 +232,15 @@
       gap: 0.75rem;
     }
 
+    .stack-form { display: flex; flex-direction: column; gap: 0.9rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.36rem; }
+    .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--text-soft); }
+
     .input-field {
       width: 100%;
-      background: rgba(7, 10, 18, 0.95);
+      background: rgba(4, 7, 17, 0.94);
       border: 1px solid rgba(148, 163, 184, 0.25);
       border-radius: 11px;
       color: #FFFFFF;
@@ -268,93 +249,85 @@
       font-family: inherit;
       min-height: 44px;
     }
-    textarea.input-field { min-height: 88px; }
-    .stack-form { display: flex; flex-direction: column; gap: 0.85rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+    textarea.input-field { min-height: 92px; resize: vertical; }
+    .input-field:focus { outline: none; border-color: var(--accent-cyan); }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 5, 15, 0.88);
-      backdrop-filter: blur(10px);
-      z-index: 60;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-    .modal-box { width: 100%; max-width: 620px; max-height: 92vh; overflow-y: auto; }
-    .icon-close { background: rgba(255, 255, 255, 0.1); border: none; color: #FFFFFF; width: 34px; height: 34px; border-radius: 9px; cursor: pointer; }
-
-    .cbt-opt-btn {
+    .progress-bar-wrap {
       width: 100%;
-      text-align: left;
-      background: rgba(15, 20, 35, 0.95);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 12px;
-      padding: 0.8rem 0.95rem;
-      color: #F8FAFC;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-size: 0.9rem;
-    }
-    .cbt-opt-btn.selected {
-      background: rgba(139, 92, 246, 0.22);
-      border-color: #A78BFA;
-    }
-    .cbt-opt-key {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(30, 41, 59, 0.95);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-    }
-    .cbt-opt-btn.selected .cbt-opt-key {
-      background: #8B5CF6;
-      color: #FFFFFF;
-    }
-    .progress-track {
-      width: 100%;
-      height: 10px;
+      height: 12px;
       background: rgba(148, 163, 184, 0.16);
       border-radius: 999px;
       overflow: hidden;
-      margin: 0.5rem 0;
+      margin: 0.65rem 0;
     }
-    .progress-fill {
+    .progress-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #8B5CF6, #22D3EE);
-      transition: width 0.25s ease;
+      background: linear-gradient(90deg, #2563EB, #22D3EE);
+      transition: width 0.3s ease;
     }
-    .kpi-mini-grid {
+
+    .photo-preview-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
     }
-    .kpi-mini-box {
-      background: rgba(15, 20, 35, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+    .photo-thumb-card {
+      background: rgba(8, 13, 28, 0.9);
+      border: 1px solid rgba(34, 211, 238, 0.3);
       border-radius: 12px;
-      padding: 0.75rem;
+      padding: 0.45rem;
       text-align: center;
+    }
+    .photo-thumb-card img {
+      width: 100%;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 0.4rem;
+    }
+
+    .question-builder-card {
+      background: rgba(8, 13, 28, 0.9);
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      border-radius: 14px;
+      padding: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
     }
 
     .empty-state {
       text-align: center;
       padding: 2rem 1rem;
       color: var(--text-muted);
-      background: rgba(15, 20, 35, 0.6);
+      background: rgba(8, 13, 28, 0.55);
       border: 1px dashed rgba(34, 211, 238, 0.28);
       border-radius: 14px;
     }
+
+    .toast-container {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-width: 340px;
+      width: calc(100% - 2rem);
+    }
+    .toast-item {
+      background: rgba(13, 20, 40, 0.96);
+      border: 1px solid var(--accent-cyan);
+      color: #FFFFFF;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+    }
+    .toast-item.error { border-color: var(--red); }
+    .toast-item.success { border-color: var(--green); }
 
     .mobile-bottom-nav { display: none; }
     .show-mobile-only { display: none; }
@@ -362,17 +335,17 @@
     @media (max-width: 768px) {
       .sidebar { display: none; }
       .show-mobile-only { display: inline-flex !important; }
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .kpi-grid { grid-template-columns: 1fr; }
       .content-container { padding-bottom: 5.8rem; }
       .mobile-bottom-nav {
         display: flex;
         position: fixed;
         bottom: 0.65rem;
-        left: 0.75rem;
-        right: 0.75rem;
+        left: 0.5rem;
+        right: 0.5rem;
         height: 64px;
-        background: rgba(12, 16, 29, 0.96);
-        border: 1px solid rgba(139, 92, 246, 0.35);
+        background: rgba(9, 14, 30, 0.96);
+        border: 1px solid rgba(34, 211, 238, 0.28);
         border-radius: 18px;
         backdrop-filter: blur(20px);
         z-index: 50;
@@ -386,40 +359,44 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.15rem;
-        font-size: 1.08rem;
+        gap: 0.12rem;
+        font-size: 1rem;
         cursor: pointer;
-        padding: 0.38rem 0.6rem;
+        padding: 0.35rem 0.35rem;
         border-radius: 12px;
       }
-      .bottom-nav-item span { font-size: 0.68rem; font-weight: 700; }
-      .bottom-nav-item.active { color: #A78BFA; background: rgba(139, 92, 246, 0.16); }
+      .bottom-nav-item span { font-size: 0.63rem; font-weight: 700; }
+      .bottom-nav-item.active { color: var(--accent-cyan); background: rgba(34, 211, 238, 0.12); }
     }
   </style>
 </head>
 <body class="dashboard-body">
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
   <div class="app-shell">
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <span class="brand-badge">S</span>
+        <span class="brand-badge" id="inst-logo-badge">T</span>
         <div>
-          <span class="brand-title" id="inst-brand-name">Student Portal</span>
+          <span class="brand-title" id="inst-brand-name">Faculty Portal</span>
           <span class="brand-sub">ASVIRO AI + CBT Engine</span>
         </div>
       </div>
 
       <nav class="sidebar-nav">
-        <button type="button" class="nav-item active" data-view="tests">🖥️ Assigned Institute Tests</button>
-        <button type="button" class="nav-item" data-view="practice">🧪 Your Question & AI Practice</button>
-        <button type="button" class="nav-item" data-view="history">🏆 Results & Scorecards</button>
+        <button type="button" class="nav-item active" data-view="ai-studio">🧪 AI Paper Studio</button>
+        <button type="button" class="nav-item" data-view="review">✅ Review Queue (<span id="review-badge-count">0</span>)</button>
+        <button type="button" class="nav-item" data-view="bank">🗄️ My Question Bank</button>
+        <button type="button" class="nav-item" data-view="create">➕ Build & Publish Test</button>
+        <button type="button" class="nav-item" data-view="tests">📝 My Tests & Results</button>
       </nav>
 
       <div class="sidebar-footer">
         <div class="user-chip">
-          <span class="avatar-circle">ST</span>
+          <span class="avatar-circle">TC</span>
           <div>
-            <strong id="student-name-display" style="display:block;font-size:0.88rem;">Student</strong>
-            <span class="text-cyan small-text">Candidate</span>
+            <strong id="teacher-name-display" style="display:block;font-size:0.88rem;">Teacher</strong>
+            <span class="text-cyan small-text">Isolated Faculty Workspace</span>
           </div>
         </div>
         <button type="button" id="logout-btn" class="btn btn-ghost btn-sm btn-block">Sign Out</button>
@@ -429,7 +406,8 @@
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <h1 id="page-heading">🖥️ Assigned Institute Tests</h1>
+          <h1 id="page-heading">AI Question & Paper Studio</h1>
+          <div id="teacher-exams-badges" class="badge-row"></div>
         </div>
         <div class="topbar-right">
           <button type="button" id="mobile-logout-btn" class="btn btn-ghost btn-sm show-mobile-only">Exit</button>
@@ -437,58 +415,258 @@
       </header>
 
       <main class="content-container">
-        <!-- 1. ASSIGNED INSTITUTE TESTS -->
-        <section id="view-tests" class="dashboard-view">
-          <div id="student-tests-grid" class="cards-grid"></div>
-        </section>
-
-        <!-- 2. YOUR QUESTION & SELF PRACTICE HUB -->
-        <section id="view-practice" class="dashboard-view hidden">
-          <div class="small-text text-muted" style="text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">SELF PRACTICE</div>
-          <div class="practice-grid-4">
-            <button type="button" class="practice-card-btn" data-open-practice="topic">
-              <span class="practice-card-icon">🧪</span>
-              <span class="practice-card-title">AI Practice</span>
-              <span class="practice-card-sub">Generate custom test</span>
+        <!-- 1. AI PAPER STUDIO -->
+        <section id="view-ai-studio" class="dashboard-view">
+          <div class="ai-modes-grid">
+            <button type="button" class="ai-mode-card active" data-ai-card="topic">
+              <span class="ai-mode-icon">🧪</span>
+              <span class="ai-mode-title">AI Practice</span>
+              <span class="ai-mode-desc">Generate custom test by topic</span>
             </button>
-            <button type="button" class="practice-card-btn" data-open-practice="pdf">
-              <span class="practice-card-icon">📄</span>
-              <span class="practice-card-title">Question Paper</span>
-              <span class="practice-card-sub">Extract from PDF</span>
+            <button type="button" class="ai-mode-card" data-ai-card="pdf">
+              <span class="ai-mode-icon">📄</span>
+              <span class="ai-mode-title">Question Paper</span>
+              <span class="ai-mode-desc">Extract from PDF (up to 800 MB)</span>
             </button>
-            <button type="button" class="practice-card-btn" data-open-practice="notes">
-              <span class="practice-card-icon">📝</span>
-              <span class="practice-card-title">From Notes</span>
-              <span class="practice-card-sub">AI generates MCQs</span>
+            <button type="button" class="ai-mode-card" data-ai-card="notes">
+              <span class="ai-mode-icon">📝</span>
+              <span class="ai-mode-title">From Notes</span>
+              <span class="ai-mode-desc">AI generates MCQs from notes</span>
             </button>
-            <button type="button" class="practice-card-btn" data-open-practice="photo">
-              <span class="practice-card-icon">📷</span>
-              <span class="practice-card-title">From Photo</span>
-              <span class="practice-card-sub">Extract from image</span>
+            <button type="button" class="ai-mode-card" data-ai-card="photo">
+              <span class="ai-mode-icon">📷</span>
+              <span class="ai-mode-title">From Photo</span>
+              <span class="ai-mode-desc">Extract from camera / image</span>
             </button>
           </div>
 
-          <div class="mt-lg">
-            <div class="small-text text-amber" style="font-weight:800;letter-spacing:0.03em;">
-              ⚠️ WEAK TOPICS IN YOUR QUESTIONS (PCB / PCM SUBJECT-WISE)
+          <div class="glass-card mt-md">
+            <div class="grid-3">
+              <div class="form-group">
+                <label>Exam Category *</label>
+                <select id="ai-exam-type" class="input-field"></select>
+              </div>
+              <div class="form-group">
+                <label>Subject *</label>
+                <select id="ai-subject" class="input-field">
+                  <option value="Physics">Physics</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Biology">Biology</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="General Test">General Test</option>
+                  <option value="English Language">English Language</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Questions Count</label>
+                <select id="ai-count" class="input-field">
+                  <option value="5">5 Questions</option>
+                  <option value="10" selected>10 Questions</option>
+                  <option value="20">20 Questions</option>
+                  <option value="30">30 Questions</option>
+                </select>
+              </div>
             </div>
-            <p class="text-muted small-text" style="margin-top:0.25rem;">
-              Physics, Chemistry, Biology & Maths weak topics are kept strictly separate so PCB/PCM topics never mix.
-            </p>
-            <div class="stream-pills-row">
-              <button type="button" class="stream-pill active" data-stream="ALL">All (PCB + PCM)</button>
-              <button type="button" class="stream-pill" data-stream="PCB">PCB Only</button>
-              <button type="button" class="stream-pill" data-stream="PCM">PCM Only</button>
+
+            <div id="panel-ai-topic" class="stack-form mt-md">
+              <div class="form-group">
+                <label>Chapter / Topic Name *</label>
+                <input type="text" id="ai-topic-input" class="input-field" placeholder="e.g., Electric Charges and Fields, Semiconductor Electronics..." />
+              </div>
+              <button type="button" id="run-ai-topic-btn" class="btn btn-primary btn-block">🧪 Generate Custom MCQs with Dual-AI</button>
             </div>
-            <div id="subject-weak-topics-container" class="mt-md"></div>
+
+            <div id="panel-ai-pdf" class="stack-form mt-md hidden">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Processing Mode *</label>
+                  <select id="ai-pdf-mode" class="input-field">
+                    <option value="extract">Mode A: Extract Existing Questions from Paper</option>
+                    <option value="generate">Mode B: Generate New MCQs from Study PDF</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Target Pages (e.g., all, 1-15, 20-40)</label>
+                  <input type="text" id="ai-pdf-pages" class="input-field" value="all" placeholder="all or 1-15" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Select PDF File (Supports Single Upload up to 800 MB) *</label>
+                <input type="file" id="ai-pdf-file" accept="application/pdf" class="input-field" />
+              </div>
+              <button type="button" id="run-ai-pdf-btn" class="btn btn-primary btn-block">📄 Upload & Process PDF with Dual-AI</button>
+            </div>
+
+            <div id="panel-ai-notes" class="stack-form mt-md hidden">
+              <div class="form-group">
+                <label>Paste Study Notes / NCERT Paragraphs / Lecture Text *</label>
+                <textarea id="ai-notes-textarea" class="input-field" placeholder="Paste your notes or theory text here (Hindi or English)..."></textarea>
+              </div>
+              <button type="button" id="run-ai-notes-btn" class="btn btn-primary btn-block">📝 Generate MCQs from Notes</button>
+            </div>
+
+            <div id="panel-ai-photo" class="stack-form mt-md hidden">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label>Photo Mode *</label>
+                  <select id="ai-photo-mode" class="input-field">
+                    <option value="extract">Mode A: Extract Questions from Question Paper Photo</option>
+                    <option value="generate">Mode B: Generate MCQs from Book / Handwritten Notes Photo</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Capture or Select Pages (Up to 8 Pages)</label>
+                  <div class="badge-row">
+                    <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                      📷 Camera Capture
+                      <input type="file" id="ai-camera-input" accept="image/*" capture="environment" class="hidden" />
+                    </label>
+                    <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                      🖼️ Gallery Multi-Select
+                      <input type="file" id="ai-gallery-input" accept="image/*" multiple class="hidden" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div id="photo-preview-list" class="photo-preview-grid"></div>
+              <button type="button" id="run-ai-photo-btn" class="btn btn-primary btn-block">📷 Extract / Generate MCQs from Photos</button>
+            </div>
+
+            <div id="ai-job-progress-box" class="mt-md hidden">
+              <div class="card-header-row small-text">
+                <strong class="text-cyan" id="ai-job-status-text">Initializing Dual-AI pipeline...</strong>
+                <strong id="ai-job-pct-text">0%</strong>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" id="ai-job-bar-fill"></div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <!-- 3. RESULTS & SCORECARDS -->
-        <section id="view-history" class="dashboard-view hidden">
+        <!-- 2. REVIEW QUEUE -->
+        <section id="view-review" class="dashboard-view hidden">
           <div class="glass-card">
-            <h3>Completed Tests & Scorecards</h3>
-            <div id="student-results-history" class="responsive-list mt-md"></div>
+            <div class="card-header-row">
+              <div>
+                <h3>AI Draft Review & Verification Queue</h3>
+                <p class="text-muted small-text">Only your own AI drafts appear here. Approve them to add to your Question Bank.</p>
+              </div>
+              <button type="button" id="approve-all-review-btn" class="btn btn-success btn-sm">✅ Approve All Drafts</button>
+            </div>
+            <div id="review-queue-list" class="responsive-list mt-md"></div>
+          </div>
+        </section>
+
+        <!-- 3. MY QUESTION BANK -->
+        <section id="view-bank" class="dashboard-view hidden">
+          <div class="glass-card">
+            <div class="card-header-row">
+              <div>
+                <h3>My Approved Question Bank</h3>
+                <p class="text-muted small-text">Select questions below to assemble a CBT paper for your students.</p>
+              </div>
+              <button type="button" id="use-selected-bank-btn" class="btn btn-primary btn-sm">➕ Use Selected in Test Builder (<span id="selected-bank-count">0</span>)</button>
+            </div>
+            <div id="question-bank-list" class="responsive-list mt-md"></div>
+          </div>
+        </section>
+
+        <!-- 4. BUILD & PUBLISH CBT TEST -->
+        <section id="view-create" class="dashboard-view hidden">
+          <form id="create-test-form" class="stack-form">
+            <div class="glass-card">
+              <h3>CBT Examination Paper Builder</h3>
+              <p class="text-muted small-text">Once published, multiple students in the selected batch can attempt this test simultaneously, and all results will come exclusively to your dashboard.</p>
+              <div class="grid-2 mt-md">
+                <div class="form-group">
+                  <label>Examination Category *</label>
+                  <select id="test-exam-type" class="input-field" required></select>
+                </div>
+                <div class="form-group">
+                  <label>Primary Subject *</label>
+                  <input type="text" id="test-subject" class="input-field" value="Physics" required />
+                </div>
+              </div>
+              <div class="grid-2 mt-md">
+                <div class="form-group">
+                  <label>Test Title *</label>
+                  <input type="text" id="test-title" class="input-field" placeholder="e.g., Electrostatics Weekly CBT #1" required />
+                </div>
+                <div class="form-group">
+                  <label>Assign to Student Batch *</label>
+                  <select id="test-batch" class="input-field" required></select>
+                </div>
+              </div>
+              <div class="grid-3 mt-md">
+                <div class="form-group">
+                  <label>Duration (Mins)</label>
+                  <input type="number" id="test-duration" class="input-field" value="45" min="5" max="240" required />
+                </div>
+                <div class="form-group">
+                  <label>Marks per Correct</label>
+                  <input type="number" id="test-pos-marks" class="input-field" value="4" min="1" max="10" required />
+                </div>
+                <div class="form-group">
+                  <label>Negative Marks</label>
+                  <input type="number" id="test-neg-marks" class="input-field" value="1" min="0" max="5" step="0.25" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header-row">
+                <h3>Paper Questions (<span id="builder-q-count">0</span>)</h3>
+                <div class="badge-row">
+                  <button type="button" id="auto-fill-bank-btn" class="btn btn-secondary btn-sm">⚡ Auto-Pick 10 from Bank</button>
+                  <button type="button" id="add-manual-q-btn" class="btn btn-ghost btn-sm">+ Manual Question</button>
+                </div>
+              </div>
+              <div id="questions-builder-list" class="responsive-list mt-md"></div>
+            </div>
+
+            <button type="submit" id="publish-test-btn" class="btn btn-primary btn-block">🚀 Publish CBT Test to Students</button>
+          </form>
+        </section>
+
+        <!-- 5. MY TESTS & ISOLATED STUDENT RESULTS -->
+        <section id="view-tests" class="dashboard-view hidden">
+          <div class="glass-card">
+            <div class="card-header-row">
+              <div>
+                <h3>My Conducted CBT Tests & Student Results</h3>
+                <p class="text-muted small-text">Strictly isolated: Only tests created by you and results of students who attempted your tests are shown here.</p>
+              </div>
+              <button type="button" id="refresh-my-results-btn" class="btn btn-secondary btn-sm">🔄 Refresh Results</button>
+            </div>
+
+            <div class="form-group mt-md">
+              <label>Filter Results by Your Test:</label>
+              <select id="teacher-test-filter" class="input-field">
+                <option value="all">All Tests Conducted by Me</option>
+              </select>
+            </div>
+
+            <div class="kpi-grid mt-md">
+              <div class="kpi-card">
+                <span class="kpi-label">My Conducted Tests</span>
+                <strong class="kpi-val text-cyan" id="kpi-my-tests">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Student Submissions</span>
+                <strong class="kpi-val text-green" id="kpi-my-submissions">0</strong>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">Average Accuracy</span>
+                <strong class="kpi-val" id="kpi-my-avg-acc">0%</strong>
+              </div>
+            </div>
+
+            <h3 class="mt-lg" style="font-size:1rem;">My Published Tests</h3>
+            <div id="teacher-tests-list" class="cards-grid mt-md"></div>
+
+            <h3 class="mt-lg" style="font-size:1rem;">Student Leaderboard & Scorecards (My Tests Only)</h3>
+            <div id="teacher-isolated-results-list" class="responsive-list mt-md"></div>
           </div>
         </section>
       </main>
@@ -496,128 +674,30 @@
   </div>
 
   <nav class="mobile-bottom-nav">
-    <button type="button" class="bottom-nav-item active" data-view="tests">🖥️<span>Tests</span></button>
-    <button type="button" class="bottom-nav-item" data-view="practice">🧪<span>Practice</span></button>
-    <button type="button" class="bottom-nav-item" data-view="history">🏆<span>Results</span></button>
+    <button type="button" class="bottom-nav-item active" data-view="ai-studio">🧪<span>AI Studio</span></button>
+    <button type="button" class="bottom-nav-item" data-view="review">✅<span>Review</span></button>
+    <button type="button" class="bottom-nav-item" data-view="bank">🗄️<span>Bank</span></button>
+    <button type="button" class="bottom-nav-item" data-view="create">➕<span>Publish</span></button>
+    <button type="button" class="bottom-nav-item" data-view="tests">📊<span>Results</span></button>
   </nav>
-
-  <!-- STUDENT SELF-PRACTICE LIVE CBT MODAL -->
-  <div id="practice-modal" class="modal-backdrop hidden">
-    <div class="modal-box glass-card">
-      <div class="card-header-row">
-        <h3 id="practice-modal-title">🧪 AI Self-Practice CBT</h3>
-        <button type="button" class="icon-close" id="close-practice-modal">✕</button>
-      </div>
-
-      <!-- STEP 1: GENERATOR SETUP -->
-      <div id="sp-setup-step" class="stack-form mt-md">
-        <div class="grid-2">
-          <select id="sp-exam-type" class="input-field">
-            <option value="NEET">NEET UG (+4 / -1)</option>
-            <option value="JEE">JEE Main (+4 / -1)</option>
-            <option value="CUET">CUET UG (+5 / -1)</option>
-          </select>
-          <select id="sp-subject" class="input-field">
-            <option value="Physics">Physics</option>
-            <option value="Chemistry">Chemistry</option>
-            <option value="Biology">Biology</option>
-            <option value="Mathematics">Mathematics</option>
-          </select>
-        </div>
-        <select id="sp-count" class="input-field">
-          <option value="5">5 Questions (7 Mins)</option>
-          <option value="10" selected>10 Questions (15 Mins)</option>
-          <option value="15">15 Questions (20 Mins)</option>
-          <option value="20">20 Questions (30 Mins)</option>
-        </select>
-
-        <div id="sp-topic-box">
-          <input type="text" id="sp-topic-input" class="input-field" placeholder="Enter chapter/topic (e.g., Electric Charges and Fields)" />
-        </div>
-        <div id="sp-notes-box" class="hidden">
-          <textarea id="sp-notes-input" class="input-field" placeholder="Paste your NCERT paragraphs or handwritten notes text here..."></textarea>
-        </div>
-        <div id="sp-pdf-box" class="hidden stack-form">
-          <select id="sp-pdf-mode" class="input-field">
-            <option value="extract">Extract Existing Questions from PDF Paper</option>
-            <option value="generate">Generate New MCQs from Study PDF</option>
-          </select>
-          <input type="file" id="sp-pdf-input" accept="application/pdf" class="input-field" />
-        </div>
-        <div id="sp-photo-box" class="hidden stack-form">
-          <select id="sp-photo-mode" class="input-field">
-            <option value="extract">Extract Question from Photo</option>
-            <option value="generate">Generate MCQs from Book / Notes Photo</option>
-          </select>
-          <div class="badge-row">
-            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
-              📷 Capture Camera
-              <input type="file" id="sp-camera-input" accept="image/*" capture="environment" class="hidden" />
-            </label>
-            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
-              🖼️ Choose from Gallery
-              <input type="file" id="sp-gallery-input" accept="image/*" multiple class="hidden" />
-            </label>
-          </div>
-          <div id="sp-photo-status" class="small-text text-cyan">No photos selected yet.</div>
-        </div>
-
-        <div id="sp-progress-wrap" class="hidden">
-          <div class="card-header-row small-text">
-            <span class="text-cyan" id="sp-progress-label">Preparing AI CBT...</span>
-            <strong id="sp-progress-pct">0%</strong>
-          </div>
-          <div class="progress-track"><div class="progress-fill" id="sp-progress-fill"></div></div>
-        </div>
-
-        <div id="sp-error-box" class="text-danger small-text hidden"></div>
-        <button type="button" id="start-sp-btn" class="btn btn-primary btn-block">🚀 Generate & Start Live CBT Exam →</button>
-      </div>
-
-      <!-- STEP 2: LIVE INTERACTIVE CBT PLAYER -->
-      <div id="sp-player-step" class="stack-form mt-md hidden">
-        <div class="card-header-row" style="padding-bottom:0.65rem;border-bottom:1px solid rgba(148,163,184,0.16);">
-          <span class="badge badge-cyan" id="sp-q-counter">Q 1 / 10</span>
-          <span class="badge" id="sp-timer-badge">⏱️ 15:00</span>
-          <button type="button" id="sp-finish-btn" class="btn btn-primary btn-sm">Submit CBT</button>
-        </div>
-
-        <div id="sp-q-text" style="font-size:1rem;line-height:1.65;white-space:pre-wrap;"></div>
-        <div id="sp-options-stack" class="stack-form"></div>
-
-        <div class="card-header-row mt-md">
-          <button type="button" id="sp-prev-btn" class="btn btn-ghost btn-sm">← Previous</button>
-          <button type="button" id="sp-clear-btn" class="btn btn-ghost btn-sm">Clear</button>
-          <button type="button" id="sp-next-btn" class="btn btn-primary btn-sm">Save & Next →</button>
-        </div>
-      </div>
-
-      <!-- STEP 3: INSTANT SELF-PRACTICE SCORECARD & SOLUTIONS -->
-      <div id="sp-result-step" class="stack-form mt-md hidden">
-        <div class="kpi-mini-grid">
-          <div class="kpi-mini-box">
-            <span class="text-muted small-text">Score</span>
-            <div style="font-size:1.3rem;font-weight:800;" class="text-cyan" id="sp-res-score">0/0</div>
-          </div>
-          <div class="kpi-mini-box">
-            <span class="text-muted small-text">Accuracy</span>
-            <div style="font-size:1.3rem;font-weight:800;" class="text-green" id="sp-res-acc">0%</div>
-          </div>
-          <div class="kpi-mini-box">
-            <span class="text-muted small-text">Weak Topics</span>
-            <div style="font-size:1.3rem;font-weight:800;" class="text-amber" id="sp-res-weak">0</div>
-          </div>
-        </div>
-        <div id="sp-solutions-list" class="stack-form"></div>
-        <button type="button" id="sp-new-test-btn" class="btn btn-primary btn-block">Done & View Updated Weak Topics</button>
-      </div>
-    </div>
-  </div>
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import { getAuth, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-    import { getFirestore, collection, doc, getDoc, getDocs, query, where, limit } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      query,
+      where,
+      limit,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
     const FIREBASE_CONFIG = {
       apiKey: 'AIzaSyCC0NeAmO-LG2EKpP5LEdhTM2H-k4CkRec',
@@ -636,30 +716,20 @@
 
     let currentProfile = null;
     let currentInstitute = null;
-    let allResultsCache = [];
-    let activeStream = 'ALL';
-    let currentPracticeMode = 'topic';
-    let spPhotos = [];
-    let spQuestions = [];
-    let spAnswers = {};
-    let spCurrentIdx = 0;
-    let spTimerId = null;
-    let spSecondsLeft = 0;
+    let capturedPhotos = [];
+    let bankQuestionsCache = [];
+    let selectedBankIds = new Set();
+    let builderQuestions = [];
+    let myTestsCache = [];
+    let myResultsCache = [];
 
-    function getSelfPracticeHistory() {
-      if (!currentProfile) return [];
-      try {
-        return JSON.parse(localStorage.getItem(`asviro_sp_${currentProfile.uid}`) || '[]');
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function saveSelfPracticeAttempt(record) {
-      if (!currentProfile) return;
-      const list = getSelfPracticeHistory();
-      list.unshift(record);
-      localStorage.setItem(`asviro_sp_${currentProfile.uid}`, JSON.stringify(list.slice(0, 60)));
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `toast-item ${type}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 4500);
     }
 
     function escapeHtml(str) {
@@ -667,14 +737,41 @@
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    async function callWorker(endpoint, payload) {
+      const token = await auth.currentUser.getIdToken(true);
+      const res = await fetch(`${WORKER_URL}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify(payload)
+      });
+      const ct = res.headers.get('content-type') || '';
+      const raw = await res.text();
+      if (!ct.includes('application/json')) {
+        throw new Error(`Worker returned HTTP ${res.status} (non-JSON). Please redeploy workers/cbt-worker.js.`);
+      }
+      const data = JSON.parse(raw);
+      if (!res.ok || data.success === false) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    function setProgress(pct, label) {
+      const box = document.getElementById('ai-job-progress-box');
+      box.classList.remove('hidden');
+      document.getElementById('ai-job-pct-text').textContent = `${Math.round(pct)}%`;
+      document.getElementById('ai-job-bar-fill').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      if (label) document.getElementById('ai-job-status-text').textContent = label;
+    }
+
     function initNavigation() {
       const navButtons = document.querySelectorAll('[data-view]');
       const views = document.querySelectorAll('.dashboard-view');
       const heading = document.getElementById('page-heading');
       const titles = {
-        tests: '🖥️ Assigned Institute Tests',
-        practice: '🧪 Your Question',
-        history: '🏆 Results & Scorecards'
+        'ai-studio': 'AI Question & Paper Studio',
+        review: 'AI Draft Review Queue',
+        bank: 'My Question Bank',
+        create: 'Build & Publish CBT Test',
+        tests: 'My Tests & Student Results'
       };
       navButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -682,6 +779,8 @@
           views.forEach((el) => el.classList.toggle('hidden', el.id !== `view-${v}`));
           navButtons.forEach((b) => b.classList.toggle('active', b.dataset.view === v));
           if (heading && titles[v]) heading.textContent = titles[v];
+          if (v === 'review' || v === 'bank') loadQuestionBank();
+          if (v === 'tests') loadMyTestsAndResults();
         });
       });
     }
@@ -690,455 +789,231 @@
       if (!user) { window.location.href = '/login.html'; return; }
       const uSnap = await getDoc(doc(db, 'users', user.uid));
       const profile = uSnap.exists() ? uSnap.data() : null;
-      if (!profile || profile.role !== 'student') { window.location.href = '/login.html'; return; }
-
+      if (!profile || (profile.role !== 'teacher' && profile.role !== 'institute_owner')) {
+        window.location.href = '/login.html';
+        return;
+      }
       currentProfile = { uid: user.uid, ...profile };
       const iSnap = await getDoc(doc(db, 'institutes', profile.instituteId));
       currentInstitute = { id: iSnap.id, ...iSnap.data() };
 
-      document.getElementById('inst-brand-name').textContent = currentInstitute.name || 'Student Portal';
-      document.getElementById('student-name-display').textContent = profile.name || 'Student';
-      const logout = async () => { await signOut(auth); window.location.href = '/login.html'; };
-      document.getElementById('logout-btn').addEventListener('click', logout);
-      document.getElementById('mobile-logout-btn').addEventListener('click', logout);
+      document.getElementById('inst-brand-name').textContent = currentInstitute.name || 'Faculty Portal';
+      document.getElementById('teacher-name-display').textContent = profile.name || 'Teacher';
+      const enabled = currentInstitute.enabledExams || ['CUET', 'NEET', 'JEE'];
+      document.getElementById('teacher-exams-badges').innerHTML = enabled.map((ex) => `<span class="badge badge-cyan">${escapeHtml(ex)}</span>`).join('');
+      const examLabels = {
+        CUET: 'CUET UG (+5 / -1)',
+        NEET: 'NEET UG (+4 / -1)',
+        JEE: 'JEE Main (+4 / -1)'
+      };
+      document.getElementById('ai-exam-type').innerHTML = enabled.map((ex) => `<option value="${escapeHtml(ex)}">${escapeHtml(examLabels[ex] || ex)}</option>`).join('');
+      document.getElementById('test-exam-type').innerHTML = enabled.map((ex) => `<option value="${escapeHtml(ex)}">${escapeHtml(examLabels[ex] || ex)}</option>`).join('');
 
-      initNavigation();
-      setupStreamFilters();
-      setupSelfPracticeModal();
-      await loadStudentData();
+      document.getElementById('test-exam-type').addEventListener('change', (e) => {
+        const val = e.target.value;
+        document.getElementById('test-pos-marks').value = val === 'CUET' ? 5 : 4;
+        document.getElementById('test-neg-marks').value = 1;
+        if (val === 'NEET') document.getElementById('test-duration').value = 200;
+        else if (val === 'JEE') document.getElementById('test-duration').value = 180;
+        else document.getElementById('test-duration').value = 45;
+      });
+
+      const handleLogout = async () => {
+        await signOut(auth);
+        window.location.href = '/login.html';
+      };
+      document.getElementById('logout-btn').addEventListener('click', handleLogout);
+      document.getElementById('mobile-logout-btn').addEventListener('click', handleLogout);
+
+      await Promise.all([loadBatches(), loadQuestionBank(), loadMyTestsAndResults()]);
     });
 
-    function setupStreamFilters() {
-      const pills = document.querySelectorAll('[data-stream]');
-      pills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          activeStream = pill.dataset.stream;
-          pills.forEach((p) => p.classList.toggle('active', p.dataset.stream === activeStream));
-          renderSubjectWeakTopics();
-        });
-      });
-    }
-
-    async function loadStudentData() {
-      const [tSnap, rSnap] = await Promise.all([
-        getDocs(query(collection(db, 'tests'), where('instituteId', '==', currentInstitute.id), where('status', '==', 'published'), limit(60))),
-        getDocs(query(collection(db, 'results'), where('studentId', '==', currentProfile.uid), limit(50)))
-      ]);
-
-      const studentBatches = Array.isArray(currentProfile.batchIds) ? currentProfile.batchIds : [];
-      const tests = tSnap.docs
-        .map((d) => ({ id: d.id, ...d.data() }))
-        .filter((t) => !t.batchId || t.batchId === 'general' || studentBatches.includes(t.batchId));
-
-      allResultsCache = rSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      const submittedTestIds = new Set(allResultsCache.map((r) => r.testId));
-
-      document.getElementById('student-tests-grid').innerHTML = tests.length === 0
-        ? '<div class="empty-state">No published tests assigned to your batch right now.</div>'
-        : tests.map((t) => {
-          const done = submittedTestIds.has(t.id);
-          return `
-            <article class="glass-card">
-              <div class="card-header-row">
-                <span class="badge badge-cyan">${escapeHtml(t.examType)} • ${escapeHtml(t.subject)}</span>
-                ${done ? '<span class="badge badge-green">Submitted ✓</span>' : '<span class="badge">Live</span>'}
-              </div>
-              <h3 class="mt-md">${escapeHtml(t.title)}</h3>
-              <p class="text-muted small-text mt-md">${t.questionCount} Questions • ${t.durationMinutes} Mins • By ${escapeHtml(t.teacherName || 'Faculty')}</p>
-              ${done
-                ? `<button type="button" class="btn btn-ghost btn-sm btn-block mt-md" disabled>Already Completed</button>`
-                : `<a href="/exam/index.html?testId=${encodeURIComponent(t.id)}" class="btn btn-primary btn-sm btn-block mt-md">Start Exam →</a>`}
-            </article>
-          `;
-        }).join('');
-
-      document.getElementById('student-results-history').innerHTML = allResultsCache.length === 0
-        ? '<div class="empty-state">No completed tests yet.</div>'
-        : allResultsCache.map((r) => `
-          <div class="list-row-card">
-            <div><strong>${escapeHtml(r.testTitle)}</strong><div class="text-muted small-text">Accuracy: ${Math.round(r.accuracy || 0)}%</div></div>
-            <strong class="text-cyan">${r.score} / ${r.maxMarks}</strong>
-          </div>
-        `).join('');
-
-      renderSubjectWeakTopics();
-    }
-
-    function renderSubjectWeakTopics() {
-      const allowedSubjects =
-        activeStream === 'PCB'
-          ? ['Physics', 'Chemistry', 'Biology']
-          : activeStream === 'PCM'
-          ? ['Physics', 'Chemistry', 'Mathematics']
-          : ['Physics', 'Chemistry', 'Biology', 'Mathematics'];
-
-      const subjectMeta = {
-        Physics: { icon: '⚛️', tag: '(PCB & PCM)', cls: '' },
-        Chemistry: { icon: '🧪', tag: '(PCB & PCM)', cls: 'chem' },
-        Biology: { icon: '🧬', tag: '(PCB Only)', cls: 'bio' },
-        Mathematics: { icon: '📐', tag: '(PCM Only)', cls: 'math' }
+    function setupAiStudio() {
+      const modeCards = document.querySelectorAll('[data-ai-card]');
+      const panels = {
+        topic: document.getElementById('panel-ai-topic'),
+        pdf: document.getElementById('panel-ai-pdf'),
+        notes: document.getElementById('panel-ai-notes'),
+        photo: document.getElementById('panel-ai-photo')
       };
 
-      const topicMap = { Physics: {}, Chemistry: {}, Biology: {}, Mathematics: {} };
-
-      const mergeTopicStats = (breakdown) => {
-        Object.entries(breakdown || {}).forEach(([topic, st]) => {
-          const sub = st.subject || 'Physics';
-          if (!topicMap[sub]) return;
-          if (!topicMap[sub][topic]) topicMap[sub][topic] = { correct: 0, attempted: 0 };
-          topicMap[sub][topic].correct += st.correct || 0;
-          topicMap[sub][topic].attempted += st.attempted || 0;
-        });
-      };
-
-      // Merge both Institute Tests + Home Self-Practice CBT Results!
-      allResultsCache.forEach((r) => mergeTopicStats(r.topicBreakdown));
-      getSelfPracticeHistory().forEach((sp) => mergeTopicStats(sp.topicBreakdown));
-
-      const container = document.getElementById('subject-weak-topics-container');
-      container.innerHTML = allowedSubjects.map((sub) => {
-        const meta = subjectMeta[sub];
-        const topics = Object.entries(topicMap[sub] || {}).map(([name, st]) => {
-          const acc = st.attempted > 0 ? Math.round((st.correct / st.attempted) * 100) : 100;
-          return { name, acc, attempted: st.attempted };
-        });
-        const weakList = topics.filter((t) => t.attempted > 0 && t.acc < 60);
-
-        return `
-          <div class="subject-topic-card ${meta.cls}">
-            <div class="card-header-row">
-              <div>
-                <strong>${meta.icon} ${sub}</strong>
-                <span class="text-muted small-text" style="margin-left:0.4rem;">${meta.tag}</span>
-              </div>
-              ${weakList.length > 0
-                ? `<span class="badge badge-danger">⚠️ ${weakList.length} Weak</span>`
-                : `<span class="badge badge-green">✓ Strong</span>`}
-            </div>
-            <div class="mt-md">
-              ${weakList.length === 0
-                ? '<div class="text-muted small-text">No weak chapters detected in ' + sub + ' yet.</div>'
-                : weakList.map((w) => `
-                  <div class="weak-topic-row">
-                    <span>⚠️ ${escapeHtml(w.name)}</span>
-                    <span class="badge badge-danger">${w.acc}%</span>
-                  </div>
-                `).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function setupSelfPracticeModal() {
-      const modal = document.getElementById('practice-modal');
-      const setupStep = document.getElementById('sp-setup-step');
-      const playerStep = document.getElementById('sp-player-step');
-      const resultStep = document.getElementById('sp-result-step');
-      const errBox = document.getElementById('sp-error-box');
-
-      const setSpProgress = (pct, label) => {
-        document.getElementById('sp-progress-wrap').classList.remove('hidden');
-        document.getElementById('sp-progress-pct').textContent = `${Math.round(pct)}%`;
-        document.getElementById('sp-progress-fill').style.width = `${pct}%`;
-        if (label) document.getElementById('sp-progress-label').textContent = label;
-      };
-
-      document.querySelectorAll('[data-open-practice]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          currentPracticeMode = btn.dataset.openPractice;
-          const titles = {
-            topic: '🧪 AI Practice — Custom CBT Exam',
-            pdf: '📄 Question Paper — PDF to CBT Exam',
-            notes: '📝 From Notes — AI CBT Exam',
-            photo: '📷 From Photo — Image to CBT Exam'
-          };
-          document.getElementById('practice-modal-title').textContent = titles[currentPracticeMode];
-          document.getElementById('sp-topic-box').classList.toggle('hidden', currentPracticeMode !== 'topic');
-          document.getElementById('sp-notes-box').classList.toggle('hidden', currentPracticeMode !== 'notes');
-          document.getElementById('sp-pdf-box').classList.toggle('hidden', currentPracticeMode !== 'pdf');
-          document.getElementById('sp-photo-box').classList.toggle('hidden', currentPracticeMode !== 'photo');
-
-          setupStep.classList.remove('hidden');
-          playerStep.classList.add('hidden');
-          resultStep.classList.add('hidden');
-          errBox.classList.add('hidden');
-          document.getElementById('sp-progress-wrap').classList.add('hidden');
-          modal.classList.remove('hidden');
+      modeCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const target = card.dataset.aiCard;
+          modeCards.forEach((c) => c.classList.toggle('active', c.dataset.aiCard === target));
+          Object.entries(panels).forEach(([k, el]) => {
+            if (el) el.classList.toggle('hidden', k !== target);
+          });
         });
       });
 
-      const closeModal = () => {
-        if (spTimerId) clearInterval(spTimerId);
-        modal.classList.add('hidden');
-      };
-      document.getElementById('close-practice-modal').addEventListener('click', closeModal);
-      document.getElementById('sp-new-test-btn').addEventListener('click', () => {
-        closeModal();
-        renderSubjectWeakTopics();
-      });
-
-      const handleSpPhotos = async (fileList) => {
-        for (const file of Array.from(fileList)) {
-          if (spPhotos.length >= 6) break;
-          const b64 = await compressSpImage(file, 1500, 0.82);
-          spPhotos.push({ base64: b64, mimeType: 'image/jpeg' });
-        }
-        document.getElementById('sp-photo-status').textContent = `${spPhotos.length} page photo(s) ready for AI scan.`;
-      };
-      document.getElementById('sp-camera-input').addEventListener('change', (e) => handleSpPhotos(e.target.files));
-      document.getElementById('sp-gallery-input').addEventListener('change', (e) => handleSpPhotos(e.target.files));
-
-      document.getElementById('start-sp-btn').addEventListener('click', async () => {
-        const btn = document.getElementById('start-sp-btn');
+      document.getElementById('run-ai-topic-btn').addEventListener('click', async () => {
+        const topic = document.getElementById('ai-topic-input').value.trim();
+        if (!topic) { showToast('Enter a topic name first.', 'error'); return; }
+        const btn = document.getElementById('run-ai-topic-btn');
         btn.disabled = true;
-        errBox.classList.add('hidden');
-
+        setProgress(35, 'Generating MCQs with Primary Gemini + Groq Backup...');
         try {
-          const token = await auth.currentUser.getIdToken(true);
-          const examType = document.getElementById('sp-exam-type').value || 'NEET';
-          const subject = document.getElementById('sp-subject').value;
-          const count = Number(document.getElementById('sp-count').value) || 10;
-          let questions = [];
-
-          if (currentPracticeMode === 'pdf') {
-            const file = document.getElementById('sp-pdf-input').files?.[0];
-            if (!file) throw new Error('Please select a PDF file first.');
-
-            setSpProgress(15, `Streaming PDF (${(file.size / (1024 * 1024)).toFixed(1)} MB)...`);
-            const initRes = await fetch(`${WORKER_URL}/api/ai/init-resumable-upload`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-              body: JSON.stringify({ fileName: file.name, mimeType: file.type || 'application/pdf', fileSize: file.size })
-            });
-            const initData = await initRes.json();
-            if (!initRes.ok || !initData.uploadUrl) throw new Error(initData.error || 'PDF upload init failed');
-
-            const CHUNK = 8 * 1024 * 1024;
-            let offset = 0;
-            let fileUri = '';
-            while (offset < file.size) {
-              const end = Math.min(offset + CHUNK, file.size);
-              const isFinal = end >= file.size;
-              const upRes = await fetch(initData.uploadUrl, {
-                method: 'POST',
-                headers: {
-                  'X-Goog-Upload-Offset': String(offset),
-                  'X-Goog-Upload-Command': isFinal ? 'upload, finalize' : 'upload'
-                },
-                body: file.slice(offset, end)
-              });
-              if (!upRes.ok) throw new Error(`Upload error HTTP ${upRes.status}`);
-              if (isFinal) {
-                const meta = await upRes.json();
-                fileUri = meta.file?.uri || '';
-              }
-              offset = end;
-              setSpProgress(15 + (offset / file.size) * 45, 'Uploading PDF to AI engine...');
-            }
-
-            setSpProgress(70, 'AI building your CBT paper from PDF...');
-            const procRes = await fetch(`${WORKER_URL}/api/ai/process-file-uri`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-              body: JSON.stringify({
-                jobId: initData.jobId,
-                fileUri,
-                mimeType: file.type || 'application/pdf',
-                mode: document.getElementById('sp-pdf-mode').value,
-                examType,
-                subject,
-                count,
-                pageRange: 'all'
-              })
-            });
-            const procData = await procRes.json();
-            if (!procRes.ok || procData.success === false) throw new Error(procData.error || 'PDF extraction failed');
-            questions = procData.questions || [];
-          } else {
-            setSpProgress(45, 'Generating questions with Primary Gemini + Groq Backup...');
-            const payload = {
-              sourceType: currentPracticeMode,
-              mode: currentPracticeMode === 'photo' ? document.getElementById('sp-photo-mode').value : 'generate',
-              examType,
-              subject,
-              topic: document.getElementById('sp-topic-input').value.trim(),
-              text: document.getElementById('sp-notes-input').value.trim(),
-              images: spPhotos,
-              count
-            };
-            const res = await fetch(`${WORKER_URL}/api/ai/process-content`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-              body: JSON.stringify(payload)
-            });
-            const data = await res.json();
-            if (!res.ok || data.success === false) throw new Error(data.error || 'AI generation failed');
-            questions = data.questions || [];
-          }
-
-          if (questions.length === 0) throw new Error('No readable questions could be extracted. Try clearer notes or another topic.');
-
-          spPhotos = [];
-          document.getElementById('sp-photo-status').textContent = 'No photos selected yet.';
-          launchInteractivePracticeCbt(questions);
+          const res = await callWorker('/api/ai/process-content', {
+            sourceType: 'topic',
+            mode: 'generate',
+            examType: document.getElementById('ai-exam-type').value,
+            subject: document.getElementById('ai-subject').value,
+            topic,
+            count: Number(document.getElementById('ai-count').value)
+          });
+          setProgress(100, `Generated ${res.count} questions! Opening Review Queue...`);
+          showToast(`${res.count} MCQs added to Review Queue!`, 'success');
+          await loadQuestionBank();
+          document.querySelector('[data-view="review"]').click();
         } catch (err) {
-          errBox.textContent = err.message;
-          errBox.classList.remove('hidden');
+          showToast(err.message, 'error');
         } finally {
           btn.disabled = false;
         }
       });
 
-      const launchInteractivePracticeCbt = (questions) => {
-        spQuestions = questions;
-        spAnswers = {};
-        spCurrentIdx = 0;
-        spSecondsLeft = Math.max(300, questions.length * 90);
+      document.getElementById('run-ai-pdf-btn').addEventListener('click', async () => {
+        const file = document.getElementById('ai-pdf-file').files?.[0];
+        if (!file) { showToast('Select a PDF file first.', 'error'); return; }
+        const btn = document.getElementById('run-ai-pdf-btn');
+        btn.disabled = true;
 
-        setupStep.classList.add('hidden');
-        resultStep.classList.add('hidden');
-        playerStep.classList.remove('hidden');
-
-        if (spTimerId) clearInterval(spTimerId);
-        const timerBadge = document.getElementById('sp-timer-badge');
-        const tick = () => {
-          const m = Math.floor(spSecondsLeft / 60);
-          const s = spSecondsLeft % 60;
-          timerBadge.textContent = `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-          if (spSecondsLeft <= 0) {
-            clearInterval(spTimerId);
-            gradeSelfPracticeCbt();
-          }
-          spSecondsLeft -= 1;
-        };
-        tick();
-        spTimerId = setInterval(tick, 1000);
-        renderSpQuestion();
-      };
-
-      const renderSpQuestion = () => {
-        const q = spQuestions[spCurrentIdx];
-        if (!q) return;
-        document.getElementById('sp-q-counter').textContent = `Q ${spCurrentIdx + 1} / ${spQuestions.length} • ${q.subject}`;
-        document.getElementById('sp-q-text').textContent = q.question;
-
-        const chosen = spAnswers[spCurrentIdx] || '';
-        const stack = document.getElementById('sp-options-stack');
-        stack.innerHTML = ['A', 'B', 'C', 'D'].map((k) => `
-          <button type="button" class="cbt-opt-btn ${chosen === k ? 'selected' : ''}" data-sp-opt="${k}">
-            <span class="cbt-opt-key">${k}</span>
-            <span>${escapeHtml(q.options?.[k] || '')}</span>
-          </button>
-        `).join('');
-
-        stack.querySelectorAll('[data-sp-opt]').forEach((b) => {
-          b.addEventListener('click', () => {
-            spAnswers[spCurrentIdx] = b.dataset.spOpt;
-            renderSpQuestion();
+        try {
+          setProgress(10, `Initializing resumable stream (${(file.size / (1024 * 1024)).toFixed(1)} MB)...`);
+          const init = await callWorker('/api/ai/init-resumable-upload', {
+            fileName: file.name,
+            mimeType: file.type || 'application/pdf',
+            fileSize: file.size
           });
-        });
-      };
 
-      document.getElementById('sp-prev-btn').addEventListener('click', () => {
-        if (spCurrentIdx > 0) { spCurrentIdx -= 1; renderSpQuestion(); }
-      });
-      document.getElementById('sp-next-btn').addEventListener('click', () => {
-        if (spCurrentIdx < spQuestions.length - 1) { spCurrentIdx += 1; renderSpQuestion(); }
-      });
-      document.getElementById('sp-clear-btn').addEventListener('click', () => {
-        delete spAnswers[spCurrentIdx];
-        renderSpQuestion();
-      });
-      document.getElementById('sp-finish-btn').addEventListener('click', () => {
-        if (spTimerId) clearInterval(spTimerId);
-        gradeSelfPracticeCbt();
-      });
+          const CHUNK_SIZE = 8 * 1024 * 1024;
+          let offset = 0;
+          let uploadedFileUri = '';
 
-      const gradeSelfPracticeCbt = () => {
-        const examType = document.getElementById('sp-exam-type').value || 'NEET';
-        const posMarks = examType === 'CUET' ? 5 : 4;
-        const negMarks = 1;
-        let score = 0;
-        let correct = 0;
-        let attempted = 0;
-        const topicBreakdown = {};
+          while (offset < file.size) {
+            const end = Math.min(offset + CHUNK_SIZE, file.size);
+            const chunk = file.slice(offset, end);
+            const isFinal = end >= file.size;
+            const command = isFinal ? 'upload, finalize' : 'upload';
 
-        spQuestions.forEach((q, idx) => {
-          const userAns = spAnswers[idx];
-          const topic = q.topic || 'General';
-          const subject = q.subject || 'Physics';
-          if (!topicBreakdown[topic]) topicBreakdown[topic] = { correct: 0, attempted: 0, subject };
+            const uploadRes = await fetch(init.uploadUrl, {
+              method: 'POST',
+              headers: {
+                'X-Goog-Upload-Offset': String(offset),
+                'X-Goog-Upload-Command': command
+              },
+              body: chunk
+            });
 
-          if (userAns) {
-            attempted += 1;
-            topicBreakdown[topic].attempted += 1;
-            if (userAns === q.correctOption) {
-              score += posMarks;
-              correct += 1;
-              topicBreakdown[topic].correct += 1;
-            } else {
-              score -= negMarks;
+            if (!uploadRes.ok) {
+              throw new Error(`Upload interrupted at ${(offset / (1024 * 1024)).toFixed(1)} MB (HTTP ${uploadRes.status}).`);
             }
+
+            if (isFinal) {
+              const meta = await uploadRes.json();
+              uploadedFileUri = meta.file?.uri || '';
+            }
+
+            offset = end;
+            const uploadPct = 10 + (offset / file.size) * 45;
+            setProgress(uploadPct, `Uploaded ${(offset / (1024 * 1024)).toFixed(1)} / ${(file.size / (1024 * 1024)).toFixed(1)} MB...`);
           }
-        });
 
-        const maxMarks = spQuestions.length * posMarks;
-        const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
-        let weakCount = 0;
-        Object.values(topicBreakdown).forEach((st) => {
-          if (st.attempted > 0 && (st.correct / st.attempted) * 100 < 60) weakCount += 1;
-        });
+          if (!uploadedFileUri) throw new Error('PDF upload completed, but file URI was not returned.');
 
-        saveSelfPracticeAttempt({
-          date: new Date().toISOString(),
-          score,
-          maxMarks,
-          accuracy: acc,
-          topicBreakdown
-        });
+          setProgress(65, 'AI reading PDF & extracting structured CBT questions...');
+          const result = await callWorker('/api/ai/process-file-uri', {
+            jobId: init.jobId,
+            fileUri: uploadedFileUri,
+            mimeType: file.type || 'application/pdf',
+            mode: document.getElementById('ai-pdf-mode').value,
+            examType: document.getElementById('ai-exam-type').value,
+            subject: document.getElementById('ai-subject').value,
+            count: Number(document.getElementById('ai-count').value),
+            pageRange: document.getElementById('ai-pdf-pages').value.trim() || 'all'
+          });
 
-        playerStep.classList.add('hidden');
-        resultStep.classList.remove('hidden');
-        document.getElementById('sp-res-score').textContent = `${score}/${maxMarks}`;
-        document.getElementById('sp-res-acc').textContent = `${acc}%`;
-        document.getElementById('sp-res-weak').textContent = weakCount;
+          setProgress(100, `Done! Extracted ${result.count} questions into Review Queue.`);
+          showToast(`${result.count} questions ready for review!`, 'success');
+          await loadQuestionBank();
+          document.querySelector('[data-view="review"]').click();
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
 
-        document.getElementById('sp-solutions-list').innerHTML = spQuestions.map((q, idx) => {
-          const userAns = spAnswers[idx] || 'Skipped';
-          const isRight = userAns === q.correctOption;
-          return `
-            <div class="glass-card" style="padding:0.85rem;">
-              <div class="card-header-row">
-                <strong class="small-text">Q${idx + 1}. ${escapeHtml(q.topic)}</strong>
-                <span class="badge ${isRight ? 'badge-green' : 'badge-danger'}">
-                  You: ${escapeHtml(userAns)} | Correct: ${escapeHtml(q.correctOption)}
-                </span>
-              </div>
-              <p class="small-text" style="margin-top:0.4rem;">${escapeHtml(q.question)}</p>
-              <div class="small-text text-cyan" style="margin-top:0.35rem;">💡 ${escapeHtml(q.explanation || 'Review core concept.')}</div>
-            </div>
-          `;
-        }).join('');
+      document.getElementById('run-ai-notes-btn').addEventListener('click', async () => {
+        const text = document.getElementById('ai-notes-textarea').value.trim();
+        if (text.length < 20) { showToast('Paste at least 20 characters of study notes.', 'error'); return; }
+        const btn = document.getElementById('run-ai-notes-btn');
+        btn.disabled = true;
+        setProgress(45, 'Generating MCQs from notes...');
+        try {
+          const res = await callWorker('/api/ai/process-content', {
+            sourceType: 'notes',
+            mode: 'generate',
+            examType: document.getElementById('ai-exam-type').value,
+            subject: document.getElementById('ai-subject').value,
+            text,
+            count: Number(document.getElementById('ai-count').value)
+          });
+          setProgress(100, `Generated ${res.count} MCQs from notes!`);
+          showToast(`${res.count} questions added to Review Queue!`, 'success');
+          await loadQuestionBank();
+          document.querySelector('[data-view="review"]').click();
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
 
-        renderSubjectWeakTopics();
+      const handlePhotoFiles = async (fileList) => {
+        for (const file of Array.from(fileList)) {
+          if (capturedPhotos.length >= 8) break;
+          const compressed = await compressImageToBase64(file, 1500, 0.82);
+          capturedPhotos.push({ name: file.name, base64: compressed, mimeType: 'image/jpeg' });
+        }
+        renderPhotoPreviews();
       };
+
+      document.getElementById('ai-camera-input').addEventListener('change', (e) => handlePhotoFiles(e.target.files));
+      document.getElementById('ai-gallery-input').addEventListener('change', (e) => handlePhotoFiles(e.target.files));
+
+      document.getElementById('run-ai-photo-btn').addEventListener('click', async () => {
+        if (capturedPhotos.length === 0) { showToast('Capture or select at least 1 photo first.', 'error'); return; }
+        const btn = document.getElementById('run-ai-photo-btn');
+        btn.disabled = true;
+        setProgress(50, `Scanning ${capturedPhotos.length} page image(s) with Vision AI...`);
+        try {
+          const res = await callWorker('/api/ai/process-content', {
+            sourceType: 'photo',
+            mode: document.getElementById('ai-photo-mode').value,
+            examType: document.getElementById('ai-exam-type').value,
+            subject: document.getElementById('ai-subject').value,
+            images: capturedPhotos,
+            count: Number(document.getElementById('ai-count').value)
+          });
+          setProgress(100, `Extracted ${res.count} questions from photos!`);
+          capturedPhotos = [];
+          renderPhotoPreviews();
+          showToast(`${res.count} questions added to Review Queue!`, 'success');
+          await loadQuestionBank();
+          document.querySelector('[data-view="review"]').click();
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
     }
 
-    function compressSpImage(file, maxDim, quality) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-              else { w = Math.round((w * maxDim) / h); h = maxDim; }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
+    initNavigation();
+    setupAiStudio();
+    setupBuilder();
             canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
@@ -1148,6 +1023,340 @@
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
+      });
+    }
+
+    async function loadQuestionBank() {
+      // Teacher sees ONLY their own created questions (zero mess across faculty!)
+      const qQuery = currentProfile.role === 'institute_owner'
+        ? query(collection(db, 'questionBank'), where('instituteId', '==', currentInstitute.id), limit(250))
+        : query(
+            collection(db, 'questionBank'),
+            where('instituteId', '==', currentInstitute.id),
+            where('createdBy', '==', currentProfile.uid),
+            limit(250)
+          );
+
+      const snap = await getDocs(qQuery);
+      bankQuestionsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+      const drafts = bankQuestionsCache.filter((q) => q.reviewStatus === 'pending' || q.reviewStatus === 'needs_review');
+      const approved = bankQuestionsCache.filter((q) => q.reviewStatus === 'approved');
+      document.getElementById('review-badge-count').textContent = drafts.length;
+
+      renderReviewQueue(drafts);
+      renderApprovedBank(approved);
+    }
+
+    function renderReviewQueue(drafts) {
+      const el = document.getElementById('review-queue-list');
+      if (drafts.length === 0) {
+        el.innerHTML = '<div class="empty-state">No pending AI drafts. Generate or extract questions in AI Paper Studio!</div>';
+        return;
+      }
+      el.innerHTML = drafts.map((q) => `
+        <div class="question-builder-card">
+          <div class="card-header-row">
+            <div class="badge-row">
+              <span class="badge badge-cyan">${escapeHtml(q.subject)} • ${escapeHtml(q.topic)}</span>
+              <span class="badge ${q.reviewStatus === 'needs_review' ? 'badge-amber' : 'badge-green'}">
+                ${q.reviewStatus === 'needs_review' ? '⚠️ Needs Review' : 'Ready'} (${Math.round((q.confidence || 0.9) * 100)}%)
+              </span>
+            </div>
+            <div class="badge-row">
+              <button type="button" class="btn btn-success btn-sm" data-approve-q="${q.id}">✅ Approve</button>
+              <button type="button" class="btn btn-danger btn-sm" data-reject-q="${q.id}">✕ Reject</button>
+            </div>
+          </div>
+          <p><strong>Q:</strong> ${escapeHtml(q.question)}</p>
+          <div class="grid-2 small-text">
+            <div><strong>A:</strong> ${escapeHtml(q.options?.A)}</div>
+            <div><strong>B:</strong> ${escapeHtml(q.options?.B)}</div>
+            <div><strong>C:</strong> ${escapeHtml(q.options?.C)}</div>
+            <div><strong>D:</strong> ${escapeHtml(q.options?.D)}</div>
+          </div>
+          <div class="small-text text-green"><strong>Correct Answer:</strong> Option ${escapeHtml(q.correctOption)} ${q.explanation ? `• ${escapeHtml(q.explanation)}` : ''}</div>
+        </div>
+      `).join('');
+
+      el.querySelectorAll('[data-approve-q]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await updateDoc(doc(db, 'questionBank', btn.dataset.approveQ), { reviewStatus: 'approved' });
+          showToast('Question approved & saved to your Question Bank!', 'success');
+          await loadQuestionBank();
+        });
+      });
+
+      el.querySelectorAll('[data-reject-q]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await deleteDoc(doc(db, 'questionBank', btn.dataset.rejectQ));
+          showToast('Draft removed.', 'info');
+          await loadQuestionBank();
+        });
+      });
+    }
+
+    document.getElementById('approve-all-review-btn')?.addEventListener('click', async () => {
+      const drafts = bankQuestionsCache.filter((q) => q.reviewStatus === 'pending' || q.reviewStatus === 'needs_review');
+      for (const d of drafts) {
+        await updateDoc(doc(db, 'questionBank', d.id), { reviewStatus: 'approved' });
+      }
+      showToast(`Approved ${drafts.length} questions into your Question Bank!`, 'success');
+      await loadQuestionBank();
+    });
+
+    function renderApprovedBank(approved) {
+      const el = document.getElementById('question-bank-list');
+      if (approved.length === 0) {
+        el.innerHTML = '<div class="empty-state">No approved questions in your bank yet. Approve drafts from the Review Queue!</div>';
+        return;
+      }
+      el.innerHTML = approved.map((q) => `
+        <div class="question-builder-card">
+          <div class="card-header-row">
+            <label style="display:flex;align-items:center;gap:0.55rem;cursor:pointer;">
+              <input type="checkbox" data-select-bank="${q.id}" ${selectedBankIds.has(q.id) ? 'checked' : ''} />
+              <span class="badge badge-cyan">${escapeHtml(q.examType)} • ${escapeHtml(q.subject)} • ${escapeHtml(q.topic)}</span>
+            </label>
+            <span class="badge badge-green">Answer: ${escapeHtml(q.correctOption)}</span>
+          </div>
+          <p>${escapeHtml(q.question)}</p>
+        </div>
+      `).join('');
+
+      el.querySelectorAll('[data-select-bank]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) selectedBankIds.add(cb.dataset.selectBank);
+          else selectedBankIds.delete(cb.dataset.selectBank);
+          document.getElementById('selected-bank-count').textContent = selectedBankIds.size;
+        });
+      });
+    }
+
+    document.getElementById('use-selected-bank-btn')?.addEventListener('click', () => {
+      const chosen = bankQuestionsCache.filter((q) => selectedBankIds.has(q.id));
+      if (chosen.length === 0) { showToast('Select at least 1 question from the bank.', 'error'); return; }
+      chosen.forEach((q) => {
+        builderQuestions.push({
+          text: q.question,
+          optA: q.options.A,
+          optB: q.options.B,
+          optC: q.options.C,
+          optD: q.options.D,
+          correct: q.correctOption,
+          topic: q.topic,
+          subject: q.subject,
+          explanation: q.explanation || ''
+        });
+      });
+      renderBuilderQuestions();
+      document.querySelector('[data-view="create"]').click();
+      showToast(`Added ${chosen.length} questions to Test Builder!`, 'success');
+    });
+
+    async function loadBatches() {
+      const snap = await getDocs(query(collection(db, 'batches'), where('instituteId', '==', currentInstitute.id), limit(50)));
+      const batches = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      document.getElementById('test-batch').innerHTML =
+        `<option value="general">All Institute Students (General)</option>` +
+        batches.map((b) => `<option value="${b.id}">${escapeHtml(b.name)} (${escapeHtml(b.examType)})</option>`).join('');
+    }
+
+    // STRICTLY ISOLATED: Load ONLY tests created by this teacher & ONLY student results for this teacher's tests
+    async function loadMyTestsAndResults() {
+      try {
+        const testsQuery = currentProfile.role === 'institute_owner'
+          ? query(collection(db, 'tests'), where('instituteId', '==', currentInstitute.id), limit(100))
+          : query(
+              collection(db, 'tests'),
+              where('instituteId', '==', currentInstitute.id),
+              where('createdBy', '==', currentProfile.uid),
+              limit(100)
+            );
+
+        const resultsQuery = currentProfile.role === 'institute_owner'
+          ? query(collection(db, 'results'), where('instituteId', '==', currentInstitute.id), limit(200))
+          : query(
+              collection(db, 'results'),
+              where('instituteId', '==', currentInstitute.id),
+              where('teacherId', '==', currentProfile.uid),
+              limit(200)
+            );
+
+        const [tSnap, rSnap] = await Promise.all([getDocs(testsQuery), getDocs(resultsQuery)]);
+        myTestsCache = tSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        myResultsCache = rSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+        const filterSelect = document.getElementById('teacher-test-filter');
+        const currentVal = filterSelect.value || 'all';
+        filterSelect.innerHTML =
+          `<option value="all">All Tests Conducted by Me (${myTestsCache.length})</option>` +
+          myTestsCache.map((t) => `<option value="${t.id}">${escapeHtml(t.title)} (${escapeHtml(t.examType)})</option>`).join('');
+        filterSelect.value = currentVal;
+
+        renderIsolatedTestsAndResults();
+      } catch (err) {
+        showToast('Could not load isolated test results: ' + err.message, 'error');
+      }
+    }
+
+    function renderIsolatedTestsAndResults() {
+      const selectedTestId = document.getElementById('teacher-test-filter').value;
+      const filteredResults = selectedTestId === 'all'
+        ? myResultsCache
+        : myResultsCache.filter((r) => r.testId === selectedTestId);
+
+      // Sort highest score first (Rank Leaderboard)
+      filteredResults.sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+
+      document.getElementById('kpi-my-tests').textContent = myTestsCache.length;
+      document.getElementById('kpi-my-submissions').textContent = filteredResults.length;
+      const avgAcc = filteredResults.length > 0
+        ? Math.round(filteredResults.reduce((s, r) => s + (Number(r.accuracy) || 0), 0) / filteredResults.length)
+        : 0;
+      document.getElementById('kpi-my-avg-acc').textContent = `${avgAcc}%`;
+
+      document.getElementById('teacher-tests-list').innerHTML = myTestsCache.length === 0
+        ? '<div class="empty-state">You have not published any CBT tests yet.</div>'
+        : myTestsCache.map((t) => {
+            const subCount = myResultsCache.filter((r) => r.testId === t.id).length;
+            return `
+              <article class="glass-card">
+                <div class="card-header-row">
+                  <span class="badge badge-cyan">${escapeHtml(t.examType)} • ${escapeHtml(t.subject)}</span>
+                  <span class="badge badge-green">${subCount} Students Attempted</span>
+                </div>
+                <h3 class="mt-md">${escapeHtml(t.title)}</h3>
+                <p class="text-muted small-text mt-md">${t.questionCount} Qs • ${t.durationMinutes} Mins • Batch: ${escapeHtml(t.batchId || 'General')}</p>
+                <button type="button" class="btn btn-secondary btn-sm btn-block mt-md" data-filter-test="${t.id}">View This Test's Results →</button>
+              </article>
+            `;
+          }).join('');
+
+      document.querySelectorAll('[data-filter-test]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('teacher-test-filter').value = btn.dataset.filterTest;
+          renderIsolatedTestsAndResults();
+        });
+      });
+
+      const resEl = document.getElementById('teacher-isolated-results-list');
+      if (filteredResults.length === 0) {
+        resEl.innerHTML = '<div class="empty-state">No students have submitted this test yet. Once students finish, their rank & scorecards will appear here automatically!</div>';
+        return;
+      }
+
+      resEl.innerHTML = filteredResults.map((r, idx) => `
+        <div class="list-row-card">
+          <div>
+            <strong>#${idx + 1} ${escapeHtml(r.studentName)}</strong>
+            <span class="badge badge-cyan" style="margin-left:0.4rem;">${escapeHtml(r.testTitle)}</span>
+            <div class="text-muted small-text">
+              Correct: ${r.correctCount} • Wrong: ${r.incorrectCount} • Accuracy: ${Math.round(r.accuracy || 0)}%
+              ${(r.weakTopics || []).length ? ` • Weak: ${escapeHtml(r.weakTopics.slice(0, 2).join(', '))}` : ''}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <strong class="text-cyan" style="font-size:1.05rem;">${r.score} / ${r.maxMarks}</strong>
+            <div class="text-muted small-text">${Math.round(r.percentage || 0)}%</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('teacher-test-filter')?.addEventListener('change', renderIsolatedTestsAndResults);
+    document.getElementById('refresh-my-results-btn')?.addEventListener('click', loadMyTestsAndResults);
+
+    function setupBuilder() {
+      document.getElementById('auto-fill-bank-btn').addEventListener('click', () => {
+        const approved = bankQuestionsCache.filter((q) => q.reviewStatus === 'approved').slice(0, 10);
+        if (approved.length === 0) { showToast('Approve questions in Review Queue first.', 'error'); return; }
+        approved.forEach((q) => {
+          builderQuestions.push({
+            text: q.question, optA: q.options.A, optB: q.options.B, optC: q.options.C, optD: q.options.D,
+            correct: q.correctOption, topic: q.topic, subject: q.subject, explanation: q.explanation || ''
+          });
+        });
+        renderBuilderQuestions();
+        showToast(`Auto-picked ${approved.length} approved questions!`, 'success');
+      });
+
+      document.getElementById('add-manual-q-btn').addEventListener('click', () => {
+        builderQuestions.push({ text: '', optA: '', optB: '', optC: '', optD: '', correct: 'A', topic: 'General', subject: 'Physics', explanation: '' });
+        renderBuilderQuestions();
+      });
+
+      document.getElementById('create-test-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (builderQuestions.length === 0) { showToast('Add at least 1 question.', 'error'); return; }
+        const btn = document.getElementById('publish-test-btn');
+        btn.disabled = true;
+        try {
+          const testRef = doc(collection(db, 'tests'));
+          const sanitized = [];
+          const keys = {};
+          builderQuestions.forEach((q, idx) => {
+            const qId = `q_${idx + 1}`;
+            sanitized.push({
+              id: qId, number: idx + 1, subject: q.subject, topic: q.topic,
+              text: q.text, options: { A: q.optA, B: q.optB, C: q.optC, D: q.optD }
+            });
+            keys[qId] = { correctOption: q.correct, subject: q.subject, topic: q.topic, explanation: q.explanation };
+          });
+
+          await setDoc(testRef, {
+            instituteId: currentInstitute.id,
+            batchId: document.getElementById('test-batch').value,
+            examType: document.getElementById('test-exam-type').value,
+            subject: document.getElementById('test-subject').value,
+            title: document.getElementById('test-title').value.trim(),
+            durationMinutes: Number(document.getElementById('test-duration').value) || 45,
+            positiveMarks: Number(document.getElementById('test-pos-marks').value) || 4,
+            negativeMarks: Number(document.getElementById('test-neg-marks').value) || 1,
+            questionCount: sanitized.length,
+            status: 'published',
+            createdBy: currentProfile.uid,
+            teacherName: currentProfile.name || 'Faculty',
+            createdAt: serverTimestamp()
+          });
+          await setDoc(doc(db, 'questions', testRef.id), { instituteId: currentInstitute.id, testId: testRef.id, items: sanitized });
+          await setDoc(doc(db, 'answerKeys', testRef.id), { instituteId: currentInstitute.id, testId: testRef.id, createdBy: currentProfile.uid, answers: keys });
+
+          builderQuestions = [];
+          renderBuilderQuestions();
+          showToast('CBT Test Published! Assigned students can now attempt it.', 'success');
+          document.querySelector('[data-view="tests"]').click();
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    }
+
+    function renderBuilderQuestions() {
+      document.getElementById('builder-q-count').textContent = builderQuestions.length;
+      document.getElementById('questions-builder-list').innerHTML = builderQuestions.map((q, i) => `
+        <div class="question-builder-card">
+          <div class="card-header-row">
+            <strong class="text-cyan">Q#${i + 1} (${escapeHtml(q.subject)})</strong>
+            <button type="button" class="btn btn-danger btn-sm" data-rm-bq="${i}">Remove</button>
+          </div>
+          <textarea class="input-field" data-bq-f="text" data-bq-i="${i}">${escapeHtml(q.text)}</textarea>
+          <div class="grid-2">
+            <input type="text" class="input-field" data-bq-f="optA" data-bq-i="${i}" value="${escapeHtml(q.optA)}" />
+            <input type="text" class="input-field" data-bq-f="optB" data-bq-i="${i}" value="${escapeHtml(q.optB)}" />
+            <input type="text" class="input-field" data-bq-f="optC" data-bq-i="${i}" value="${escapeHtml(q.optC)}" />
+            <input type="text" class="input-field" data-bq-f="optD" data-bq-i="${i}" value="${escapeHtml(q.optD)}" />
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-bq-f]').forEach((el) => {
+        el.addEventListener('input', () => { builderQuestions[Number(el.dataset.bqI)][el.dataset.bqF] = el.value; });
+      });
+      document.querySelectorAll('[data-rm-bq]').forEach((btn) => {
+        btn.addEventListener('click', () => { builderQuestions.splice(Number(btn.dataset.rmBq), 1); renderBuilderQuestions(); });
       });
     }
   </script>
