@@ -511,18 +511,12 @@
 
       <!-- STEP 1: GENERATOR SETUP -->
       <div id="sp-setup-step" class="stack-form mt-md">
+        <div id="sp-lock-banner" class="small-text text-cyan" style="background:rgba(6,182,212,0.12);border:1px solid rgba(34,211,238,0.35);padding:0.55rem 0.75rem;border-radius:10px;">
+          🔒 Exam & Subject access locked to your assigned batch.
+        </div>
         <div class="grid-2">
-          <select id="sp-exam-type" class="input-field">
-            <option value="NEET">NEET UG (+4 / -1)</option>
-            <option value="JEE">JEE Main (+4 / -1)</option>
-            <option value="CUET">CUET UG (+5 / -1)</option>
-          </select>
-          <select id="sp-subject" class="input-field">
-            <option value="Physics">Physics</option>
-            <option value="Chemistry">Chemistry</option>
-            <option value="Biology">Biology</option>
-            <option value="Mathematics">Mathematics</option>
-          </select>
+          <select id="sp-exam-type" class="input-field"></select>
+          <select id="sp-subject" class="input-field"></select>
         </div>
         <select id="sp-count" class="input-field">
           <option value="5">5 Questions (7 Mins)</option>
@@ -706,17 +700,59 @@
       setupStreamFilters();
       setupSelfPracticeModal();
       await loadStudentData();
+      await applyStudentExamAndSubjectLocks();
     });
 
-    function setupStreamFilters() {
-      const pills = document.querySelectorAll('[data-stream]');
-      pills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          activeStream = pill.dataset.stream;
-          pills.forEach((p) => p.classList.toggle('active', p.dataset.stream === activeStream));
-          renderSubjectWeakTopics();
-        });
-      });
+    async function applyStudentExamAndSubjectLocks() {
+      let allowedExams = Array.isArray(currentInstitute?.enabledExams) && currentInstitute.enabledExams.length > 0
+        ? [...currentInstitute.enabledExams]
+        : ['CUET'];
+
+      const studentBatches = Array.isArray(currentProfile?.batchIds) ? currentProfile.batchIds.filter(Boolean) : [];
+      if (studentBatches.length > 0) {
+        const batchExams = [];
+        for (const bId of studentBatches.slice(0, 10)) {
+          try {
+            const bSnap = await getDoc(doc(db, 'batches', bId));
+            if (bSnap.exists()) {
+              const bData = bSnap.data();
+              if (bData.examType && allowedExams.includes(bData.examType)) {
+                batchExams.push(bData.examType);
+              }
+            }
+          } catch (_) {}
+        }
+        if (batchExams.length > 0) {
+          allowedExams = [...new Set(batchExams)];
+        }
+      }
+
+      const examLabels = {
+        CUET: 'CUET UG (+5 / -1)',
+        NEET: 'NEET UG (+4 / -1)',
+        JEE: 'JEE Main (+4 / -1)'
+      };
+      const subjectsByExam = {
+        NEET: ['Physics', 'Chemistry', 'Biology'],
+        JEE: ['Physics', 'Chemistry', 'Mathematics'],
+        CUET: ['Physics', 'Chemistry', 'Biology', 'Mathematics', 'General Test', 'English Language']
+      };
+
+      const examSelect = document.getElementById('sp-exam-type');
+      const subSelect = document.getElementById('sp-subject');
+      examSelect.innerHTML = allowedExams.map((ex) => `<option value="${escapeHtml(ex)}">${escapeHtml(examLabels[ex] || ex)}</option>`).join('');
+      if (allowedExams.length === 1) examSelect.disabled = true;
+
+      const syncSubjects = () => {
+        const chosenExam = examSelect.value || allowedExams[0];
+        const subs = subjectsByExam[chosenExam] || subjectsByExam.CUET;
+        subSelect.innerHTML = subs.map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      };
+      syncSubjects();
+      examSelect.addEventListener('change', syncSubjects);
+
+      document.getElementById('sp-lock-banner').textContent =
+        `🔒 Active Batch Access: ${allowedExams.join(' + ')} (Other exams & unrelated subjects are locked by your institute)`;
     }
 
     async function loadStudentData() {
