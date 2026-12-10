@@ -3,7 +3,6 @@ publish = "."
 functions = "netlify/functions"
 ​[functions]
 node_bundler = "esbuild"
-included_files = ["netlify/functions/_lib/"]
 ​[[redirects]]
 from = "/api/health"
 to = "/.netlify/functions/health"
@@ -40,9 +39,3 @@ status = 200
 from = "/api/ai-coach"
 to = "/.netlify/functions/ai-coach"
 status = 200
-​[[headers]]
-for = "/*"
-[headers.values]
-X-Frame-Options = "DENY"
-X-Content-Type-Options = "nosniff"
-Referrer-Policy = "strict-origin-when-cross-origin"
