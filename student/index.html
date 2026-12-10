@@ -4,25 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#040711" />
-  <title>Student Portal | ASVIRO CBT MODE</title>
+  <title>Student Portal & AI Self-Practice | ASVIRO CBT MODE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #040711;
+      --bg-void: #070A12;
       --border-glass: rgba(148, 163, 184, 0.16);
       --text-main: #F8FAFC;
       --text-soft: #CBD5E1;
       --text-muted: #94A3B8;
       --accent-cyan: #22D3EE;
+      --accent-purple: #8B5CF6;
       --blue: #3B82F6;
       --green: #10B981;
+      --amber: #F59E0B;
       --red: #EF4444;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body {
       background-color: var(--bg-void);
       color: var(--text-main);
@@ -33,42 +34,22 @@
       overflow-x: hidden;
     }
 
-    body::before, body::after {
-      content: '';
-      position: fixed;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      filter: blur(115px);
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.38;
-    }
-    body::before { top: -120px; left: -100px; background: radial-gradient(circle, #2563EB, transparent 70%); }
-    body::after { bottom: -140px; right: -100px; background: radial-gradient(circle, var(--accent-cyan), transparent 70%); }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--text-main); }
     .hidden { display: none !important; }
     .text-cyan { color: var(--accent-cyan); }
     .text-green { color: #34D399; }
+    .text-amber { color: #FBBF24; }
     .text-danger { color: #F87171; }
     .text-muted { color: var(--text-muted); }
     .small-text { font-size: 0.82rem; }
     .mt-md { margin-top: 1rem; }
     .mt-lg { margin-top: 1.4rem; }
 
-    .app-shell { position: relative; z-index: 1; display: flex; min-height: 100vh; }
-
+    .app-shell { display: flex; min-height: 100vh; }
     .sidebar {
       width: 270px;
-      background: rgba(7, 11, 25, 0.92);
+      background: rgba(10, 14, 26, 0.96);
       border-right: 1px solid var(--border-glass);
-      backdrop-filter: blur(20px);
       padding: 1.35rem 1rem;
       display: flex;
       flex-direction: column;
@@ -92,9 +73,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
-    .brand-badge img { width: 100%; height: 100%; object-fit: cover; }
     .brand-title { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.02rem; }
     .brand-sub { display: block; font-size: 0.74rem; color: var(--text-muted); }
 
@@ -112,8 +91,8 @@
       cursor: pointer;
     }
     .nav-item.active {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(6, 182, 212, 0.18));
-      border-color: rgba(34, 211, 238, 0.42);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(6, 182, 212, 0.18));
+      border-color: rgba(139, 92, 246, 0.5);
       color: #FFFFFF;
     }
 
@@ -134,11 +113,10 @@
     }
 
     .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-
     .topbar {
-      min-height: 70px;
+      min-height: 68px;
       padding: 0.85rem 1.2rem;
-      background: rgba(4, 7, 17, 0.84);
+      background: rgba(7, 10, 18, 0.9);
       border-bottom: 1px solid var(--border-glass);
       backdrop-filter: blur(18px);
       display: flex;
@@ -151,35 +129,85 @@
       z-index: 30;
     }
     .topbar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
-    .topbar-left h1 { font-size: 1.22rem; }
+    .topbar-left h1 { font-size: 1.2rem; }
 
-    .content-container { padding: 1.3rem 1.15rem; max-width: 1120px; width: 100%; margin: 0 auto; }
-    .dashboard-view { animation: fadeSlideUp 0.3s ease both; }
+    .content-container { padding: 1.2rem 1rem; max-width: 960px; width: 100%; margin: 0 auto; }
 
     .glass-card {
-      position: relative;
-      background: linear-gradient(165deg, rgba(19, 29, 56, 0.88) 0%, rgba(9, 14, 30, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(22, 28, 45, 0.94) 0%, rgba(14, 19, 32, 0.98) 100%);
       border: 1px solid var(--border-glass);
       border-radius: 18px;
-      padding: 1.3rem;
-      backdrop-filter: blur(18px);
-      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      padding: 1.2rem;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
     }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.95rem; }
-    .kpi-card { display: flex; flex-direction: column; gap: 0.3rem; overflow: hidden; }
-    .kpi-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--blue), var(--accent-cyan));
+    .practice-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 0.75rem;
     }
-    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 700; }
-    .kpi-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; color: #FFFFFF; }
-    .kpi-value.small-kpi { font-size: 1.05rem; }
+    .practice-card-btn {
+      background: rgba(24, 30, 48, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 1.15rem 1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .practice-card-btn:hover {
+      border-color: var(--accent-purple);
+      transform: translateY(-2px);
+    }
+    .practice-card-icon { font-size: 1.75rem; display: block; margin-bottom: 0.45rem; }
+    .practice-card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.02rem; color: #FFFFFF; display: block; }
+    .practice-card-sub { font-size: 0.8rem; color: var(--text-muted); display: block; margin-top: 0.15rem; }
+
+    .stream-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
+    }
+    .stream-pill {
+      padding: 0.48rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(24, 30, 48, 0.95);
+      color: var(--text-soft);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .stream-pill.active {
+      background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+      border-color: #A78BFA;
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.4);
+    }
+
+    .subject-topic-card {
+      background: rgba(18, 23, 38, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-top: 3px solid #3B82F6;
+      border-radius: 16px;
+      padding: 1.1rem;
+      margin-top: 0.9rem;
+    }
+    .subject-topic-card.chem { border-top-color: #F59E0B; }
+    .subject-topic-card.bio { border-top-color: #10B981; }
+    .subject-topic-card.math { border-top-color: #8B5CF6; }
+
+    .weak-topic-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      gap: 0.5rem;
+    }
+    .weak-topic-row:first-child { border-top: none; }
 
     .badge {
       display: inline-flex;
@@ -192,21 +220,8 @@
       color: var(--text-soft);
     }
     .badge-cyan { background: rgba(6, 182, 212, 0.18); color: #67E8F9; border: 1px solid rgba(34, 211, 238, 0.36); }
-    .badge-green { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .badge-danger { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
-
-    .exam-switcher-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .exam-pill-btn {
-      padding: 0.44rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      background: rgba(15, 23, 42, 0.88);
-      color: var(--text-soft);
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .exam-pill-btn.active { background: var(--accent-cyan); color: #040711; border-color: var(--accent-cyan); }
+    .badge-green { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-danger { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); }
 
     .btn {
       display: inline-flex;
@@ -222,18 +237,16 @@
       min-height: 43px;
       text-decoration: none;
     }
-    .btn-primary { background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%); color: #FFFFFF; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.42); }
+    .btn-primary { background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%); color: #FFFFFF; }
     .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text-soft); border-color: rgba(148, 163, 184, 0.16); }
     .btn-sm { padding: 0.42rem 0.85rem; font-size: 0.82rem; min-height: 36px; border-radius: 9px; }
     .btn-block { width: 100%; }
 
     .card-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
     .responsive-list { display: flex; flex-direction: column; gap: 0.75rem; }
-
     .list-row-card {
-      background: rgba(8, 13, 28, 0.85);
+      background: rgba(15, 20, 35, 0.9);
       border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 13px;
       padding: 0.95rem 1.05rem;
@@ -244,28 +257,101 @@
       gap: 0.75rem;
     }
 
-    .stack-bars { display: flex; flex-direction: column; gap: 0.85rem; }
-    .bar-row-item { display: flex; flex-direction: column; gap: 0.3rem; }
-    .bar-track { width: 100%; height: 10px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563EB, var(--accent-cyan)); }
-    .topic-pill-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .divider { border: none; border-top: 1px solid rgba(148, 163, 184, 0.16); margin: 0.9rem 0; }
+    .input-field {
+      width: 100%;
+      background: rgba(7, 10, 18, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 11px;
+      color: #FFFFFF;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.92rem;
+      font-family: inherit;
+      min-height: 44px;
+    }
+    textarea.input-field { min-height: 88px; }
+    .stack-form { display: flex; flex-direction: column; gap: 0.85rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
 
-    .alert-banner {
-      border-color: var(--accent-cyan);
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 15, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 60;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-box { width: 100%; max-width: 620px; max-height: 92vh; overflow-y: auto; }
+    .icon-close { background: rgba(255, 255, 255, 0.1); border: none; color: #FFFFFF; width: 34px; height: 34px; border-radius: 9px; cursor: pointer; }
+
+    .cbt-opt-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 20, 35, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 0.8rem 0.95rem;
+      color: #F8FAFC;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+    .cbt-opt-btn.selected {
+      background: rgba(139, 92, 246, 0.22);
+      border-color: #A78BFA;
+    }
+    .cbt-opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.95);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .cbt-opt-btn.selected .cbt-opt-key {
+      background: #8B5CF6;
+      color: #FFFFFF;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8B5CF6, #22D3EE);
+      transition: width 0.25s ease;
+    }
+    .kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+    .kpi-mini-box {
+      background: rgba(15, 20, 35, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 0.75rem;
+      text-align: center;
     }
 
     .empty-state {
       text-align: center;
       padding: 2rem 1rem;
       color: var(--text-muted);
-      background: rgba(8, 13, 28, 0.55);
+      background: rgba(15, 20, 35, 0.6);
       border: 1px dashed rgba(34, 211, 238, 0.28);
       border-radius: 14px;
     }
@@ -273,7 +359,6 @@
     .mobile-bottom-nav { display: none; }
     .show-mobile-only { display: none; }
 
-    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 768px) {
       .sidebar { display: none; }
       .show-mobile-only { display: inline-flex !important; }
@@ -286,8 +371,8 @@
         left: 0.75rem;
         right: 0.75rem;
         height: 64px;
-        background: rgba(9, 14, 30, 0.95);
-        border: 1px solid rgba(34, 211, 238, 0.28);
+        background: rgba(12, 16, 29, 0.96);
+        border: 1px solid rgba(139, 92, 246, 0.35);
         border-radius: 18px;
         backdrop-filter: blur(20px);
         z-index: 50;
@@ -304,11 +389,11 @@
         gap: 0.15rem;
         font-size: 1.08rem;
         cursor: pointer;
-        padding: 0.38rem 0.65rem;
+        padding: 0.38rem 0.6rem;
         border-radius: 12px;
       }
-      .bottom-nav-item span { font-size: 0.7rem; font-weight: 700; }
-      .bottom-nav-item.active { color: var(--accent-cyan); background: rgba(34, 211, 238, 0.12); }
+      .bottom-nav-item span { font-size: 0.68rem; font-weight: 700; }
+      .bottom-nav-item.active { color: #A78BFA; background: rgba(139, 92, 246, 0.16); }
     }
   </style>
 </head>
@@ -316,17 +401,17 @@
   <div class="app-shell">
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <span class="brand-badge" id="inst-logo-badge">S</span>
+        <span class="brand-badge">S</span>
         <div>
           <span class="brand-title" id="inst-brand-name">Student Portal</span>
-          <span class="brand-sub">ASVIRO CBT Engine</span>
+          <span class="brand-sub">ASVIRO AI + CBT Engine</span>
         </div>
       </div>
 
       <nav class="sidebar-nav">
-        <button type="button" class="nav-item active" data-view="tests">🖥️ Live & Assigned Tests</button>
-        <button type="button" class="nav-item" data-view="analytics">📊 My Performance Analytics</button>
-        <button type="button" class="nav-item" data-view="history">🏆 Attempt History</button>
+        <button type="button" class="nav-item active" data-view="tests">🖥️ Assigned Institute Tests</button>
+        <button type="button" class="nav-item" data-view="practice">🧪 Your Question & AI Practice</button>
+        <button type="button" class="nav-item" data-view="history">🏆 Results & Scorecards</button>
       </nav>
 
       <div class="sidebar-footer">
@@ -344,96 +429,134 @@
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <h1 id="page-heading">Assigned CBT Examinations</h1>
-          <div id="exam-filter-pills" class="exam-switcher-pills"></div>
+          <h1 id="page-heading">🖥️ Assigned Institute Tests</h1>
         </div>
         <div class="topbar-right">
           <button type="button" id="mobile-logout-btn" class="btn btn-ghost btn-sm show-mobile-only">Exit</button>
+  <!-- STUDENT SELF-PRACTICE LIVE CBT MODAL -->
+  <div id="practice-modal" class="modal-backdrop hidden">
+    <div class="modal-box glass-card">
+      <div class="card-header-row">
+        <h3 id="practice-modal-title">🧪 AI Self-Practice CBT</h3>
+        <button type="button" class="icon-close" id="close-practice-modal">✕</button>
+      </div>
+
+      <!-- STEP 1: GENERATOR SETUP -->
+      <div id="sp-setup-step" class="stack-form mt-md">
+        <div class="grid-2">
+          <select id="sp-exam-type" class="input-field">
+            <option value="NEET">NEET UG (+4 / -1)</option>
+            <option value="JEE">JEE Main (+4 / -1)</option>
+            <option value="CUET">CUET UG (+5 / -1)</option>
+          </select>
+          <select id="sp-subject" class="input-field">
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Biology">Biology</option>
+            <option value="Mathematics">Mathematics</option>
+          </select>
         </div>
-      </header>
-
-      <main class="content-container">
-        <div id="resume-attempt-banner" class="glass-card alert-banner hidden">
-          <div>
-            <strong class="text-cyan">⚡ Unfinished Test Session Detected</strong>
-            <p class="small-text text-muted" id="resume-attempt-text">Your previous answers are saved.</p>
-          </div>
-          <a href="#" id="resume-attempt-link" class="btn btn-primary btn-sm">Resume Exam Now →</a>
+        <select id="sp-count" class="input-field">
+          <option value="5">5 Questions (7 Mins)</option>
+          <option value="10" selected>10 Questions (15 Mins)</option>
+          <option value="15">15 Questions (20 Mins)</option>
+          <option value="20">20 Questions (30 Mins)</option>
+        </select>
+          <select id="sp-count" class="input-field">
+            <option value="5">5 Questions (7 Mins)</option>
+            <option value="10" selected>10 Questions (15 Mins)</option>
+            <option value="15">15 Questions (20 Mins)</option>
+            <option value="20">20 Questions (30 Mins)</option>
+          </select>
         </div>
 
-        <section id="view-tests" class="dashboard-view">
-          <div id="student-tests-grid" class="cards-grid"></div>
-        </section>
-
-        <section id="view-analytics" class="dashboard-view hidden">
-          <div class="kpi-grid">
-            <div class="glass-card kpi-card">
-              <span class="kpi-label">Tests Attempted</span>
-              <strong class="kpi-value" id="ana-tests-count">0</strong>
-            </div>
-            <div class="glass-card kpi-card">
-              <span class="kpi-label">Average Score %</span>
-              <strong class="kpi-value text-cyan" id="ana-avg-score">0%</strong>
-            </div>
-            <div class="glass-card kpi-card">
-              <span class="kpi-label">Overall Accuracy</span>
-              <strong class="kpi-value text-green" id="ana-accuracy">0%</strong>
-            </div>
-            <div class="glass-card kpi-card">
-              <span class="kpi-label">Active Exam Track</span>
-              <strong class="kpi-value small-kpi" id="ana-exam-track">-</strong>
-            </div>
+        <div id="sp-topic-box">
+          <input type="text" id="sp-topic-input" class="input-field" placeholder="Enter chapter/topic (e.g., Electric Charges and Fields)" />
+        </div>
+        <div id="sp-notes-box" class="hidden">
+          <textarea id="sp-notes-input" class="input-field" placeholder="Paste your NCERT paragraphs or handwritten notes text here..."></textarea>
+        </div>
+        <div id="sp-pdf-box" class="hidden stack-form">
+          <select id="sp-pdf-mode" class="input-field">
+            <option value="extract">Extract Existing Questions from PDF Paper</option>
+            <option value="generate">Generate New MCQs from Study PDF</option>
+          </select>
+          <input type="file" id="sp-pdf-input" accept="application/pdf" class="input-field" />
+        </div>
+        <div id="sp-photo-box" class="hidden stack-form">
+          <select id="sp-photo-mode" class="input-field">
+            <option value="extract">Extract Question from Photo</option>
+            <option value="generate">Generate MCQs from Book / Notes Photo</option>
+          </select>
+          <div class="badge-row">
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              📷 Capture Camera
+              <input type="file" id="sp-camera-input" accept="image/*" capture="environment" class="hidden" />
+            </label>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              🖼️ Choose from Gallery
+              <input type="file" id="sp-gallery-input" accept="image/*" multiple class="hidden" />
+            </label>
           </div>
+          <div id="sp-photo-status" class="small-text text-cyan">No photos selected yet.</div>
+        </div>
 
-          <div class="grid-2 mt-lg">
-            <div class="glass-card">
-              <h3>Subject-Wise Accuracy</h3>
-              <div id="subject-accuracy-bars" class="stack-bars mt-md"></div>
-            </div>
-            <div class="glass-card">
-              <h3>Topic Mastery & Focus Areas</h3>
-              <div class="mt-md">
-                <strong class="text-danger small-text">⚠️ Focus Needed (&lt; 60% Accuracy)</strong>
-                <div id="weak-topics-list" class="topic-pill-wrap mt-md"></div>
-              </div>
-              <hr class="divider" />
-              <div>
-                <strong class="text-green small-text">✅ Strong Chapters (&ge; 75% Accuracy)</strong>
-                <div id="strong-topics-list" class="topic-pill-wrap mt-md"></div>
-              </div>
-            </div>
+        <div id="sp-progress-wrap" class="hidden">
+          <div class="card-header-row small-text">
+            <span class="text-cyan" id="sp-progress-label">Preparing AI CBT...</span>
+            <strong id="sp-progress-pct">0%</strong>
           </div>
-        </section>
+          <div class="progress-track"><div class="progress-fill" id="sp-progress-fill"></div></div>
+        </div>
 
-        <section id="view-history" class="dashboard-view hidden">
-          <div class="glass-card">
-            <h3>Completed Test Scorecards</h3>
-            <div id="student-results-history" class="responsive-list mt-md"></div>
+        <div id="sp-error-box" class="text-danger small-text hidden"></div>
+        <button type="button" id="start-sp-btn" class="btn btn-primary btn-block">🚀 Generate & Start Live CBT Exam →</button>
+      </div>
+
+      <!-- STEP 2: LIVE INTERACTIVE CBT PLAYER -->
+      <div id="sp-player-step" class="stack-form mt-md hidden">
+        <div class="card-header-row" style="padding-bottom:0.65rem;border-bottom:1px solid rgba(148,163,184,0.16);">
+          <span class="badge badge-cyan" id="sp-q-counter">Q 1 / 10</span>
+          <span class="badge" id="sp-timer-badge">⏱️ 15:00</span>
+          <button type="button" id="sp-finish-btn" class="btn btn-primary btn-sm">Submit CBT</button>
+        </div>
+
+        <div id="sp-q-text" style="font-size:1rem;line-height:1.65;white-space:pre-wrap;"></div>
+        <div id="sp-options-stack" class="stack-form"></div>
+
+        <div class="card-header-row mt-md">
+          <button type="button" id="sp-prev-btn" class="btn btn-ghost btn-sm">← Previous</button>
+          <button type="button" id="sp-clear-btn" class="btn btn-ghost btn-sm">Clear</button>
+          <button type="button" id="sp-next-btn" class="btn btn-primary btn-sm">Save & Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: INSTANT SELF-PRACTICE SCORECARD & SOLUTIONS -->
+      <div id="sp-result-step" class="stack-form mt-md hidden">
+        <div class="kpi-mini-grid">
+          <div class="kpi-mini-box">
+            <span class="text-muted small-text">Score</span>
+            <div style="font-size:1.3rem;font-weight:800;" class="text-cyan" id="sp-res-score">0/0</div>
           </div>
-        </section>
-      </main>
+          <div class="kpi-mini-box">
+            <span class="text-muted small-text">Accuracy</span>
+            <div style="font-size:1.3rem;font-weight:800;" class="text-green" id="sp-res-acc">0%</div>
+          </div>
+          <div class="kpi-mini-box">
+            <span class="text-muted small-text">Weak Topics</span>
+            <div style="font-size:1.3rem;font-weight:800;" class="text-amber" id="sp-res-weak">0</div>
+          </div>
+        </div>
+        <div id="sp-solutions-list" class="stack-form"></div>
+        <button type="button" id="sp-new-test-btn" class="btn btn-primary btn-block">Done & View Updated Weak Topics</button>
+      </div>
     </div>
   </div>
-
-  <nav class="mobile-bottom-nav">
-    <button type="button" class="bottom-nav-item active" data-view="tests">🖥️<span>Tests</span></button>
-    <button type="button" class="bottom-nav-item" data-view="analytics">📊<span>Analytics</span></button>
-    <button type="button" class="bottom-nav-item" data-view="history">🏆<span>Results</span></button>
-  </nav>
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
     import { getAuth, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-    import {
-      getFirestore,
-      collection,
-      doc,
-      getDoc,
-      getDocs,
-      query,
-      where,
-      limit
-    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import { getFirestore, collection, doc, getDoc, getDocs, query, where, limit } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
     const FIREBASE_CONFIG = {
       apiKey: 'AIzaSyCC0NeAmO-LG2EKpP5LEdhTM2H-k4CkRec',
@@ -444,24 +567,43 @@
       appId: '1:350548396491:web:293b999a999ddd466bce4e'
     };
 
+    const WORKER_URL = 'https://round-surf-4e95asviro-cbt-worker.jboss56545.workers.dev';
+
     const app = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
     let currentProfile = null;
     let currentInstitute = null;
-    let selectedExamTrack = 'ALL';
-    let allTestsCache = [];
     let allResultsCache = [];
+    let activeStream = 'ALL';
+    let currentPracticeMode = 'topic';
+    let spPhotos = [];
+    let spQuestions = [];
+    let spAnswers = {};
+    let spCurrentIdx = 0;
+    let spTimerId = null;
+    let spSecondsLeft = 0;
+
+    function getSelfPracticeHistory() {
+      if (!currentProfile) return [];
+      try {
+        return JSON.parse(localStorage.getItem(`asviro_sp_${currentProfile.uid}`) || '[]');
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveSelfPracticeAttempt(record) {
+      if (!currentProfile) return;
+      const list = getSelfPracticeHistory();
+      list.unshift(record);
+      localStorage.setItem(`asviro_sp_${currentProfile.uid}`, JSON.stringify(list.slice(0, 60)));
+    }
 
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    async function handleLogout() {
-      await signOut(auth);
-      window.location.href = '/login.html';
     }
 
     function initNavigation() {
@@ -469,11 +611,10 @@
       const views = document.querySelectorAll('.dashboard-view');
       const heading = document.getElementById('page-heading');
       const titles = {
-        tests: 'Assigned CBT Examinations',
-        analytics: 'My Performance Analytics',
-        history: 'Completed Test Scorecards'
+        tests: '🖥️ Assigned Institute Tests',
+        practice: '🧪 Your Question',
+        history: '🏆 Results & Scorecards'
       };
-
       navButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const v = btn.dataset.view;
@@ -488,176 +629,459 @@
       if (!user) { window.location.href = '/login.html'; return; }
       const uSnap = await getDoc(doc(db, 'users', user.uid));
       const profile = uSnap.exists() ? uSnap.data() : null;
-      if (!profile || profile.role !== 'student') {
-        window.location.href = '/login.html';
-        return;
-      }
+      if (!profile || profile.role !== 'student') { window.location.href = '/login.html'; return; }
 
       currentProfile = { uid: user.uid, ...profile };
       const iSnap = await getDoc(doc(db, 'institutes', profile.instituteId));
-      if (!iSnap.exists()) { window.location.href = '/login.html'; return; }
       currentInstitute = { id: iSnap.id, ...iSnap.data() };
 
       document.getElementById('inst-brand-name').textContent = currentInstitute.name || 'Student Portal';
       document.getElementById('student-name-display').textContent = profile.name || 'Student';
-      const badge = document.getElementById('inst-logo-badge');
-      badge.innerHTML = currentInstitute.logoUrl
-        ? `<img src="${escapeHtml(currentInstitute.logoUrl)}" alt="Logo" />`
-        : escapeHtml((currentInstitute.name || 'S').charAt(0).toUpperCase());
-
-      if (currentInstitute.accentColor) {
-        document.documentElement.style.setProperty('--accent-cyan', currentInstitute.accentColor);
-      }
-
-      document.getElementById('logout-btn').addEventListener('click', handleLogout);
-      document.getElementById('mobile-logout-btn').addEventListener('click', handleLogout);
+      const logout = async () => { await signOut(auth); window.location.href = '/login.html'; };
+      document.getElementById('logout-btn').addEventListener('click', logout);
+      document.getElementById('mobile-logout-btn').addEventListener('click', logout);
 
       initNavigation();
-      setupExamSwitcher();
+      setupStreamFilters();
+      setupSelfPracticeModal();
       await loadStudentData();
     });
 
-    function setupExamSwitcher() {
-      const enabled = currentInstitute.enabledExams || ['CUET'];
-      selectedExamTrack = enabled[0] || 'CUET';
-      const container = document.getElementById('exam-filter-pills');
-
-      function renderPills() {
-        container.innerHTML = enabled.map((ex) => `
-          <button type="button" class="exam-pill-btn ${selectedExamTrack === ex ? 'active' : ''}" data-track="${escapeHtml(ex)}">${escapeHtml(ex)}</button>
-        `).join('');
-
-        container.querySelectorAll('[data-track]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            selectedExamTrack = btn.dataset.track;
-            renderPills();
-            renderTests();
-            renderAnalytics();
-          });
+    function setupStreamFilters() {
+      const pills = document.querySelectorAll('[data-stream]');
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeStream = pill.dataset.stream;
+          pills.forEach((p) => p.classList.toggle('active', p.dataset.stream === activeStream));
+          renderSubjectWeakTopics();
         });
-      }
-
-      renderPills();
+      });
     }
 
     async function loadStudentData() {
-      const instId = currentInstitute.id;
-      const uid = currentProfile.uid;
-
-      const [tSnap, rSnap, aSnap] = await Promise.all([
-        getDocs(query(collection(db, 'tests'), where('instituteId', '==', instId), where('status', '==', 'published'), limit(60))),
-        getDocs(query(collection(db, 'results'), where('studentId', '==', uid), limit(60))),
-        getDocs(query(collection(db, 'attempts'), where('studentId', '==', uid), where('status', '==', 'in_progress'), limit(5)))
+      const [tSnap, rSnap] = await Promise.all([
+        getDocs(query(collection(db, 'tests'), where('instituteId', '==', currentInstitute.id), where('status', '==', 'published'), limit(60))),
+        getDocs(query(collection(db, 'results'), where('studentId', '==', currentProfile.uid), limit(50)))
       ]);
 
-      const enabled = currentInstitute.enabledExams || [];
-      allTestsCache = tSnap.docs.map((d) => ({ id: d.id, ...d.data() })).filter((t) => enabled.includes(t.examType));
+      const studentBatches = Array.isArray(currentProfile.batchIds) ? currentProfile.batchIds : [];
+      const tests = tSnap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .filter((t) => !t.batchId || t.batchId === 'general' || studentBatches.includes(t.batchId));
+
       allResultsCache = rSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const submittedTestIds = new Set(allResultsCache.map((r) => r.testId));
 
-      const activeAttempt = aSnap.docs.map((d) => ({ id: d.id, ...d.data() })).find((a) => Number(a.expiresAt) > Date.now());
-      if (activeAttempt) {
-        document.getElementById('resume-attempt-banner').classList.remove('hidden');
-        document.getElementById('resume-attempt-link').href = `/exam/index.html?testId=${encodeURIComponent(activeAttempt.testId)}`;
-      }
+      document.getElementById('student-tests-grid').innerHTML = tests.length === 0
+        ? '<div class="empty-state">No published tests assigned to your batch right now.</div>'
+        : tests.map((t) => {
+          const done = submittedTestIds.has(t.id);
+          return `
+            <article class="glass-card">
+              <div class="card-header-row">
+                <span class="badge badge-cyan">${escapeHtml(t.examType)} • ${escapeHtml(t.subject)}</span>
+                ${done ? '<span class="badge badge-green">Submitted ✓</span>' : '<span class="badge">Live</span>'}
+              </div>
+              <h3 class="mt-md">${escapeHtml(t.title)}</h3>
+              <p class="text-muted small-text mt-md">${t.questionCount} Questions • ${t.durationMinutes} Mins • By ${escapeHtml(t.teacherName || 'Faculty')}</p>
+              ${done
+                ? `<button type="button" class="btn btn-ghost btn-sm btn-block mt-md" disabled>Already Completed</button>`
+                : `<a href="/exam/index.html?testId=${encodeURIComponent(t.id)}" class="btn btn-primary btn-sm btn-block mt-md">Start Exam →</a>`}
+            </article>
+          `;
+        }).join('');
 
-      renderTests();
-      renderAnalytics();
-      renderHistory();
+      document.getElementById('student-results-history').innerHTML = allResultsCache.length === 0
+        ? '<div class="empty-state">No completed tests yet.</div>'
+        : allResultsCache.map((r) => `
+          <div class="list-row-card">
+            <div><strong>${escapeHtml(r.testTitle)}</strong><div class="text-muted small-text">Accuracy: ${Math.round(r.accuracy || 0)}%</div></div>
+            <strong class="text-cyan">${r.score} / ${r.maxMarks}</strong>
+          </div>
+        `).join('');
+
+      renderSubjectWeakTopics();
     }
 
-    function renderTests() {
-      const list = allTestsCache.filter((t) => t.examType === selectedExamTrack);
-      const grid = document.getElementById('student-tests-grid');
+    function renderSubjectWeakTopics() {
+      const allowedSubjects =
+        activeStream === 'PCB'
+          ? ['Physics', 'Chemistry', 'Biology']
+          : activeStream === 'PCM'
+          ? ['Physics', 'Chemistry', 'Mathematics']
+          : ['Physics', 'Chemistry', 'Biology', 'Mathematics'];
 
-      if (list.length === 0) {
-        grid.innerHTML = `<div class="empty-state">No published ${escapeHtml(selectedExamTrack)} tests available yet. Ask your faculty to publish a test.</div>`;
-        return;
-      }
+      const subjectMeta = {
+        Physics: { icon: '⚛️', tag: '(PCB & PCM)', cls: '' },
+        Chemistry: { icon: '🧪', tag: '(PCB & PCM)', cls: 'chem' },
+        Biology: { icon: '🧬', tag: '(PCB Only)', cls: 'bio' },
+        Mathematics: { icon: '📐', tag: '(PCM Only)', cls: 'math' }
+      };
 
-      grid.innerHTML = list.map((t) => {
-        const prevResult = allResultsCache.find((r) => r.testId === t.id);
+      const topicMap = { Physics: {}, Chemistry: {}, Biology: {}, Mathematics: {} };
+
+      const mergeTopicStats = (breakdown) => {
+        Object.entries(breakdown || {}).forEach(([topic, st]) => {
+          const sub = st.subject || 'Physics';
+          if (!topicMap[sub]) return;
+          if (!topicMap[sub][topic]) topicMap[sub][topic] = { correct: 0, attempted: 0 };
+          topicMap[sub][topic].correct += st.correct || 0;
+          topicMap[sub][topic].attempted += st.attempted || 0;
+        });
+      };
+
+      // Merge both Institute Tests + Home Self-Practice CBT Results!
+      allResultsCache.forEach((r) => mergeTopicStats(r.topicBreakdown));
+      getSelfPracticeHistory().forEach((sp) => mergeTopicStats(sp.topicBreakdown));
+
+      const container = document.getElementById('subject-weak-topics-container');
+      container.innerHTML = allowedSubjects.map((sub) => {
+        const meta = subjectMeta[sub];
+        const topics = Object.entries(topicMap[sub] || {}).map(([name, st]) => {
+          const acc = st.attempted > 0 ? Math.round((st.correct / st.attempted) * 100) : 100;
+          return { name, acc, attempted: st.attempted };
+        });
+        const weakList = topics.filter((t) => t.attempted > 0 && t.acc < 60);
+
         return `
-          <article class="glass-card">
+          <div class="subject-topic-card ${meta.cls}">
             <div class="card-header-row">
-              <span class="badge badge-cyan">${escapeHtml(t.examType)} • ${escapeHtml(t.subject)}</span>
-              ${prevResult ? `<span class="badge badge-green">Scored ${prevResult.score}/${prevResult.maxMarks}</span>` : '<span class="badge">Ready</span>'}
-            </div>
-            <h3 class="mt-md">${escapeHtml(t.title)}</h3>
-            <div class="text-muted small-text mt-md">
-              ${t.questionCount} Questions • ${t.durationMinutes} Mins • +${t.positiveMarks} / -${t.negativeMarks}
+              <div>
+                <strong>${meta.icon} ${sub}</strong>
+                <span class="text-muted small-text" style="margin-left:0.4rem;">${meta.tag}</span>
+              </div>
+              ${weakList.length > 0
+                ? `<span class="badge badge-danger">⚠️ ${weakList.length} Weak</span>`
+                : `<span class="badge badge-green">✓ Strong</span>`}
             </div>
             <div class="mt-md">
-              ${prevResult
-                ? `<button type="button" class="btn btn-ghost btn-sm btn-block" disabled>Submitted (${Math.round(prevResult.percentage)}%)</button>`
-                : `<a href="/exam/index.html?testId=${encodeURIComponent(t.id)}" class="btn btn-primary btn-sm btn-block">Start CBT Exam →</a>`}
+              ${weakList.length === 0
+                ? '<div class="text-muted small-text">No weak chapters detected in ' + sub + ' yet.</div>'
+                : weakList.map((w) => `
+                  <div class="weak-topic-row">
+                    <span>⚠️ ${escapeHtml(w.name)}</span>
+                    <span class="badge badge-danger">${w.acc}%</span>
+                  </div>
+                `).join('')}
             </div>
-          </article>
+          </div>
         `;
       }).join('');
     }
 
-    async function renderAnalytics() {
-      document.getElementById('ana-exam-track').textContent = selectedExamTrack;
-      const trackResults = allResultsCache.filter((r) => r.examType === selectedExamTrack);
+    function setupSelfPracticeModal() {
+      const modal = document.getElementById('practice-modal');
+      const setupStep = document.getElementById('sp-setup-step');
+      const playerStep = document.getElementById('sp-player-step');
+      const resultStep = document.getElementById('sp-result-step');
+      const errBox = document.getElementById('sp-error-box');
 
-      if (trackResults.length === 0) {
-        document.getElementById('ana-tests-count').textContent = '0';
-        document.getElementById('ana-avg-score').textContent = '0%';
-        document.getElementById('ana-accuracy').textContent = '0%';
-        document.getElementById('subject-accuracy-bars').innerHTML = '<div class="empty-state">Attempt a test to unlock subject analytics.</div>';
-        document.getElementById('weak-topics-list').innerHTML = '<span class="text-muted small-text">No data yet</span>';
-        document.getElementById('strong-topics-list').innerHTML = '<span class="text-muted small-text">No data yet</span>';
-        return;
-      }
+      const setSpProgress = (pct, label) => {
+        document.getElementById('sp-progress-wrap').classList.remove('hidden');
+        document.getElementById('sp-progress-pct').textContent = `${Math.round(pct)}%`;
+        document.getElementById('sp-progress-fill').style.width = `${pct}%`;
+        if (label) document.getElementById('sp-progress-label').textContent = label;
+      };
 
-      const avgPct = trackResults.reduce((s, r) => s + Number(r.percentage || 0), 0) / trackResults.length;
-      const avgAcc = trackResults.reduce((s, r) => s + Number(r.accuracy || 0), 0) / trackResults.length;
+      document.querySelectorAll('[data-open-practice]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentPracticeMode = btn.dataset.openPractice;
+          const titles = {
+            topic: '🧪 AI Practice — Custom CBT Exam',
+            pdf: '📄 Question Paper — PDF to CBT Exam',
+            notes: '📝 From Notes — AI CBT Exam',
+            photo: '📷 From Photo — Image to CBT Exam'
+          };
+          document.getElementById('practice-modal-title').textContent = titles[currentPracticeMode];
+          document.getElementById('sp-topic-box').classList.toggle('hidden', currentPracticeMode !== 'topic');
+          document.getElementById('sp-notes-box').classList.toggle('hidden', currentPracticeMode !== 'notes');
+          document.getElementById('sp-pdf-box').classList.toggle('hidden', currentPracticeMode !== 'pdf');
+          document.getElementById('sp-photo-box').classList.toggle('hidden', currentPracticeMode !== 'photo');
 
-      document.getElementById('ana-tests-count').textContent = trackResults.length;
-      document.getElementById('ana-avg-score').textContent = `${Math.round(avgPct)}%`;
-      document.getElementById('ana-accuracy').textContent = `${Math.round(avgAcc)}%`;
-
-      const subAgg = {};
-      const weakSet = new Set();
-      const strongSet = new Set();
-
-      trackResults.forEach((r) => {
-        Object.entries(r.subjectBreakdown || {}).forEach(([sub, st]) => {
-          if (!subAgg[sub]) subAgg[sub] = { correct: 0, attempted: 0 };
-          subAgg[sub].correct += st.correct || 0;
-          subAgg[sub].attempted += st.attempted || 0;
+          setupStep.classList.remove('hidden');
+          playerStep.classList.add('hidden');
+          resultStep.classList.add('hidden');
+          errBox.classList.add('hidden');
+          document.getElementById('sp-progress-wrap').classList.add('hidden');
+          modal.classList.remove('hidden');
         });
-        (r.weakTopics || []).forEach((w) => weakSet.add(w));
-        (r.strongTopics || []).forEach((s) => strongSet.add(s));
       });
 
-      document.getElementById('subject-accuracy-bars').innerHTML = Object.entries(subAgg).map(([sub, st]) => {
-        const pct = st.attempted > 0 ? Math.round((st.correct / st.attempted) * 100) : 0;
-        return `
-          <div class="bar-row-item">
-            <div class="card-header-row small-text"><span>${escapeHtml(sub)}</span><strong>${pct}%</strong></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-          </div>
-        `;
-      }).join('') || '<div class="empty-state">No subject breakdown available.</div>';
+      const closeModal = () => {
+        if (spTimerId) clearInterval(spTimerId);
+        modal.classList.add('hidden');
+      };
+      document.getElementById('close-practice-modal').addEventListener('click', closeModal);
+      document.getElementById('sp-new-test-btn').addEventListener('click', () => {
+        closeModal();
+        renderSubjectWeakTopics();
+      });
 
-      document.getElementById('weak-topics-list').innerHTML = Array.from(weakSet).map((t) => `<span class="badge badge-danger">${escapeHtml(t)}</span>`).join('') || '<span class="text-muted small-text">None detected</span>';
-      document.getElementById('strong-topics-list').innerHTML = Array.from(strongSet).map((t) => `<span class="badge badge-green">${escapeHtml(t)}</span>`).join('') || '<span class="text-muted small-text">Keep practicing!</span>';
+      const handleSpPhotos = async (fileList) => {
+        for (const file of Array.from(fileList)) {
+          if (spPhotos.length >= 6) break;
+          const b64 = await compressSpImage(file, 1500, 0.82);
+          spPhotos.push({ base64: b64, mimeType: 'image/jpeg' });
+        }
+        document.getElementById('sp-photo-status').textContent = `${spPhotos.length} page photo(s) ready for AI scan.`;
+      };
+      document.getElementById('sp-camera-input').addEventListener('change', (e) => handleSpPhotos(e.target.files));
+      document.getElementById('sp-gallery-input').addEventListener('change', (e) => handleSpPhotos(e.target.files));
+
+      document.getElementById('start-sp-btn').addEventListener('click', async () => {
+        const btn = document.getElementById('start-sp-btn');
+        btn.disabled = true;
+        errBox.classList.add('hidden');
+
+        try {
+          const token = await auth.currentUser.getIdToken(true);
+          const examType = document.getElementById('sp-exam-type').value || 'NEET';
+          const subject = document.getElementById('sp-subject').value;
+          const count = Number(document.getElementById('sp-count').value) || 10;
+          let questions = [];
+
+          if (currentPracticeMode === 'pdf') {
+            const file = document.getElementById('sp-pdf-input').files?.[0];
+            if (!file) throw new Error('Please select a PDF file first.');
+
+            setSpProgress(15, `Streaming PDF (${(file.size / (1024 * 1024)).toFixed(1)} MB)...`);
+            const initRes = await fetch(`${WORKER_URL}/api/ai/init-resumable-upload`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+              body: JSON.stringify({ fileName: file.name, mimeType: file.type || 'application/pdf', fileSize: file.size })
+            });
+            const initData = await initRes.json();
+            if (!initRes.ok || !initData.uploadUrl) throw new Error(initData.error || 'PDF upload init failed');
+
+            const CHUNK = 8 * 1024 * 1024;
+            let offset = 0;
+            let fileUri = '';
+            while (offset < file.size) {
+              const end = Math.min(offset + CHUNK, file.size);
+              const isFinal = end >= file.size;
+              const upRes = await fetch(initData.uploadUrl, {
+                method: 'POST',
+                headers: {
+                  'X-Goog-Upload-Offset': String(offset),
+                  'X-Goog-Upload-Command': isFinal ? 'upload, finalize' : 'upload'
+                },
+                body: file.slice(offset, end)
+              });
+              if (!upRes.ok) throw new Error(`Upload error HTTP ${upRes.status}`);
+              if (isFinal) {
+                const meta = await upRes.json();
+                fileUri = meta.file?.uri || '';
+              }
+              offset = end;
+              setSpProgress(15 + (offset / file.size) * 45, 'Uploading PDF to AI engine...');
+            }
+
+            setSpProgress(70, 'AI building your CBT paper from PDF...');
+            const procRes = await fetch(`${WORKER_URL}/api/ai/process-file-uri`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+              body: JSON.stringify({
+                jobId: initData.jobId,
+                fileUri,
+                mimeType: file.type || 'application/pdf',
+                mode: document.getElementById('sp-pdf-mode').value,
+                examType,
+                subject,
+                count,
+                pageRange: 'all'
+              })
+            });
+            const procData = await procRes.json();
+            if (!procRes.ok || procData.success === false) throw new Error(procData.error || 'PDF extraction failed');
+            questions = procData.questions || [];
+          } else {
+            setSpProgress(45, 'Generating questions with Primary Gemini + Groq Backup...');
+            const payload = {
+              sourceType: currentPracticeMode,
+              mode: currentPracticeMode === 'photo' ? document.getElementById('sp-photo-mode').value : 'generate',
+              examType,
+              subject,
+              topic: document.getElementById('sp-topic-input').value.trim(),
+              text: document.getElementById('sp-notes-input').value.trim(),
+              images: spPhotos,
+              count
+            };
+            const res = await fetch(`${WORKER_URL}/api/ai/process-content`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok || data.success === false) throw new Error(data.error || 'AI generation failed');
+            questions = data.questions || [];
+          }
+
+          if (questions.length === 0) throw new Error('No readable questions could be extracted. Try clearer notes or another topic.');
+
+          spPhotos = [];
+          document.getElementById('sp-photo-status').textContent = 'No photos selected yet.';
+          launchInteractivePracticeCbt(questions);
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      const launchInteractivePracticeCbt = (questions) => {
+        spQuestions = questions;
+        spAnswers = {};
+        spCurrentIdx = 0;
+        spSecondsLeft = Math.max(300, questions.length * 90);
+
+        setupStep.classList.add('hidden');
+        resultStep.classList.add('hidden');
+        playerStep.classList.remove('hidden');
+
+        if (spTimerId) clearInterval(spTimerId);
+        const timerBadge = document.getElementById('sp-timer-badge');
+        const tick = () => {
+          const m = Math.floor(spSecondsLeft / 60);
+          const s = spSecondsLeft % 60;
+          timerBadge.textContent = `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+          if (spSecondsLeft <= 0) {
+            clearInterval(spTimerId);
+            gradeSelfPracticeCbt();
+          }
+          spSecondsLeft -= 1;
+        };
+        tick();
+        spTimerId = setInterval(tick, 1000);
+        renderSpQuestion();
+      };
+
+      const renderSpQuestion = () => {
+        const q = spQuestions[spCurrentIdx];
+        if (!q) return;
+        document.getElementById('sp-q-counter').textContent = `Q ${spCurrentIdx + 1} / ${spQuestions.length} • ${q.subject}`;
+        document.getElementById('sp-q-text').textContent = q.question;
+
+        const chosen = spAnswers[spCurrentIdx] || '';
+        const stack = document.getElementById('sp-options-stack');
+        stack.innerHTML = ['A', 'B', 'C', 'D'].map((k) => `
+          <button type="button" class="cbt-opt-btn ${chosen === k ? 'selected' : ''}" data-sp-opt="${k}">
+            <span class="cbt-opt-key">${k}</span>
+            <span>${escapeHtml(q.options?.[k] || '')}</span>
+          </button>
+        `).join('');
+
+        stack.querySelectorAll('[data-sp-opt]').forEach((b) => {
+          b.addEventListener('click', () => {
+            spAnswers[spCurrentIdx] = b.dataset.spOpt;
+            renderSpQuestion();
+          });
+        });
+      };
+
+      document.getElementById('sp-prev-btn').addEventListener('click', () => {
+        if (spCurrentIdx > 0) { spCurrentIdx -= 1; renderSpQuestion(); }
+      });
+      document.getElementById('sp-next-btn').addEventListener('click', () => {
+        if (spCurrentIdx < spQuestions.length - 1) { spCurrentIdx += 1; renderSpQuestion(); }
+      });
+      document.getElementById('sp-clear-btn').addEventListener('click', () => {
+        delete spAnswers[spCurrentIdx];
+        renderSpQuestion();
+      });
+      document.getElementById('sp-finish-btn').addEventListener('click', () => {
+        if (spTimerId) clearInterval(spTimerId);
+        gradeSelfPracticeCbt();
+      });
+
+      const gradeSelfPracticeCbt = () => {
+        const examType = document.getElementById('sp-exam-type').value || 'NEET';
+        const posMarks = examType === 'CUET' ? 5 : 4;
+        const negMarks = 1;
+        let score = 0;
+        let correct = 0;
+        let attempted = 0;
+        const topicBreakdown = {};
+
+        spQuestions.forEach((q, idx) => {
+          const userAns = spAnswers[idx];
+          const topic = q.topic || 'General';
+          const subject = q.subject || 'Physics';
+          if (!topicBreakdown[topic]) topicBreakdown[topic] = { correct: 0, attempted: 0, subject };
+
+          if (userAns) {
+            attempted += 1;
+            topicBreakdown[topic].attempted += 1;
+            if (userAns === q.correctOption) {
+              score += posMarks;
+              correct += 1;
+              topicBreakdown[topic].correct += 1;
+            } else {
+              score -= negMarks;
+            }
+          }
+        });
+
+        const maxMarks = spQuestions.length * posMarks;
+        saveSelfPracticeAttempt({
+          date: new Date().toISOString(),
+          score,
+          maxMarks,
+          accuracy: acc,
+          topicBreakdown
+        });
+
+        playerStep.classList.add('hidden');
+        resultStep.classList.remove('hidden');
+        document.getElementById('sp-res-score').textContent = `${score}/${maxMarks}`;
+        document.getElementById('sp-res-acc').textContent = `${acc}%`;
+        document.getElementById('sp-res-weak').textContent = weakCount;
+
+        document.getElementById('sp-solutions-list').innerHTML = spQuestions.map((q, idx) => {
+          const userAns = spAnswers[idx] || 'Skipped';
+          const isRight = userAns === q.correctOption;
+          return `
+            <div class="glass-card" style="padding:0.85rem;">
+              <div class="card-header-row">
+                <strong class="small-text">Q${idx + 1}. ${escapeHtml(q.topic)}</strong>
+                <span class="badge ${isRight ? 'badge-green' : 'badge-danger'}">
+                  You: ${escapeHtml(userAns)} | Correct: ${escapeHtml(q.correctOption)}
+                </span>
+              </div>
+              <p class="small-text" style="margin-top:0.4rem;">${escapeHtml(q.question)}</p>
+              <div class="small-text text-cyan" style="margin-top:0.35rem;">💡 ${escapeHtml(q.explanation || 'Review core concept.')}</div>
+            </div>
+          `;
+        }).join('');
+
+        renderSubjectWeakTopics();
+      };
     }
 
-    function renderHistory() {
-      const el = document.getElementById('student-results-history');
-      el.innerHTML = allResultsCache.length === 0
-        ? '<div class="empty-state">No completed exams yet.</div>'
-        : allResultsCache.map((r) => `
-          <div class="list-row-card">
-            <div>
-              <strong>${escapeHtml(r.testTitle)}</strong> <span class="badge badge-cyan">${escapeHtml(r.examType)}</span>
-              <div class="text-muted small-text">Correct: ${r.correctCount} • Incorrect: ${r.incorrectCount} • Accuracy: ${Math.round(r.accuracy || 0)}%</div>
-            </div>
-            <strong class="text-cyan">${r.score} / ${r.maxMarks} (${Math.round(r.percentage)}%)</strong>
-          </div>
-        `).join('');
+    function compressSpImage(file, maxDim, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
   </script>
 </body>
