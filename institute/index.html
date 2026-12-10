@@ -453,6 +453,15 @@
                 <option value="student">Student</option>
                 <option value="teacher">Teacher</option>
               </select>
+              <select id="member-subject" class="input-field hidden">
+                <option value="Physics">Teacher Subject: Physics</option>
+                <option value="Chemistry">Teacher Subject: Chemistry</option>
+                <option value="Biology">Teacher Subject: Biology</option>
+                <option value="Mathematics">Teacher Subject: Mathematics</option>
+                <option value="General Test">Teacher Subject: General Test</option>
+                <option value="English Language">Teacher Subject: English Language</option>
+                <option value="ALL">Teacher Subject: All Subjects</option>
+              </select>
               <select id="member-batch" class="input-field">
                 <option value="">Select Batch (Optional)</option>
               </select>
@@ -481,6 +490,15 @@
               <select id="code-role" class="input-field">
                 <option value="student">Student Access Code</option>
                 <option value="teacher">Teacher Access Code</option>
+              </select>
+              <select id="code-subject" class="input-field hidden">
+                <option value="Physics">Faculty Subject: Physics</option>
+                <option value="Chemistry">Faculty Subject: Chemistry</option>
+                <option value="Biology">Faculty Subject: Biology</option>
+                <option value="Mathematics">Faculty Subject: Mathematics</option>
+                <option value="General Test">Faculty Subject: General Test</option>
+                <option value="English Language">Faculty Subject: English Language</option>
+                <option value="ALL">Faculty Subject: All Subjects</option>
               </select>
               <select id="code-batch" class="input-field">
                 <option value="">Default Batch (Optional)</option>
@@ -751,11 +769,12 @@
       el.innerHTML = filtered
         .map((m) => {
           const bNames = (m.batchIds || []).map((id) => batchesCache.find((b) => b.id === id)?.name).filter(Boolean).join(', ');
+          const subTag = m.role === 'teacher' && m.assignedSubject ? ` • Subject: ${escapeHtml(m.assignedSubject)}` : '';
           return `
             <div class="list-row-card">
               <div>
                 <strong>${escapeHtml(m.name)}</strong> <span class="badge badge-cyan">${escapeHtml(m.role)}</span>
-                <div class="text-muted small-text">${escapeHtml(m.email)} • Batches: ${escapeHtml(bNames || 'Unassigned')}</div>
+                <div class="text-muted small-text">${escapeHtml(m.email)}${subTag} • Batches: ${escapeHtml(bNames || 'Unassigned')}</div>
               </div>
               <button type="button" class="btn btn-secondary btn-sm" data-assign-uid="${m.uid}" data-assign-name="${escapeHtml(m.name)}" data-assign-role="${m.role}">Assign Batch</button>
             </div>`;
@@ -814,6 +833,13 @@
     function setupForms() {
       document.getElementById('directory-role-filter').addEventListener('change', renderMembers);
 
+      document.getElementById('member-role').addEventListener('change', (e) => {
+        document.getElementById('member-subject').classList.toggle('hidden', e.target.value !== 'teacher');
+      });
+      document.getElementById('code-role').addEventListener('change', (e) => {
+        document.getElementById('code-subject').classList.toggle('hidden', e.target.value !== 'teacher');
+      });
+
       document.getElementById('create-batch-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('batch-name').value.trim();
@@ -838,14 +864,17 @@
         btn.disabled = true;
         btn.textContent = 'Creating...';
         try {
+          const role = document.getElementById('member-role').value;
           await callWorker('/api/provision-member', {
             name: document.getElementById('member-name').value.trim(),
             email: document.getElementById('member-email').value.trim(),
             password: document.getElementById('member-password').value,
-            role: document.getElementById('member-role').value,
+            role,
+            assignedSubject: role === 'teacher' ? document.getElementById('member-subject').value : '',
             batchId: document.getElementById('member-batch').value
           });
           e.target.reset();
+          document.getElementById('member-subject').classList.add('hidden');
           showToast('Member created successfully!', 'success');
           await refreshAllData();
         } catch (err) {
@@ -859,6 +888,7 @@
       document.getElementById('create-code-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const role = document.getElementById('code-role').value;
+        const assignedSubject = role === 'teacher' ? document.getElementById('code-subject').value : '';
         const batchId = document.getElementById('code-batch').value;
         const maxUses = Number(document.getElementById('code-max-uses').value) || 50;
         const suffix = Math.random().toString(36).substring(2, 7).toUpperCase();
@@ -867,6 +897,7 @@
           code,
           instituteId: currentInstitute.id,
           role,
+          assignedSubject,
           batchId,
           maxUses,
           usedCount: 0,
