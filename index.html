@@ -3,36 +3,167 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#050814" />
-  <meta name="description" content="ASVIRO CBT MODE — One Examination Platform. Every Institute. Every Exam. Multi-tenant Computer-Based Test SaaS for CUET, NEET & JEE." />
-  <title>ASVIRO CBT MODE | Multi-Institute Examination SaaS</title>
-  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#040711" />
+  <title>ASVIRO CBT MODE | CUET • NEET • JEE AI Examination Cloud</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Critical Fallback Base so typography & buttons never break */
-    body { margin: 0; background: #050814; color: #F8FAFC; font-family: 'Inter', sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background-color: #040711;
+      background-image:
+        radial-gradient(circle at 15% 8%, rgba(59, 130, 246, 0.28), transparent 40%),
+        radial-gradient(circle at 85% 18%, rgba(6, 182, 212, 0.22), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.16), transparent 45%);
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
     a { color: inherit; text-decoration: none; }
-    h1, h2, h3 { color: #F8FAFC; font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #F8FAFC; line-height: 1.18; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 1.15rem; }
+    .text-cyan { color: #22D3EE; }
+    .text-muted { color: #94A3B8; }
+    .small-text { font-size: 0.83rem; }
+
+    .glass-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(4, 7, 17, 0.86);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(16px);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 0.75rem;
+    }
+    .brand-logo { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #2563EB, #06B6D4);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(6, 182, 212, 0.38);
+      flex-shrink: 0;
+    }
+    .brand-title { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.02rem; }
+    .brand-sub { display: block; font-size: 0.73rem; color: #94A3B8; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      min-height: 46px;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.45);
+    }
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.9);
+      color: #F8FAFC;
+      border-color: rgba(148, 163, 184, 0.28);
+    }
+    .btn-sm { padding: 0.48rem 0.95rem; font-size: 0.84rem; min-height: 38px; border-radius: 10px; }
+
+    .hero-section { padding: 3rem 0 2.5rem; text-align: center; }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.36);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #67E8F9;
+      margin-bottom: 1.25rem;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 10px #10B981; }
+    .hero-title { font-size: clamp(2rem, 6vw, 3.4rem); margin-bottom: 1rem; letter-spacing: -0.03em; }
+    .gradient-text {
+      background: linear-gradient(95deg, #60A5FA 0%, #22D3EE 55%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle { max-width: 640px; margin: 0 auto 1.75rem; color: #CBD5E1; font-size: 0.98rem; }
+    .hero-cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-bottom: 2.2rem; }
+
+    .glass-card {
+      background: linear-gradient(165deg, rgba(19, 29, 56, 0.9) 0%, rgba(9, 14, 30, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      padding: 1.35rem;
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.68);
+    }
+
+    .stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: center; }
+    .stat-val { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.45rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.8rem; color: #94A3B8; }
+
+    .section-block { padding: 2.2rem 0; }
+    .section-head { text-align: center; max-width: 620px; margin: 0 auto 1.6rem; }
+    .section-head h2 { font-size: clamp(1.45rem, 4vw, 2rem); margin-bottom: 0.45rem; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .icon-box {
+      display: inline-flex;
+      padding: 0.34rem 0.8rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      margin-bottom: 0.75rem;
+      background: rgba(6, 182, 212, 0.18);
+      color: #67E8F9;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .site-footer { border-top: 1px solid rgba(148, 163, 184, 0.14); padding: 1.5rem 0; margin-top: 2rem; text-align: center; }
+
+    @media (max-width: 768px) {
+      .stats-strip, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero-cta-group .btn { width: 100%; }
+    }
   </style>
-  <link rel="stylesheet" href="/assets/css/design-system.css" />
 </head>
 <body>
   <header class="glass-header">
     <div class="container header-inner">
-      <a href="/index.html" class="brand-logo" aria-label="ASVIRO CBT MODE Home">
+      <a href="/index.html" class="brand-logo">
         <span class="brand-badge">A</span>
         <div>
           <span class="brand-title">ASVIRO <span class="text-cyan">CBT MODE</span></span>
-          <span class="brand-sub">Enterprise Assessment Cloud</span>
+          <span class="brand-sub">AI Assessment Cloud</span>
         </div>
       </a>
-      <nav class="header-actions" id="landing-nav">
-        <a href="#exams" class="btn btn-ghost hide-mobile">Exam Engine</a>
-        <a href="#features" class="btn btn-ghost hide-mobile">Workspaces</a>
-        <a href="/login.html" class="btn btn-primary btn-sm" id="header-auth-btn">Portal Login</a>
-      </nav>
+      <a href="/login.html" class="btn btn-primary btn-sm" id="header-auth-btn">Portal Login</a>
     </div>
   </header>
 
@@ -41,124 +172,105 @@
       <div class="container">
         <div class="pill-badge">
           <span class="status-dot"></span>
-          Multi-Tenant SaaS • CUET • NEET • JEE Main
+          Multi-Tenant SaaS • CUET UG • NEET UG • JEE Main
         </div>
         <h1 class="hero-title">
           One Examination Platform.<br />
           <span class="gradient-text">Every Institute. Every Exam.</span>
         </h1>
         <p class="hero-subtitle">
-          Launch your institute's white-label Computer-Based Testing portal with strict tenant isolation, server-verified scoring, real-time attempt recovery, and deep topic-level student analytics.
+          Convert 800MB PDFs, camera photos, and study notes into NTA-standard CBT exams with Dual-AI failover, strict institute isolation, and PCB/PCM weak-topic analytics.
         </p>
         <div class="hero-cta-group">
-          <a href="/login.html" class="btn btn-primary btn-lg" id="hero-primary-btn">Access Your Dashboard →</a>
-          <a href="/login.html?mode=register" class="btn btn-secondary btn-lg">Join with Access Code</a>
+          <a href="/login.html" class="btn btn-primary" id="hero-primary-btn">Access Your Dashboard →</a>
+          <a href="/login.html?mode=register" class="btn btn-secondary">Join with Access Code</a>
         </div>
 
         <div class="stats-strip glass-card">
-          <div class="stat-strip-item">
-            <span class="stat-strip-val text-cyan">100%</span>
-            <span class="stat-strip-label">Strict Tenant Data Isolation</span>
+          <div>
+            <span class="stat-val text-cyan">100%</span>
+            <span class="stat-lbl">Strict Tenant & Teacher Isolation</span>
           </div>
-          <div class="stat-strip-item">
-            <span class="stat-strip-val">Server-Verified</span>
-            <span class="stat-strip-label">Protected Answer Keys & Scoring</span>
+          <div>
+            <span class="stat-val">Dual-AI Engine</span>
+            <span class="stat-lbl">Gemini 2.5 + Groq Vision Backup</span>
           </div>
-          <div class="stat-strip-item">
-            <span class="stat-strip-val text-cyan">Auto-Sync</span>
-            <span class="stat-strip-label">Refresh & Offline Attempt Recovery</span>
+          <div>
+            <span class="stat-val text-cyan">CUET • NEET • JEE</span>
+            <span class="stat-lbl">Authentic NTA Pattern & Marking</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="exams" class="section-block">
+    <section class="section-block">
       <div class="container">
         <div class="section-head">
-          <h2>Configurable Multi-Exam Engine</h2>
-          <p class="text-muted">One unified test engine powered by versioned NTA-style rules—licensed independently per coaching institute.</p>
+          <h2>Multi-Exam NTA Pattern Engine</h2>
+          <p class="text-muted">Built for coaching institutes, faculty, and serious aspirants.</p>
         </div>
         <div class="grid-3">
-          <article class="glass-card feature-card">
-            <div class="icon-box blue">CUET UG</div>
+          <article class="glass-card">
+            <div class="icon-box">CUET UG (+5 / -1)</div>
             <h3>CUET Pattern Engine</h3>
-            <p class="text-muted">Domain subjects, General Test & Languages with +5 / -1 marking, section switching, and topic-level accuracy tracking.</p>
+            <p class="text-muted small-text" style="margin-top:0.4rem;">NCERT Domain subjects, General Test & Languages with AI extraction and topic-level accuracy tracking.</p>
           </article>
-          <article class="glass-card feature-card">
-            <div class="icon-box cyan">NEET UG</div>
+          <article class="glass-card">
+            <div class="icon-box">NEET UG (+4 / -1)</div>
             <h3>NEET Pattern Engine</h3>
-            <p class="text-muted">Physics, Chemistry, Botany & Zoology (200 mins, 720 marks, +4 / -1) with NTA question palette & review flags.</p>
+            <p class="text-muted small-text" style="margin-top:0.4rem;">Physics, Chemistry & Biology with NCERT line-by-line MCQs, Assertion-Reason & PCB weak-topic diagnosis.</p>
           </article>
-          <article class="glass-card feature-card">
-            <div class="icon-box indigo">JEE MAIN</div>
+          <article class="glass-card">
+            <div class="icon-box">JEE MAIN (+4 / -1)</div>
             <h3>JEE Main Pattern Engine</h3>
-            <p class="text-muted">Physics, Chemistry & Mathematics (180 mins, 300 marks, +4 / -1) with timer telemetry and weak-topic diagnosis.</p>
+            <p class="text-muted small-text" style="margin-top:0.4rem;">Physics, Chemistry & Mathematics analytical problems with LaTeX formulas and PCM subject isolation.</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="section-block">
-      <div class="container">
-        <div class="section-head">
-          <h2>Four Dedicated Role Workspaces</h2>
-          <p class="text-muted">Strict role-based access control enforced on both database rules and trusted backend endpoints.</p>
-        </div>
-        <div class="grid-2">
-          <div class="glass-card">
-            <div class="icon-box cyan">PLATFORM</div>
-            <h3>ASVIRO Super Admin</h3>
-            <p class="text-muted">Onboard institutes, toggle CUET/NEET/JEE licenses, enforce student & teacher quotas, inspect audit logs, and monitor platform health.</p>
-          </div>
-          <div class="glass-card">
-            <div class="icon-box blue">INSTITUTE</div>
-            <h3>Institute Owner</h3>
-            <p class="text-muted">Configure white-label logo & branding, manage batches, generate student/teacher access codes, and track institute-wide performance.</p>
-          </div>
-          <div class="glass-card">
-            <div class="icon-box indigo">FACULTY</div>
-            <h3>Faculty & Teachers</h3>
-            <p class="text-muted">Author structured tests for assigned batches, store answer keys securely on the server, and review batch-level weak topics.</p>
-          </div>
-          <div class="glass-card">
-            <div class="icon-box cyan">CANDIDATE</div>
-            <h3>Students</h3>
-            <p class="text-muted">Attempt distraction-free CBT exams on mobile or desktop with automatic saving, instant verified results, and separated exam analytics.</p>
-          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="text-muted small-text">© 2026 ASVIRO CBT MODE. Built for scalable multi-institute assessments.</p>
-      <a href="/login.html" class="text-cyan small-text">Sign In to Portal →</a>
+    <div class="container">
+      <p class="text-muted small-text">© 2026 ASVIRO CBT MODE • Enterprise AI Examination Platform</p>
     </div>
   </footer>
 
   <script type="module">
-    import { observeAuthState, getRedirectPathForRole } from '/services/auth-service.js';
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+    import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-    observeAuthState((user, profile) => {
-      if (user && profile && profile.role) {
-        const target = getRedirectPathForRole(profile.role);
-        const headerBtn = document.getElementById('header-auth-btn');
-        const heroBtn = document.getElementById('hero-primary-btn');
-        if (headerBtn) {
-          headerBtn.textContent = 'Open Dashboard';
-          headerBtn.href = target;
-        }
-        if (heroBtn) {
-          heroBtn.textContent = 'Continue to Dashboard →';
-          heroBtn.href = target;
-        }
-      }
+    const app = initializeApp({
+      apiKey: 'AIzaSyCC0NeAmO-LG2EKpP5LEdhTM2H-k4CkRec',
+      authDomain: 'as-cbt.firebaseapp.com',
+      projectId: 'as-cbt',
+      storageBucket: 'as-cbt.firebasestorage.app',
+      messagingSenderId: '350548396491',
+      appId: '1:350548396491:web:293b999a999ddd466bce4e'
     });
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    }
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) return;
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        const role = snap.exists() ? snap.data().role : '';
+        const paths = {
+          super_admin: '/admin/index.html',
+          institute_owner: '/institute/index.html',
+          teacher: '/teacher/index.html',
+          student: '/student/index.html'
+        };
+        if (paths[role]) {
+          document.getElementById('header-auth-btn').textContent = 'Open Dashboard';
+          document.getElementById('header-auth-btn').href = paths[role];
+          document.getElementById('hero-primary-btn').textContent = 'Continue to Dashboard →';
+          document.getElementById('hero-primary-btn').href = paths[role];
+        }
+      } catch (_) {}
+    });
   </script>
 </body>
 </html>
