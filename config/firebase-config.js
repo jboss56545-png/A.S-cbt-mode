@@ -15,7 +15,7 @@ export const FIREBASE_WEB_CONFIG = {
   appId: '1:350548396491:web:293b999a999ddd466bce4e'
 };
 
-export const WORKER_API_BASE_URL = 'https://round-surf-4e95asviro-cbt-worker.jboss56545.workers.dev';
+export const API_BASE_URL = '';
 
 export const isFirebaseConfigured = () => {
   return Boolean(FIREBASE_WEB_CONFIG.apiKey && FIREBASE_WEB_CONFIG.projectId);
