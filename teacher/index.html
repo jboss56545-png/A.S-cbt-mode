@@ -67,15 +67,27 @@
 
     .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .topbar {
-      min-height: 68px; padding: 0.85rem 1.25rem; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-      background: rgba(4, 7, 17, 0.86); backdrop-filter: blur(16px);
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
-      position: sticky; top: 0; z-index: 30;
+      padding: 0.8rem 1.15rem; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(4, 7, 17, 0.94); backdrop-filter: blur(16px);
+      display: flex; flex-direction: column; gap: 0.65rem; position: sticky; top: 0; z-index: 35;
     }
-    .topbar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
-    .topbar-left h1 { font-size: 1.2rem; }
-    .topbar-right { display: flex; align-items: center; gap: 0.5rem; }
-    .content-container { padding: 1.2rem; max-width: 1180px; width: 100%; margin: 0 auto; }
+    .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; width: 100%; }
+    .topbar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .topbar-left h1 { font-size: 1.12rem; }
+    .topbar-right { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+
+    .mobile-pill-nav {
+      display: none; gap: 0.45rem; overflow-x: auto; padding-bottom: 0.2rem; scrollbar-width: none;
+    }
+    .mobile-pill-nav::-webkit-scrollbar { display: none; }
+    .mobile-pill-btn {
+      white-space: nowrap; padding: 0.48rem 0.9rem; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #CBD5E1; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .mobile-pill-btn.active { background: linear-gradient(135deg, #2563EB, #06B6D4); border-color: #22D3EE; color: #FFFFFF; }
+
+    .content-container { padding: 1.15rem 1.15rem 6.5rem; max-width: 1180px; width: 100%; margin: 0 auto; }
 
     .glass-card {
       position: relative;
@@ -87,23 +99,22 @@
     .ai-modes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
     .ai-mode-card {
       background: linear-gradient(165deg, rgba(19, 29, 56, 0.9) 0%, rgba(9, 14, 30, 0.96) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 16px; padding: 1.15rem 1rem;
-      text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 0.3rem;
-      transition: all 0.2s ease;
+      border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 16px; padding: 1.1rem 0.95rem;
+      text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 0.28rem;
     }
     .ai-mode-card.active {
       border-color: #22D3EE;
       background: linear-gradient(145deg, rgba(37, 99, 235, 0.28), rgba(6, 182, 212, 0.18));
       box-shadow: 0 8px 24px rgba(6, 182, 212, 0.22);
     }
-    .ai-mode-icon { font-size: 1.65rem; }
-    .ai-mode-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1rem; color: #FFFFFF; }
-    .ai-mode-desc { font-size: 0.8rem; color: #94A3B8; }
+    .ai-mode-icon { font-size: 1.6rem; }
+    .ai-mode-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.98rem; color: #FFFFFF; }
+    .ai-mode-desc { font-size: 0.78rem; color: #94A3B8; }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-      padding: 0.68rem 1.15rem; border-radius: 11px; font-weight: 700; font-size: 0.88rem;
-      border: 1px solid transparent; cursor: pointer; min-height: 44px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.65rem 1.1rem; border-radius: 11px; font-weight: 700; font-size: 0.86rem;
+      border: 1px solid transparent; cursor: pointer; min-height: 42px;
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary {
@@ -114,7 +125,7 @@
     .btn-ghost { background: rgba(255, 255, 255, 0.06); color: #CBD5E1; border-color: rgba(148, 163, 184, 0.18); }
     .btn-success { background: linear-gradient(135deg, #10B981, #059669); color: #FFFFFF; }
     .btn-danger { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.45); }
-    .btn-sm { padding: 0.45rem 0.88rem; font-size: 0.81rem; min-height: 36px; border-radius: 9px; }
+    .btn-sm { padding: 0.42rem 0.85rem; font-size: 0.8rem; min-height: 36px; border-radius: 9px; }
     .btn-block { width: 100%; }
 
     .badge {
@@ -170,32 +181,26 @@
       text-align: center; padding: 1.8rem 1rem; color: #94A3B8;
       background: rgba(8, 13, 28, 0.6); border: 1px dashed rgba(34, 211, 238, 0.3); border-radius: 14px;
     }
-    .toast-container { position: fixed; top: 1rem; right: 1rem; z-index: 95; display: flex; flex-direction: column; gap: 0.5rem; max-width: 340px; }
-    .toast-item { background: rgba(13, 20, 40, 0.96); border: 1px solid #22D3EE; color: #FFFFFF; padding: 0.82rem 1rem; border-radius: 12px; font-size: 0.87rem; }
+    .toast-container {
+      position: fixed; top: 0.75rem; left: 50%; transform: translateX(-50%);
+      z-index: 95; display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
+      width: min(92vw, 360px); pointer-events: none;
+    }
+    .toast-item {
+      background: rgba(9, 14, 30, 0.98); border: 1px solid #22D3EE; color: #FFFFFF;
+      padding: 0.72rem 1rem; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75); text-align: center;
+    }
     .toast-item.error { border-color: #EF4444; }
     .toast-item.success { border-color: #10B981; }
 
-    .mobile-bottom-nav { display: none; }
     .show-mobile-only { display: none; }
 
     @media (max-width: 768px) {
       .sidebar { display: none; }
       .show-mobile-only { display: inline-flex !important; }
+      .mobile-pill-nav { display: flex; }
       .grid-2, .grid-3, .kpi-grid { grid-template-columns: 1fr; }
-      .content-container { padding-bottom: 5.8rem; }
-      .mobile-bottom-nav {
-        display: flex; position: fixed; bottom: 0.65rem; left: 0.75rem; right: 0.75rem; height: 64px;
-        background: rgba(9, 14, 30, 0.96); border: 1px solid rgba(34, 211, 238, 0.3); border-radius: 18px;
-        backdrop-filter: blur(20px); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78); z-index: 50;
-        justify-content: space-around; align-items: center; padding: 0 0.35rem;
-      }
-      .bottom-nav-item {
-        background: none; border: none; color: #94A3B8; display: flex; flex-direction: column;
-        align-items: center; gap: 0.15rem; font-size: 1.08rem; cursor: pointer;
-        padding: 0.38rem 0.5rem; border-radius: 12px;
-      }
-      .bottom-nav-item span { font-size: 0.7rem; font-weight: 700; }
-      .bottom-nav-item.active { color: #22D3EE; background: rgba(34, 211, 238, 0.14); }
     }
   </style>
 </head>
@@ -234,13 +239,22 @@
 
     <div class="main-area">
       <header class="topbar">
-        <div class="topbar-left">
-          <h1 id="page-heading">AI Question & Paper Studio</h1>
-          <div id="teacher-exams-badges" class="badge-row"></div>
+        <div class="topbar-row">
+          <div class="topbar-left">
+            <h1 id="page-heading">AI Paper Studio</h1>
+            <div id="teacher-exams-badges" class="badge-row"></div>
+          </div>
+          <div class="topbar-right">
+            <button type="button" id="mobile-logout-btn" class="btn btn-ghost btn-sm show-mobile-only">Exit</button>
+          </div>
         </div>
-        <div class="topbar-right">
-          <button type="button" id="mobile-logout-btn" class="btn btn-ghost btn-sm show-mobile-only">Exit</button>
-        </div>
+        <nav class="mobile-pill-nav" aria-label="Mobile Navigation">
+          <button type="button" class="mobile-pill-btn active" data-view="ai-studio">🧪 AI Studio</button>
+          <button type="button" class="mobile-pill-btn" data-view="review">✅ Review (<span id="review-badge-count-mob">0</span>)</button>
+          <button type="button" class="mobile-pill-btn" data-view="bank">🗄️ Bank</button>
+          <button type="button" class="mobile-pill-btn" data-view="create">➕ Publish</button>
+          <button type="button" class="mobile-pill-btn" data-view="tests">📊 Results</button>
+        </nav>
       </header>
 
       <main class="content-container">
@@ -392,7 +406,7 @@
                 <h3>My Approved Question Bank</h3>
                 <p class="text-muted small-text">Filter and select approved questions to reuse in tests.</p>
               </div>
-              <button type="button" id="use-selected-bank-btn" class="btn btn-primary btn-sm">➕ Use Selected in Test Builder (<span id="selected-bank-count">0</span>)</button>
+              <button type="button" id="use-selected-bank-btn" class="btn btn-primary btn-sm">➕ Use Selected (<span id="selected-bank-count">0</span>)</button>
             </div>
             <div class="filter-bar mt-md">
               <input type="search" id="bank-search-input" class="input-field" placeholder="Search by question text or topic..." />
@@ -479,7 +493,7 @@
                 <h3>My Conducted CBT Tests & Student Results</h3>
                 <p class="text-muted small-text">Strictly isolated: Only tests created by you and results of students who attempted your tests appear here.</p>
               </div>
-              <button type="button" id="refresh-my-results-btn" class="btn btn-secondary btn-sm">🔄 Refresh Results</button>
+              <button type="button" id="refresh-my-results-btn" class="btn btn-secondary btn-sm">🔄 Refresh</button>
             </div>
 
             <div class="form-group mt-md">
@@ -515,14 +529,6 @@
     </div>
   </div>
 
-  <nav class="mobile-bottom-nav">
-    <button type="button" class="bottom-nav-item active" data-view="ai-studio">🧪<span>AI Studio</span></button>
-    <button type="button" class="bottom-nav-item" data-view="review">✅<span>Review</span></button>
-    <button type="button" class="bottom-nav-item" data-view="bank">🗄️<span>Bank</span></button>
-    <button type="button" class="bottom-nav-item" data-view="create">➕<span>Publish</span></button>
-    <button type="button" class="bottom-nav-item" data-view="tests">📊<span>Results</span></button>
-  </nav>
-
   <script type="module">
     import { auth, db } from '/config/firebase-config.js';
     import { apiPost } from '/services/worker-api.js';
@@ -546,7 +552,7 @@
       el.className = `toast-item ${type}`;
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => el.remove(), 4500);
+      setTimeout(() => el.remove(), 3500);
     }
 
     function escapeHtml(str) {
@@ -616,11 +622,11 @@
       const views = document.querySelectorAll('.dashboard-view');
       const heading = document.getElementById('page-heading');
       const titles = {
-        'ai-studio': 'AI Question & Paper Studio',
+        'ai-studio': 'AI Paper Studio',
         review: 'AI Draft Review Queue',
         bank: 'My Question Bank',
-        create: 'Build & Publish CBT Test',
-        tests: 'My Tests & Student Results'
+        create: 'Build & Publish Test',
+        tests: 'My Tests & Results'
       };
       navButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -802,6 +808,8 @@
       const drafts = bankQuestionsCache.filter((q) => q.reviewStatus === 'pending' || q.reviewStatus === 'needs_review');
       const approved = bankQuestionsCache.filter((q) => q.reviewStatus === 'approved');
       document.getElementById('review-badge-count').textContent = drafts.length;
+      const mobCount = document.getElementById('review-badge-count-mob');
+      if (mobCount) mobCount.textContent = drafts.length;
 
       renderReviewQueue(drafts);
       renderApprovedBank(approved);
@@ -1022,6 +1030,7 @@
                   ${t.releaseResults === false
                     ? `<button type="button" class="btn btn-success btn-sm" data-release-test="${t.id}">Release Results</button>`
                     : `<span class="badge badge-green">Results Released</span>`}
+                  <button type="button" class="btn btn-danger btn-sm" data-delete-test="${t.id}">Delete</button>
                 </div>
               </article>
             `;
@@ -1031,6 +1040,28 @@
         btn.addEventListener('click', () => {
           document.getElementById('teacher-test-filter').value = btn.dataset.filterTest;
           renderIsolatedTestsAndResults();
+        });
+      });
+
+      document.querySelectorAll('[data-release-test]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await updateDoc(doc(db, 'tests', btn.dataset.releaseTest), { releaseResults: true });
+          showToast('Results released to students!', 'success');
+          await loadMyTestsAndResults();
+        });
+      });
+
+      document.querySelectorAll('[data-delete-test]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          try {
+            await deleteDoc(doc(db, 'tests', btn.dataset.deleteTest));
+            showToast('Test deleted.', 'info');
+            await loadMyTestsAndResults();
+          } catch (err) {
+            showToast(err.message, 'error');
+            btn.disabled = false;
+          }
         });
       });
 
