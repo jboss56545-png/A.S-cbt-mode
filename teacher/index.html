@@ -1385,7 +1385,24 @@
       document.getElementById('inst-brand-name').textContent = currentInstitute.name || 'Faculty Portal';
       document.getElementById('teacher-name-display').textContent = profile.name || 'Teacher';
       const enabled = currentInstitute.enabledExams || ['CUET', 'NEET', 'JEE'];
-      document.getElementById('teacher-exams-badges').innerHTML = enabled.map((ex) => `<span class="badge badge-cyan">${escapeHtml(ex)}</span>`).join('');
+      const lockedSubject = profile.role === 'teacher' && profile.assignedSubject && profile.assignedSubject !== 'ALL'
+        ? profile.assignedSubject
+        : '';
+
+      document.getElementById('teacher-exams-badges').innerHTML =
+        enabled.map((ex) => `<span class="badge badge-cyan">${escapeHtml(ex)}</span>`).join('') +
+        (lockedSubject ? `<span class="badge badge-green">🔒 Subject: ${escapeHtml(lockedSubject)}</span>` : '');
+
+      if (lockedSubject) {
+        const aiSubSelect = document.getElementById('ai-subject');
+        aiSubSelect.innerHTML = `<option value="${escapeHtml(lockedSubject)}">${escapeHtml(lockedSubject)} (Assigned)</option>`;
+        aiSubSelect.disabled = true;
+
+        const testSubInput = document.getElementById('test-subject');
+        testSubInput.value = lockedSubject;
+        testSubInput.readOnly = true;
+      }
+
       const examLabels = {
         CUET: 'CUET UG (+5 / -1)',
         NEET: 'NEET UG (+4 / -1)',
