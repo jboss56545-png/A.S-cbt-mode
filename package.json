@@ -1,0 +1,9 @@
+{
+"name": "asviro-cbt-mode",
+"version": "2.0.0",
+"private": true,
+"description": "ASVIRO CBT MODE Multi-Institute SaaS Platform on Netlify + Firebase + Gemini",
+"dependencies": {
+"firebase-admin": "^12.5.0"
+}
+}
