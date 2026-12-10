@@ -8,122 +8,216 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/design-system.css" />
   <style>
-    .practice-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-      margin-top: 0.75rem;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background-color: #040711;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.24), transparent 38%),
+        radial-gradient(circle at 88% 16%, rgba(6, 182, 212, 0.18), transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.15), transparent 45%);
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #F8FAFC; line-height: 1.22; }
+    .hidden { display: none !important; }
+    .text-cyan { color: #22D3EE; }
+    .text-green { color: #34D399; }
+    .text-warning { color: #FBBF24; }
+    .text-danger { color: #F87171; }
+    .text-muted { color: #94A3B8; }
+    .small-text { font-size: 0.83rem; }
+    .mt-md { margin-top: 1rem; }
+    .mt-lg { margin-top: 1.35rem; }
+
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 268px; background: rgba(7, 11, 25, 0.94); border-right: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 1.3rem 1rem; display: flex; flex-direction: column; justify-content: space-between;
+      position: sticky; top: 0; height: 100vh; flex-shrink: 0;
+    }
+    .sidebar-brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg, #2563EB, #06B6D4);
+      color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.15rem;
+      display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(6, 182, 212, 0.36); flex-shrink: 0;
+    }
+    .brand-title { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.02rem; }
+    .brand-sub { display: block; font-size: 0.73rem; color: #94A3B8; }
+
+    .sidebar-nav { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 1.5rem; flex: 1; }
+    .nav-item {
+      width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
+      color: #CBD5E1; padding: 0.76rem 0.95rem; border-radius: 12px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.06); color: #FFFFFF; }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(6, 182, 212, 0.2));
+      border-color: rgba(34, 211, 238, 0.45); color: #FFFFFF;
+    }
+
+    .sidebar-footer { border-top: 1px solid rgba(148, 163, 184, 0.16); padding-top: 0.95rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .user-chip { display: flex; align-items: center; gap: 0.7rem; }
+    .avatar-circle {
+      width: 38px; height: 38px; border-radius: 50%; background: rgba(6, 182, 212, 0.2); border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #22D3EE; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem;
+    }
+
+    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      min-height: 68px; padding: 0.85rem 1.25rem; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(4, 7, 17, 0.86); backdrop-filter: blur(16px);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+      position: sticky; top: 0; z-index: 30;
+    }
+    .topbar-left h1 { font-size: 1.2rem; }
+    .topbar-right { display: flex; align-items: center; gap: 0.5rem; }
+    .content-container { padding: 1.2rem; max-width: 1180px; width: 100%; margin: 0 auto; }
+
+    .glass-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(19, 29, 56, 0.88) 0%, rgba(9, 14, 30, 0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 18px; padding: 1.25rem;
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.68rem 1.15rem; border-radius: 11px; font-weight: 700; font-size: 0.88rem;
+      border: 1px solid transparent; cursor: pointer; min-height: 44px;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
+      color: #FFFFFF; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.42);
+    }
+    .btn-ghost { background: rgba(255, 255, 255, 0.06); color: #CBD5E1; border-color: rgba(148, 163, 184, 0.18); }
+    .btn-sm { padding: 0.45rem 0.88rem; font-size: 0.81rem; min-height: 36px; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 0.24rem 0.68rem; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; background: rgba(148, 163, 184, 0.18); color: #CBD5E1;
+    }
+    .badge-cyan { background: rgba(6, 182, 212, 0.2); color: #67E8F9; border: 1px solid rgba(34, 211, 238, 0.4); }
+    .badge-green { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-danger { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+    .responsive-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .list-row-card {
+      background: rgba(8, 13, 28, 0.88); border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 13px; padding: 0.95rem 1.05rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .card-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .stack-form { display: flex; flex-direction: column; gap: 0.95rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.38rem; }
+    .form-group label { font-size: 0.84rem; font-weight: 600; color: #CBD5E1; }
+    .input-field {
+      width: 100%; background: rgba(4, 7, 17, 0.94); border: 1px solid rgba(148, 163, 184, 0.26);
+      border-radius: 11px; color: #F8FAFC; padding: 0.7rem 0.9rem; font-size: 0.93rem; font-family: inherit; min-height: 45px;
+    }
+    textarea.input-field { min-height: 88px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+    .kpi-card { display: flex; flex-direction: column; gap: 0.25rem; }
+    .kpi-label { font-size: 0.75rem; text-transform: uppercase; color: #94A3B8; font-weight: 700; }
+    .kpi-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; }
+
+    .practice-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin-top: 0.75rem; }
     .practice-card-btn {
-      background: rgba(24, 30, 48, 0.95);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 16px;
-      padding: 1.15rem 1rem;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      background: linear-gradient(165deg, rgba(19, 29, 56, 0.92) 0%, rgba(9, 14, 30, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 16px; padding: 1.15rem 1rem;
+      text-align: left; cursor: pointer; transition: all 0.2s ease;
     }
-    .practice-card-btn:hover { border-color: #8B5CF6; transform: translateY(-2px); }
-    .practice-card-icon { font-size: 1.75rem; display: block; margin-bottom: 0.45rem; }
-    .practice-card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.02rem; color: #FFFFFF; display: block; }
-    .practice-card-sub { font-size: 0.8rem; color: var(--text-muted); display: block; margin-top: 0.15rem; }
+    .practice-card-btn:hover { border-color: #22D3EE; transform: translateY(-2px); }
+    .practice-card-icon { font-size: 1.75rem; display: block; margin-bottom: 0.4rem; }
+    .practice-card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1rem; color: #FFFFFF; display: block; }
+    .practice-card-sub { font-size: 0.8rem; color: #94A3B8; display: block; margin-top: 0.15rem; }
 
     .stream-pills-row { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.85rem; }
     .stream-pill {
-      padding: 0.48rem 1rem;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(24, 30, 48, 0.95);
-      color: var(--text-soft);
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
+      padding: 0.48rem 1rem; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 23, 42, 0.9); color: #CBD5E1; font-weight: 700; font-size: 0.82rem; cursor: pointer;
     }
-    .stream-pill.active {
-      background: linear-gradient(135deg, #8B5CF6, #7C3AED);
-      border-color: #A78BFA;
-      color: #FFFFFF;
-    }
+    .stream-pill.active { background: linear-gradient(135deg, #2563EB, #06B6D4); border-color: #22D3EE; color: #FFFFFF; }
 
     .subject-topic-card {
-      background: rgba(18, 23, 38, 0.96);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-top: 3px solid #3B82F6;
-      border-radius: 16px;
-      padding: 1.1rem;
-      margin-top: 0.9rem;
+      background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(148, 163, 184, 0.18);
+      border-top: 3px solid #3B82F6; border-radius: 16px; padding: 1.1rem; margin-top: 0.9rem;
     }
     .subject-topic-card.chem { border-top-color: #F59E0B; }
     .subject-topic-card.bio { border-top-color: #10B981; }
     .subject-topic-card.math { border-top-color: #8B5CF6; }
 
-    .weak-topic-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.7rem 0;
-      border-top: 1px solid rgba(148, 163, 184, 0.1);
-      gap: 0.5rem;
-    }
+    .weak-topic-row { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0; border-top: 1px solid rgba(148, 163, 184, 0.12); gap: 0.5rem; }
     .weak-topic-row:first-child { border-top: none; }
 
     .cbt-opt-btn {
-      width: 100%;
-      text-align: left;
-      background: rgba(15, 20, 35, 0.95);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 12px;
-      padding: 0.8rem 0.95rem;
-      color: #F8FAFC;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-size: 0.9rem;
+      width: 100%; text-align: left; background: rgba(8, 13, 28, 0.94); border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px; padding: 0.8rem 0.95rem; color: #F8FAFC; cursor: pointer;
+      display: flex; align-items: center; gap: 0.7rem; font-size: 0.9rem;
     }
-    .cbt-opt-btn.selected { background: rgba(139, 92, 246, 0.22); border-color: #A78BFA; }
+    .cbt-opt-btn.selected { background: rgba(6, 182, 212, 0.2); border-color: #22D3EE; }
     .cbt-opt-key {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(30, 41, 59, 0.95);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.8rem;
-      flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 8px; background: rgba(30, 41, 59, 0.95);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; flex-shrink: 0;
     }
-    .cbt-opt-btn.selected .cbt-opt-key { background: #8B5CF6; color: #FFFFFF; }
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: rgba(148, 163, 184, 0.16);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 0.5rem 0;
-    }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #8B5CF6, #22D3EE); transition: width 0.25s ease; }
+    .cbt-opt-btn.selected .cbt-opt-key { background: #22D3EE; color: #040711; }
+
+    .progress-track { width: 100%; height: 10px; background: rgba(148, 163, 184, 0.16); border-radius: 999px; overflow: hidden; margin: 0.5rem 0; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563EB, #22D3EE); transition: width 0.25s ease; }
     .kpi-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; }
-    .kpi-mini-box {
-      background: rgba(15, 20, 35, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 12px;
-      padding: 0.75rem;
-      text-align: center;
-    }
+    .kpi-mini-box { background: rgba(8, 13, 28, 0.92); border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 12px; padding: 0.75rem; text-align: center; }
     .coach-reply-box {
-      background: rgba(8, 13, 28, 0.94);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      border-radius: 14px;
-      padding: 1rem;
-      white-space: pre-wrap;
-      line-height: 1.65;
-      font-size: 0.92rem;
+      background: rgba(8, 13, 28, 0.94); border: 1px solid rgba(34, 211, 238, 0.36); border-radius: 14px;
+      padding: 1rem; white-space: pre-wrap; line-height: 1.65; font-size: 0.92rem;
     }
-    textarea.input-field { min-height: 88px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 5, 15, 0.88); backdrop-filter: blur(10px);
+      z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto;
+    }
+    .modal-box { width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; }
+    .icon-close { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16); color: #F8FAFC; width: 34px; height: 34px; border-radius: 9px; cursor: pointer; }
+    .empty-state {
+      text-align: center; padding: 1.8rem 1rem; color: #94A3B8;
+      background: rgba(8, 13, 28, 0.6); border: 1px dashed rgba(34, 211, 238, 0.3); border-radius: 14px;
+    }
+    .toast-container { position: fixed; top: 1rem; right: 1rem; z-index: 95; display: flex; flex-direction: column; gap: 0.5rem; max-width: 340px; }
+    .toast-item { background: rgba(13, 20, 40, 0.96); border: 1px solid #22D3EE; color: #FFFFFF; padding: 0.82rem 1rem; border-radius: 12px; font-size: 0.87rem; }
+    .toast-item.error { border-color: #EF4444; }
+
+    .mobile-bottom-nav { display: none; }
+    .show-mobile-only { display: none; }
+
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .show-mobile-only { display: inline-flex !important; }
+      .grid-2, .kpi-grid { grid-template-columns: 1fr; }
+      .content-container { padding-bottom: 5.8rem; }
+      .mobile-bottom-nav {
+        display: flex; position: fixed; bottom: 0.65rem; left: 0.75rem; right: 0.75rem; height: 64px;
+        background: rgba(9, 14, 30, 0.96); border: 1px solid rgba(34, 211, 238, 0.3); border-radius: 18px;
+        backdrop-filter: blur(20px); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78); z-index: 50;
+        justify-content: space-around; align-items: center; padding: 0 0.35rem;
+      }
+      .bottom-nav-item {
+        background: none; border: none; color: #94A3B8; display: flex; flex-direction: column;
+        align-items: center; gap: 0.15rem; font-size: 1.08rem; cursor: pointer;
+        padding: 0.38rem 0.55rem; border-radius: 12px;
+      }
+      .bottom-nav-item span { font-size: 0.7rem; font-weight: 700; }
+      .bottom-nav-item.active { color: #22D3EE; background: rgba(34, 211, 238, 0.14); }
+    }
   </style>
 </head>
 <body class="dashboard-body">
@@ -267,7 +361,7 @@
         </section>
 
         <section id="view-history" class="dashboard-view hidden">
-          <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="kpi-grid">
             <div class="glass-card kpi-card">
               <span class="kpi-label">Total Released Tests</span>
               <strong class="kpi-value text-cyan" id="kpi-stu-tests">0</strong>
@@ -421,7 +515,6 @@
 
     function showToast(msg, type = 'info') {
       const box = document.getElementById('toast-container');
-      if (!box) return;
       const el = document.createElement('div');
       el.className = `toast-item ${type}`;
       el.textContent = msg;
@@ -518,28 +611,18 @@
         for (const bId of studentBatches.slice(0, 10)) {
           try {
             const bSnap = await getDoc(doc(db, 'batches', bId));
-            if (bSnap.exists()) {
-              const bData = bSnap.data();
-              if (bData.examType && allowedExams.includes(bData.examType)) {
-                batchExams.push(bData.examType);
-              }
+            if (bSnap.exists() && bSnap.data().examType && allowedExams.includes(bSnap.data().examType)) {
+              batchExams.push(bSnap.data().examType);
             }
           } catch (_) {}
         }
-        if (batchExams.length > 0) {
-          allowedExams = [...new Set(batchExams)];
-        }
+        if (batchExams.length > 0) allowedExams = [...new Set(batchExams)];
       }
 
       const examLabels = {
-        CUET: 'CUET UG (+5 / -1)',
-        NEET: 'NEET UG (+4 / -1)',
-        JEE: 'JEE Main (+4 / -1)',
-        NDA: 'NDA (+2.5 / -0.83)',
-        CTET: 'CTET (+1 / 0)',
-        PTET: 'PTET (+3 / 0)',
-        UPSC: 'UPSC (+2 / -0.66)',
-        SCHOOL: 'School / College'
+        CUET: 'CUET UG (+5 / -1)', NEET: 'NEET UG (+4 / -1)', JEE: 'JEE Main (+4 / -1)',
+        NDA: 'NDA (+2.5 / -0.83)', CTET: 'CTET (+1 / 0)', PTET: 'PTET (+3 / 0)',
+        UPSC: 'UPSC (+2 / -0.66)', SCHOOL: 'School / College'
       };
       const subjectsByExam = {
         NEET: ['Physics', 'Chemistry', 'Biology'],
@@ -564,9 +647,7 @@
       };
       syncSubjects();
       examSelect.addEventListener('change', syncSubjects);
-
-      document.getElementById('sp-lock-banner').textContent =
-        `🔒 Active Batch Access: ${allowedExams.join(' + ')} (Locked by your institute)`;
+      document.getElementById('sp-lock-banner').textContent = `🔒 Active Batch Access: ${allowedExams.join(' + ')} (Locked by your institute)`;
     }
 
     async function loadStudentData() {
@@ -605,11 +686,9 @@
       const releasedResults = allResultsCache.filter((r) => r.resultReleased !== false);
       document.getElementById('kpi-stu-tests').textContent = releasedResults.length;
       const avgPct = releasedResults.length > 0
-        ? Math.round(releasedResults.reduce((s, r) => s + (Number(r.percentage) || 0), 0) / releasedResults.length)
-        : 0;
+        ? Math.round(releasedResults.reduce((s, r) => s + (Number(r.percentage) || 0), 0) / releasedResults.length) : 0;
       const avgAcc = releasedResults.length > 0
-        ? Math.round(releasedResults.reduce((s, r) => s + (Number(r.accuracy) || 0), 0) / releasedResults.length)
-        : 0;
+        ? Math.round(releasedResults.reduce((s, r) => s + (Number(r.accuracy) || 0), 0) / releasedResults.length) : 0;
       document.getElementById('kpi-stu-avg-pct').textContent = `${avgPct}%`;
       document.getElementById('kpi-stu-acc').textContent = `${avgAcc}%`;
 
@@ -636,12 +715,11 @@
     }
 
     function renderSubjectWeakTopics() {
-      const allowedSubjects =
-        activeStream === 'PCB'
-          ? ['Physics', 'Chemistry', 'Biology']
-          : activeStream === 'PCM'
-          ? ['Physics', 'Chemistry', 'Mathematics']
-          : ['Physics', 'Chemistry', 'Biology', 'Mathematics'];
+      const allowedSubjects = activeStream === 'PCB'
+        ? ['Physics', 'Chemistry', 'Biology']
+        : activeStream === 'PCM'
+        ? ['Physics', 'Chemistry', 'Mathematics']
+        : ['Physics', 'Chemistry', 'Biology', 'Mathematics'];
 
       const subjectMeta = {
         Physics: { icon: '⚛️', tag: '(PCB & PCM)', cls: '' },
@@ -651,7 +729,6 @@
       };
 
       const topicMap = { Physics: {}, Chemistry: {}, Biology: {}, Mathematics: {} };
-
       const mergeTopicStats = (breakdown) => {
         Object.entries(breakdown || {}).forEach(([topic, st]) => {
           const sub = st.subject || 'Physics';
@@ -681,9 +758,7 @@
                 <strong>${meta.icon} ${sub}</strong>
                 <span class="text-muted small-text" style="margin-left:0.4rem;">${meta.tag}</span>
               </div>
-              ${weakList.length > 0
-                ? `<span class="badge badge-danger">⚠️ ${weakList.length} Weak</span>`
-                : `<span class="badge badge-green">✓ Strong</span>`}
+              ${weakList.length > 0 ? `<span class="badge badge-danger">⚠️ ${weakList.length} Weak</span>` : `<span class="badge badge-green">✓ Strong</span>`}
             </div>
             <div class="mt-md">
               ${weakList.length === 0
@@ -717,19 +792,13 @@
         const subject = document.getElementById('coach-subject').value;
         const question = document.getElementById('coach-question-input').value.trim();
 
-        if (mode !== 'study_plan' && !question) {
-          showToast('Please enter your question or doubt first.', 'error');
-          return;
-        }
-
+        if (mode !== 'study_plan' && !question) { showToast('Please enter your question or doubt first.', 'error'); return; }
         btn.disabled = true;
         btn.textContent = 'Thinking with AI Mentor...';
 
         try {
           const res = await apiPost('/api/ai-coach', {
-            mode,
-            subject,
-            question,
+            mode, subject, question,
             studentAnswer: document.getElementById('coach-student-ans').value.trim(),
             correctAnswer: document.getElementById('coach-correct-ans').value.trim()
           });
@@ -782,15 +851,9 @@
         });
       });
 
-      const closeModal = () => {
-        if (spTimerId) clearInterval(spTimerId);
-        modal.classList.add('hidden');
-      };
+      const closeModal = () => { if (spTimerId) clearInterval(spTimerId); modal.classList.add('hidden'); };
       document.getElementById('close-practice-modal').addEventListener('click', closeModal);
-      document.getElementById('sp-new-test-btn').addEventListener('click', () => {
-        closeModal();
-        renderSubjectWeakTopics();
-      });
+      document.getElementById('sp-new-test-btn').addEventListener('click', () => { closeModal(); renderSubjectWeakTopics(); });
 
       const handleSpPhotos = async (fileList) => {
         for (const file of Array.from(fileList)) {
@@ -820,45 +883,29 @@
 
             setSpProgress(15, `Streaming PDF (${(file.size / (1024 * 1024)).toFixed(1)} MB)...`);
             const initData = await apiPost('/api/ai/init-resumable-upload', {
-              fileName: file.name,
-              mimeType: file.type || 'application/pdf',
-              fileSize: file.size
+              fileName: file.name, mimeType: file.type || 'application/pdf', fileSize: file.size
             });
 
             const CHUNK = 8 * 1024 * 1024;
-            let offset = 0;
-            let fileUri = '';
+            let offset = 0, fileUri = '';
             while (offset < file.size) {
               const end = Math.min(offset + CHUNK, file.size);
               const isFinal = end >= file.size;
               const upRes = await fetch(initData.uploadUrl, {
                 method: 'POST',
-                headers: {
-                  'X-Goog-Upload-Offset': String(offset),
-                  'X-Goog-Upload-Command': isFinal ? 'upload, finalize' : 'upload'
-                },
+                headers: { 'X-Goog-Upload-Offset': String(offset), 'X-Goog-Upload-Command': isFinal ? 'upload, finalize' : 'upload' },
                 body: file.slice(offset, end)
               });
               if (!upRes.ok) throw new Error(`Upload error HTTP ${upRes.status}`);
-              if (isFinal) {
-                const meta = await upRes.json();
-                fileUri = meta.file?.uri || '';
-              }
+              if (isFinal) { const meta = await upRes.json(); fileUri = meta.file?.uri || ''; }
               offset = end;
               setSpProgress(15 + (offset / file.size) * 45, 'Uploading PDF to AI engine...');
             }
 
             setSpProgress(70, 'AI building your CBT paper from PDF...');
             const procData = await apiPost('/api/ai/process-file-uri', {
-              jobId: initData.jobId,
-              fileUri,
-              fileName: file.name,
-              mimeType: file.type || 'application/pdf',
-              mode: document.getElementById('sp-pdf-mode').value,
-              examType,
-              subject,
-              count,
-              pageRange: 'all'
+              jobId: initData.jobId, fileUri, fileName: file.name, mimeType: file.type || 'application/pdf',
+              mode: document.getElementById('sp-pdf-mode').value, examType, subject, count, pageRange: 'all'
             });
             questions = procData.questions || [];
           } else {
@@ -866,18 +913,15 @@
             const data = await apiPost('/api/ai/process-content', {
               sourceType: currentPracticeMode,
               mode: currentPracticeMode === 'photo' ? document.getElementById('sp-photo-mode').value : 'generate',
-              examType,
-              subject,
+              examType, subject,
               topic: document.getElementById('sp-topic-input').value.trim(),
               text: document.getElementById('sp-notes-input').value.trim(),
-              images: spPhotos,
-              count
+              images: spPhotos, count
             });
             questions = data.questions || [];
           }
 
           if (questions.length === 0) throw new Error('No readable questions could be extracted. Try clearer notes or another topic.');
-
           spPhotos = [];
           document.getElementById('sp-photo-status').textContent = 'No photos selected yet.';
           launchInteractivePracticeCbt(questions);
@@ -890,25 +934,16 @@
       });
 
       const launchInteractivePracticeCbt = (questions) => {
-        spQuestions = questions;
-        spAnswers = {};
-        spCurrentIdx = 0;
+        spQuestions = questions; spAnswers = {}; spCurrentIdx = 0;
         spSecondsLeft = Math.max(300, questions.length * 90);
-
-        setupStep.classList.add('hidden');
-        resultStep.classList.add('hidden');
-        playerStep.classList.remove('hidden');
+        setupStep.classList.add('hidden'); resultStep.classList.add('hidden'); playerStep.classList.remove('hidden');
 
         if (spTimerId) clearInterval(spTimerId);
         const timerBadge = document.getElementById('sp-timer-badge');
         const tick = () => {
-          const m = Math.floor(spSecondsLeft / 60);
-          const s = spSecondsLeft % 60;
+          const m = Math.floor(spSecondsLeft / 60), s = spSecondsLeft % 60;
           timerBadge.textContent = `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-          if (spSecondsLeft <= 0) {
-            clearInterval(spTimerId);
-            gradeSelfPracticeCbt();
-          }
+          if (spSecondsLeft <= 0) { clearInterval(spTimerId); gradeSelfPracticeCbt(); }
           spSecondsLeft -= 1;
         };
         tick();
@@ -921,7 +956,6 @@
         if (!q) return;
         document.getElementById('sp-q-counter').textContent = `Q ${spCurrentIdx + 1} / ${spQuestions.length} • ${q.subject}`;
         document.getElementById('sp-q-text').textContent = q.question;
-
         const chosen = spAnswers[spCurrentIdx] || '';
         const stack = document.getElementById('sp-options-stack');
         stack.innerHTML = ['A', 'B', 'C', 'D'].map((k) => `
@@ -930,75 +964,41 @@
             <span>${escapeHtml(q.options?.[k] || '')}</span>
           </button>
         `).join('');
-
         stack.querySelectorAll('[data-sp-opt]').forEach((b) => {
-          b.addEventListener('click', () => {
-            spAnswers[spCurrentIdx] = b.dataset.spOpt;
-            renderSpQuestion();
-          });
+          b.addEventListener('click', () => { spAnswers[spCurrentIdx] = b.dataset.spOpt; renderSpQuestion(); });
         });
       };
 
-      document.getElementById('sp-prev-btn').addEventListener('click', () => {
-        if (spCurrentIdx > 0) { spCurrentIdx -= 1; renderSpQuestion(); }
-      });
-      document.getElementById('sp-next-btn').addEventListener('click', () => {
-        if (spCurrentIdx < spQuestions.length - 1) { spCurrentIdx += 1; renderSpQuestion(); }
-      });
-      document.getElementById('sp-clear-btn').addEventListener('click', () => {
-        delete spAnswers[spCurrentIdx];
-        renderSpQuestion();
-      });
-      document.getElementById('sp-finish-btn').addEventListener('click', () => {
-        if (spTimerId) clearInterval(spTimerId);
-        gradeSelfPracticeCbt();
-      });
+      document.getElementById('sp-prev-btn').addEventListener('click', () => { if (spCurrentIdx > 0) { spCurrentIdx -= 1; renderSpQuestion(); } });
+      document.getElementById('sp-next-btn').addEventListener('click', () => { if (spCurrentIdx < spQuestions.length - 1) { spCurrentIdx += 1; renderSpQuestion(); } });
+      document.getElementById('sp-clear-btn').addEventListener('click', () => { delete spAnswers[spCurrentIdx]; renderSpQuestion(); });
+      document.getElementById('sp-finish-btn').addEventListener('click', () => { if (spTimerId) clearInterval(spTimerId); gradeSelfPracticeCbt(); });
 
       const gradeSelfPracticeCbt = () => {
         const examType = document.getElementById('sp-exam-type').value || 'CUET';
-        const posMarks = examType === 'CUET' ? 5 : 4;
-        const negMarks = 1;
-        let score = 0;
-        let correct = 0;
-        let attempted = 0;
+        const posMarks = examType === 'CUET' ? 5 : 4, negMarks = 1;
+        let score = 0, correct = 0, attempted = 0;
         const topicBreakdown = {};
 
         spQuestions.forEach((q, idx) => {
           const userAns = spAnswers[idx];
-          const topic = q.topic || 'General';
-          const subject = q.subject || 'Physics';
+          const topic = q.topic || 'General', subject = q.subject || 'Physics';
           if (!topicBreakdown[topic]) topicBreakdown[topic] = { correct: 0, attempted: 0, subject };
-
           if (userAns) {
-            attempted += 1;
-            topicBreakdown[topic].attempted += 1;
-            if (userAns === q.correctOption) {
-              score += posMarks;
-              correct += 1;
-              topicBreakdown[topic].correct += 1;
-            } else {
-              score -= negMarks;
-            }
+            attempted += 1; topicBreakdown[topic].attempted += 1;
+            if (userAns === q.correctOption) { score += posMarks; correct += 1; topicBreakdown[topic].correct += 1; }
+            else score -= negMarks;
           }
         });
 
         const maxMarks = spQuestions.length * posMarks;
         const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
         let weakCount = 0;
-        Object.values(topicBreakdown).forEach((st) => {
-          if (st.attempted > 0 && (st.correct / st.attempted) * 100 < 60) weakCount += 1;
-        });
+        Object.values(topicBreakdown).forEach((st) => { if (st.attempted > 0 && (st.correct / st.attempted) * 100 < 60) weakCount += 1; });
 
-        saveSelfPracticeAttempt({
-          date: new Date().toISOString(),
-          score,
-          maxMarks,
-          accuracy: acc,
-          topicBreakdown
-        });
+        saveSelfPracticeAttempt({ date: new Date().toISOString(), score, maxMarks, accuracy: acc, topicBreakdown });
 
-        playerStep.classList.add('hidden');
-        resultStep.classList.remove('hidden');
+        playerStep.classList.add('hidden'); resultStep.classList.remove('hidden');
         document.getElementById('sp-res-score').textContent = `${score}/${maxMarks}`;
         document.getElementById('sp-res-acc').textContent = `${acc}%`;
         document.getElementById('sp-res-weak').textContent = weakCount;
@@ -1010,9 +1010,7 @@
             <div class="glass-card" style="padding:0.85rem;">
               <div class="card-header-row">
                 <strong class="small-text">Q${idx + 1}. ${escapeHtml(q.topic)}</strong>
-                <span class="badge ${isRight ? 'badge-green' : 'badge-danger'}">
-                  You: ${escapeHtml(userAns)} | Correct: ${escapeHtml(q.correctOption)}
-                </span>
+                <span class="badge ${isRight ? 'badge-green' : 'badge-danger'}">You: ${escapeHtml(userAns)} | Correct: ${escapeHtml(q.correctOption)}</span>
               </div>
               <p class="small-text" style="margin-top:0.4rem;">${escapeHtml(q.question)}</p>
               <div class="small-text text-cyan" style="margin-top:0.35rem;">💡 ${escapeHtml(q.explanation || 'Review core concept.')}</div>
@@ -1030,15 +1028,13 @@
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            let w = img.width;
-            let h = img.height;
+            let w = img.width, h = img.height;
             if (w > maxDim || h > maxDim) {
               if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
               else { w = Math.round((w * maxDim) / h); h = maxDim; }
             }
             const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
