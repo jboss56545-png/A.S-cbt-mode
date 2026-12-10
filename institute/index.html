@@ -8,9 +8,192 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/design-system.css" />
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background-color: #040711;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.24), transparent 38%),
+        radial-gradient(circle at 88% 16%, rgba(6, 182, 212, 0.18), transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.14), transparent 45%);
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #F8FAFC; line-height: 1.22; }
+    .hidden { display: none !important; }
+    .text-cyan { color: #22D3EE; }
+    .text-green { color: #34D399; }
+    .text-muted { color: #94A3B8; }
+    .small-text { font-size: 0.83rem; }
+    .mt-md { margin-top: 1rem; }
+    .mt-lg { margin-top: 1.35rem; }
+
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 268px;
+      background: rgba(7, 11, 25, 0.94);
+      border-right: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 1.3rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      flex-shrink: 0;
+    }
+    .sidebar-brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: linear-gradient(135deg, #2563EB, #06B6D4);
+      color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.15rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 22px rgba(6, 182, 212, 0.36); flex-shrink: 0; overflow: hidden;
+    }
+    .brand-badge img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-title { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.02rem; }
+    .brand-sub { display: block; font-size: 0.73rem; color: #94A3B8; }
+
+    .sidebar-nav { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 1.5rem; flex: 1; }
+    .nav-item {
+      width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
+      color: #CBD5E1; padding: 0.76rem 0.95rem; border-radius: 12px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.06); color: #FFFFFF; }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(6, 182, 212, 0.2));
+      border-color: rgba(34, 211, 238, 0.45); color: #FFFFFF;
+    }
+
+    .sidebar-footer { border-top: 1px solid rgba(148, 163, 184, 0.16); padding-top: 0.95rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .user-chip { display: flex; align-items: center; gap: 0.7rem; }
+    .avatar-circle {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(6, 182, 212, 0.2); border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #22D3EE; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem;
+    }
+
+    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      min-height: 68px; padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(4, 7, 17, 0.86); backdrop-filter: blur(16px);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+      position: sticky; top: 0; z-index: 30;
+    }
+    .topbar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
+    .topbar-left h1 { font-size: 1.2rem; }
     .topbar-right { display: flex; align-items: center; gap: 0.55rem; }
+    .content-container { padding: 1.2rem; max-width: 1180px; width: 100%; margin: 0 auto; }
+
+    .glass-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(19, 29, 56, 0.88) 0%, rgba(9, 14, 30, 0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      padding: 1.25rem;
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
+    .kpi-card { display: flex; flex-direction: column; gap: 0.25rem; overflow: hidden; }
+    .kpi-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #3B82F6, #22D3EE);
+    }
+    .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94A3B8; font-weight: 700; }
+    .kpi-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; color: #F8FAFC; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.68rem 1.15rem; border-radius: 11px; font-weight: 700; font-size: 0.88rem;
+      border: 1px solid transparent; cursor: pointer; min-height: 44px;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
+      color: #FFFFFF; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.42);
+    }
+    .btn-secondary { background: rgba(30, 41, 59, 0.9); color: #F8FAFC; border-color: rgba(148, 163, 184, 0.26); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.06); color: #CBD5E1; border-color: rgba(148, 163, 184, 0.18); }
+    .btn-sm { padding: 0.45rem 0.88rem; font-size: 0.81rem; min-height: 36px; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 0.24rem 0.68rem; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; background: rgba(148, 163, 184, 0.18); color: #CBD5E1;
+    }
+    .badge-cyan { background: rgba(6, 182, 212, 0.2); color: #67E8F9; border: 1px solid rgba(34, 211, 238, 0.4); }
+    .badge-green { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-danger { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .card-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .badge-row, .checkbox-group-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+    .responsive-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .list-row-card {
+      background: rgba(8, 13, 28, 0.88); border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 13px; padding: 0.95rem 1.05rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+    }
+
+    .stack-form { display: flex; flex-direction: column; gap: 0.95rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.38rem; }
+    .form-group label { font-size: 0.84rem; font-weight: 600; color: #CBD5E1; }
+    .input-field {
+      width: 100%; background: rgba(4, 7, 17, 0.94); border: 1px solid rgba(148, 163, 184, 0.26);
+      border-radius: 11px; color: #F8FAFC; padding: 0.7rem 0.9rem; font-size: 0.93rem; font-family: inherit; min-height: 45px;
+    }
+    .input-field:focus { outline: none; border-color: #22D3EE; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2); }
+    .color-input { padding: 0.25rem; cursor: pointer; }
+    .select-compact { width: auto; min-width: 150px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+    .inline-form-grid { display: grid; grid-template-columns: 2fr 1fr auto; gap: 0.75rem; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 5, 15, 0.88); backdrop-filter: blur(10px);
+      z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-box { width: 100%; max-width: 460px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
+    .icon-close { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16); color: #F8FAFC; width: 34px; height: 34px; border-radius: 9px; cursor: pointer; }
+    .empty-state {
+      text-align: center; padding: 1.8rem 1rem; color: #94A3B8;
+      background: rgba(8, 13, 28, 0.6); border: 1px dashed rgba(34, 211, 238, 0.3); border-radius: 14px;
+    }
+    .toast-container { position: fixed; top: 1rem; right: 1rem; z-index: 95; display: flex; flex-direction: column; gap: 0.5rem; max-width: 340px; }
+    .toast-item { background: rgba(13, 20, 40, 0.96); border: 1px solid #22D3EE; color: #FFFFFF; padding: 0.82rem 1rem; border-radius: 12px; font-size: 0.87rem; }
+    .toast-item.error { border-color: #EF4444; }
+    .toast-item.success { border-color: #10B981; }
+
+    .mobile-bottom-nav { display: none; }
+    .show-mobile-only { display: none; }
+
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .show-mobile-only { display: inline-flex !important; }
+      .grid-2, .inline-form-grid { grid-template-columns: 1fr; }
+      .content-container { padding-bottom: 5.8rem; }
+      .mobile-bottom-nav {
+        display: flex; position: fixed; bottom: 0.65rem; left: 0.75rem; right: 0.75rem; height: 64px;
+        background: rgba(9, 14, 30, 0.96); border: 1px solid rgba(34, 211, 238, 0.3); border-radius: 18px;
+        backdrop-filter: blur(20px); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78); z-index: 50;
+        justify-content: space-around; align-items: center; padding: 0 0.35rem;
+      }
+      .bottom-nav-item {
+        background: none; border: none; color: #94A3B8; display: flex; flex-direction: column;
+        align-items: center; gap: 0.15rem; font-size: 1.08rem; cursor: pointer;
+        padding: 0.38rem 0.5rem; border-radius: 12px;
+      }
+      .bottom-nav-item span { font-size: 0.7rem; font-weight: 700; }
+      .bottom-nav-item.active { color: #22D3EE; background: rgba(34, 211, 238, 0.14); }
+    }
   </style>
 </head>
 <body class="dashboard-body">
@@ -64,22 +247,22 @@
             <div class="glass-card kpi-card">
               <span class="kpi-label">Students Enrolled</span>
               <strong class="kpi-value" id="kpi-student-usage">0 / 0</strong>
-              <span class="kpi-sub text-cyan" id="kpi-student-remaining">Seats available</span>
+              <span class="small-text text-cyan" id="kpi-student-remaining">Seats available</span>
             </div>
             <div class="glass-card kpi-card">
               <span class="kpi-label">Faculty / Teachers</span>
               <strong class="kpi-value" id="kpi-teacher-usage">0 / 0</strong>
-              <span class="kpi-sub text-muted">Active educators</span>
+              <span class="small-text text-muted">Active educators</span>
             </div>
             <div class="glass-card kpi-card">
               <span class="kpi-label">Active Batches</span>
               <strong class="kpi-value" id="kpi-batch-count">0</strong>
-              <span class="kpi-sub text-muted">Exam cohorts</span>
+              <span class="small-text text-muted">Exam cohorts</span>
             </div>
             <div class="glass-card kpi-card">
               <span class="kpi-label">Published Tests</span>
               <strong class="kpi-value" id="kpi-test-count">0</strong>
-              <span class="kpi-sub text-muted">Across enabled exams</span>
+              <span class="small-text text-muted">Across enabled exams</span>
             </div>
           </div>
 
@@ -226,17 +409,7 @@
     import { apiPost } from '/services/worker-api.js';
     import { signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import {
-      collection,
-      doc,
-      getDoc,
-      getDocs,
-      setDoc,
-      updateDoc,
-      query,
-      where,
-      limit,
-      serverTimestamp,
-      arrayUnion
+      collection, doc, getDoc, getDocs, setDoc, updateDoc, query, where, limit, serverTimestamp, arrayUnion
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
     let currentInstitute = null;
@@ -246,7 +419,6 @@
 
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
-      if (!container) return;
       const toast = document.createElement('div');
       toast.className = `toast-item ${type}`;
       toast.textContent = message;
@@ -266,9 +438,6 @@
       badge.innerHTML = inst.logoUrl
         ? `<img src="${escapeHtml(inst.logoUrl)}" alt="Logo" />`
         : escapeHtml((inst.name || 'I').charAt(0).toUpperCase());
-      if (inst.accentColor) {
-        document.documentElement.style.setProperty('--accent-cyan', inst.accentColor);
-      }
       document.getElementById('enabled-exams-badges').innerHTML = (inst.enabledExams || [])
         .map((ex) => `<span class="badge badge-cyan">${escapeHtml(ex)}</span>`)
         .join('');
@@ -355,28 +524,20 @@
       document.getElementById('institute-recent-results').innerHTML =
         results.length === 0
           ? '<div class="empty-state">No student test submissions yet.</div>'
-          : results
-              .map(
-                (r) => `
+          : results.map((r) => `
               <div class="list-row-card">
-                <div><strong>${escapeHtml(r.studentName)}</strong> <span class="badge badge-cyan">${escapeHtml(r.examType)}</span></div>
+                <div><strong>${escapeHtml(r.studentName)}</strong> <span class="badge badge-cyan" style="margin-left:0.4rem;">${escapeHtml(r.examType)}</span></div>
                 <strong class="text-cyan">${r.score} / ${r.maxMarks}</strong>
-              </div>`
-              )
-              .join('');
+              </div>`).join('');
 
       document.getElementById('batches-list').innerHTML =
         batchesCache.length === 0
           ? '<div class="empty-state">No batches created yet. Create your first batch above.</div>'
-          : batchesCache
-              .map(
-                (b) => `
+          : batchesCache.map((b) => `
               <article class="glass-card">
                 <div class="card-header-row"><h3>${escapeHtml(b.name)}</h3><span class="badge badge-cyan">${escapeHtml(b.examType)}</span></div>
                 <p class="text-muted small-text mt-md">Assigned Teachers: ${(b.teacherIds || []).length}</p>
-              </article>`
-              )
-              .join('');
+              </article>`).join('');
 
       const batchOpts = batchesCache
         .map((b) => `<option value="${b.id}">${escapeHtml(b.name)} (${escapeHtml(b.examType)})</option>`)
@@ -403,8 +564,8 @@
           return `
             <div class="list-row-card">
               <div>
-                <strong>${escapeHtml(m.name)}</strong> <span class="badge badge-cyan">${escapeHtml(m.role)}</span>
-                <div class="text-muted small-text">${escapeHtml(m.email)}${subTag} • Batches: ${escapeHtml(bNames || 'Unassigned')}</div>
+                <strong>${escapeHtml(m.name)}</strong> <span class="badge badge-cyan" style="margin-left:0.4rem;">${escapeHtml(m.role)}</span>
+                <div class="text-muted small-text" style="margin-top:0.2rem;">${escapeHtml(m.email)}${subTag} • Batches: ${escapeHtml(bNames || 'Unassigned')}</div>
               </div>
               <button type="button" class="btn btn-secondary btn-sm" data-assign-uid="${m.uid}" data-assign-name="${escapeHtml(m.name)}" data-assign-role="${m.role}">Assign Batch</button>
             </div>`;
