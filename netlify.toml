@@ -1,0 +1,48 @@
+[build]
+publish = "."
+functions = "netlify/functions"
+​[functions]
+node_bundler = "esbuild"
+included_files = ["netlify/functions/_lib/"]
+​[[redirects]]
+from = "/api/health"
+to = "/.netlify/functions/health"
+status = 200
+​[[redirects]]
+from = "/api/bootstrap-super-admin"
+to = "/.netlify/functions/auth-admin"
+status = 200
+​[[redirects]]
+from = "/api/create-institute"
+to = "/.netlify/functions/auth-admin"
+status = 200
+​[[redirects]]
+from = "/api/provision-member"
+to = "/.netlify/functions/auth-admin"
+status = 200
+​[[redirects]]
+from = "/api/redeem-invite"
+to = "/.netlify/functions/auth-admin"
+status = 200
+​[[redirects]]
+from = "/api/start-attempt"
+to = "/.netlify/functions/exam-engine"
+status = 200
+​[[redirects]]
+from = "/api/submit-attempt"
+to = "/.netlify/functions/exam-engine"
+status = 200
+​[[redirects]]
+from = "/api/ai/*"
+to = "/.netlify/functions/ai-exam-creator"
+status = 200
+​[[redirects]]
+from = "/api/ai-coach"
+to = "/.netlify/functions/ai-coach"
+status = 200
+​[[headers]]
+for = "/*"
+[headers.values]
+X-Frame-Options = "DENY"
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
