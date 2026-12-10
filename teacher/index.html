@@ -8,74 +8,195 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/design-system.css" />
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background-color: #040711;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.24), transparent 38%),
+        radial-gradient(circle at 88% 16%, rgba(6, 182, 212, 0.18), transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.14), transparent 45%);
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #F8FAFC; line-height: 1.22; }
+    .hidden { display: none !important; }
+    .text-cyan { color: #22D3EE; }
+    .text-green { color: #34D399; }
+    .text-muted { color: #94A3B8; }
+    .small-text { font-size: 0.83rem; }
+    .mt-md { margin-top: 1rem; }
+    .mt-lg { margin-top: 1.35rem; }
+
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 268px; background: rgba(7, 11, 25, 0.94); border-right: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 1.3rem 1rem; display: flex; flex-direction: column; justify-content: space-between;
+      position: sticky; top: 0; height: 100vh; flex-shrink: 0;
+    }
+    .sidebar-brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg, #2563EB, #06B6D4);
+      color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.15rem;
+      display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(6, 182, 212, 0.36); flex-shrink: 0;
+    }
+    .brand-title { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.02rem; }
+    .brand-sub { display: block; font-size: 0.73rem; color: #94A3B8; }
+
+    .sidebar-nav { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 1.5rem; flex: 1; }
+    .nav-item {
+      width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
+      color: #CBD5E1; padding: 0.76rem 0.95rem; border-radius: 12px; font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.06); color: #FFFFFF; }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(6, 182, 212, 0.2));
+      border-color: rgba(34, 211, 238, 0.45); color: #FFFFFF;
+    }
+
+    .sidebar-footer { border-top: 1px solid rgba(148, 163, 184, 0.16); padding-top: 0.95rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .user-chip { display: flex; align-items: center; gap: 0.7rem; }
+    .avatar-circle {
+      width: 38px; height: 38px; border-radius: 50%; background: rgba(6, 182, 212, 0.2); border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #22D3EE; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem;
+    }
+
+    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      min-height: 68px; padding: 0.85rem 1.25rem; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(4, 7, 17, 0.86); backdrop-filter: blur(16px);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+      position: sticky; top: 0; z-index: 30;
+    }
+    .topbar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; }
+    .topbar-left h1 { font-size: 1.2rem; }
+    .topbar-right { display: flex; align-items: center; gap: 0.5rem; }
+    .content-container { padding: 1.2rem; max-width: 1180px; width: 100%; margin: 0 auto; }
+
+    .glass-card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(19, 29, 56, 0.88) 0%, rgba(9, 14, 30, 0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 18px; padding: 1.25rem;
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
     .ai-modes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
     .ai-mode-card {
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 16px;
-      padding: 1.15rem 1rem;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
+      background: linear-gradient(165deg, rgba(19, 29, 56, 0.9) 0%, rgba(9, 14, 30, 0.96) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 16px; padding: 1.15rem 1rem;
+      text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 0.3rem;
+      transition: all 0.2s ease;
     }
     .ai-mode-card.active {
-      border-color: var(--accent-cyan);
-      background: linear-gradient(145deg, rgba(37, 99, 235, 0.25), rgba(6, 182, 212, 0.16));
+      border-color: #22D3EE;
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.28), rgba(6, 182, 212, 0.18));
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.22);
     }
-    .ai-mode-icon { font-size: 1.65rem; margin-bottom: 0.2rem; }
-    .ai-mode-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1rem; color: #FFFFFF; }
-    .ai-mode-desc { font-size: 0.8rem; color: var(--text-muted); }
+    .ai-mode-icon { font-size: 1.65rem; }
+    .ai-mode-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1rem; color: #FFFFFF; }
+    .ai-mode-desc { font-size: 0.8rem; color: #94A3B8; }
 
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.68rem 1.15rem; border-radius: 11px; font-weight: 700; font-size: 0.88rem;
+      border: 1px solid transparent; cursor: pointer; min-height: 44px;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
+      color: #FFFFFF; box-shadow: 0 8px 22px rgba(37, 99, 235, 0.42);
+    }
+    .btn-secondary { background: rgba(30, 41, 59, 0.9); color: #F8FAFC; border-color: rgba(148, 163, 184, 0.26); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.06); color: #CBD5E1; border-color: rgba(148, 163, 184, 0.18); }
+    .btn-success { background: linear-gradient(135deg, #10B981, #059669); color: #FFFFFF; }
+    .btn-danger { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.45); }
+    .btn-sm { padding: 0.45rem 0.88rem; font-size: 0.81rem; min-height: 36px; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 0.24rem 0.68rem; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; background: rgba(148, 163, 184, 0.18); color: #CBD5E1;
+    }
+    .badge-cyan { background: rgba(6, 182, 212, 0.2); color: #67E8F9; border: 1px solid rgba(34, 211, 238, 0.4); }
+    .badge-green { background: rgba(16, 185, 129, 0.2); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-amber { background: rgba(245, 158, 11, 0.2); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+    .stack-form { display: flex; flex-direction: column; gap: 0.95rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.38rem; }
+    .form-group label { font-size: 0.84rem; font-weight: 600; color: #CBD5E1; }
+    .input-field {
+      width: 100%; background: rgba(4, 7, 17, 0.94); border: 1px solid rgba(148, 163, 184, 0.26);
+      border-radius: 11px; color: #F8FAFC; padding: 0.7rem 0.9rem; font-size: 0.93rem; font-family: inherit; min-height: 45px;
+    }
     textarea.input-field { min-height: 92px; resize: vertical; }
-    .progress-bar-wrap {
-      width: 100%;
-      height: 12px;
-      background: rgba(148, 163, 184, 0.16);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 0.65rem 0;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #2563EB, #22D3EE);
-      transition: width 0.3s ease;
-    }
-    .photo-preview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 0.75rem;
-      margin-top: 0.75rem;
-    }
-    .photo-thumb-card {
-      background: rgba(8, 13, 28, 0.9);
-      border: 1px solid rgba(34, 211, 238, 0.3);
-      border-radius: 12px;
-      padding: 0.45rem;
-      text-align: center;
-    }
-    .photo-thumb-card img {
-      width: 100%;
-      height: 96px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 0.4rem;
+    .input-field:focus { outline: none; border-color: #22D3EE; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+    .kpi-card { display: flex; flex-direction: column; gap: 0.25rem; }
+    .kpi-label { font-size: 0.75rem; text-transform: uppercase; color: #94A3B8; font-weight: 700; }
+    .kpi-value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.65rem; font-weight: 800; }
+
+    .card-header-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .badge-row, .checkbox-group-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .checkbox-row { display: flex; align-items: center; gap: 0.55rem; font-size: 0.88rem; color: #CBD5E1; cursor: pointer; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+    .responsive-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .list-row-card {
+      background: rgba(8, 13, 28, 0.88); border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 13px; padding: 0.95rem 1.05rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
     }
     .question-builder-card {
-      background: rgba(8, 13, 28, 0.9);
-      border: 1px solid rgba(34, 211, 238, 0.24);
-      border-radius: 14px;
-      padding: 1.05rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
+      background: rgba(8, 13, 28, 0.92); border: 1px solid rgba(34, 211, 238, 0.26);
+      border-radius: 14px; padding: 1.05rem; display: flex; flex-direction: column; gap: 0.8rem;
     }
-    .topbar-right { display: flex; align-items: center; gap: 0.5rem; }
-    .badge-amber { background: rgba(245, 158, 11, 0.2); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .filter-bar { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .filter-bar .input-field:first-child { flex: 1; min-width: 200px; }
+    .select-compact { width: auto; min-width: 150px; }
+
+    .progress-bar-wrap { width: 100%; height: 12px; background: rgba(148, 163, 184, 0.16); border-radius: 999px; overflow: hidden; margin: 0.65rem 0; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563EB, #22D3EE); transition: width 0.3s ease; }
+    .photo-preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+    .photo-thumb-card { background: rgba(8, 13, 28, 0.9); border: 1px solid rgba(34, 211, 238, 0.3); border-radius: 12px; padding: 0.45rem; text-align: center; }
+    .photo-thumb-card img { width: 100%; height: 96px; object-fit: cover; border-radius: 8px; margin-bottom: 0.4rem; }
+
+    .empty-state {
+      text-align: center; padding: 1.8rem 1rem; color: #94A3B8;
+      background: rgba(8, 13, 28, 0.6); border: 1px dashed rgba(34, 211, 238, 0.3); border-radius: 14px;
+    }
+    .toast-container { position: fixed; top: 1rem; right: 1rem; z-index: 95; display: flex; flex-direction: column; gap: 0.5rem; max-width: 340px; }
+    .toast-item { background: rgba(13, 20, 40, 0.96); border: 1px solid #22D3EE; color: #FFFFFF; padding: 0.82rem 1rem; border-radius: 12px; font-size: 0.87rem; }
+    .toast-item.error { border-color: #EF4444; }
+    .toast-item.success { border-color: #10B981; }
+
+    .mobile-bottom-nav { display: none; }
+    .show-mobile-only { display: none; }
+
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .show-mobile-only { display: inline-flex !important; }
+      .grid-2, .grid-3, .kpi-grid { grid-template-columns: 1fr; }
+      .content-container { padding-bottom: 5.8rem; }
+      .mobile-bottom-nav {
+        display: flex; position: fixed; bottom: 0.65rem; left: 0.75rem; right: 0.75rem; height: 64px;
+        background: rgba(9, 14, 30, 0.96); border: 1px solid rgba(34, 211, 238, 0.3); border-radius: 18px;
+        backdrop-filter: blur(20px); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78); z-index: 50;
+        justify-content: space-around; align-items: center; padding: 0 0.35rem;
+      }
+      .bottom-nav-item {
+        background: none; border: none; color: #94A3B8; display: flex; flex-direction: column;
+        align-items: center; gap: 0.15rem; font-size: 1.08rem; cursor: pointer;
+        padding: 0.38rem 0.5rem; border-radius: 12px;
+      }
+      .bottom-nav-item span { font-size: 0.7rem; font-weight: 700; }
+      .bottom-nav-item.active { color: #22D3EE; background: rgba(34, 211, 238, 0.14); }
+    }
   </style>
 </head>
 <body class="dashboard-body">
@@ -368,7 +489,7 @@
               </select>
             </div>
 
-            <div class="kpi-grid mt-md" style="grid-template-columns:repeat(3,1fr);">
+            <div class="kpi-grid mt-md">
               <div class="glass-card kpi-card">
                 <span class="kpi-label">My Conducted Tests</span>
                 <strong class="kpi-value text-cyan" id="kpi-my-tests">0</strong>
@@ -407,17 +528,7 @@
     import { apiPost } from '/services/worker-api.js';
     import { signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
     import {
-      collection,
-      doc,
-      getDoc,
-      getDocs,
-      setDoc,
-      updateDoc,
-      deleteDoc,
-      query,
-      where,
-      limit,
-      serverTimestamp
+      collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, query, where, limit, serverTimestamp
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
     let currentProfile = null;
@@ -457,15 +568,13 @@
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            let w = img.width;
-            let h = img.height;
+            let w = img.width, h = img.height;
             if (w > maxDim || h > maxDim) {
               if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
               else { w = Math.round((w * maxDim) / h); h = maxDim; }
             }
             const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
@@ -491,10 +600,7 @@
       `).join('');
 
       box.querySelectorAll('[data-del-photo]').forEach((b) => {
-        b.addEventListener('click', () => {
-          capturedPhotos.splice(Number(b.dataset.delPhoto), 1);
-          renderPhotoPreviews();
-        });
+        b.addEventListener('click', () => { capturedPhotos.splice(Number(b.dataset.delPhoto), 1); renderPhotoPreviews(); });
       });
       box.querySelectorAll('[data-move-up]').forEach((b) => {
         b.addEventListener('click', () => {
@@ -541,9 +647,7 @@
         card.addEventListener('click', () => {
           const target = card.dataset.aiCard;
           modeCards.forEach((c) => c.classList.toggle('active', c.dataset.aiCard === target));
-          Object.entries(panels).forEach(([k, el]) => {
-            if (el) el.classList.toggle('hidden', k !== target);
-          });
+          Object.entries(panels).forEach(([k, el]) => { if (el) el.classList.toggle('hidden', k !== target); });
         });
       });
 
@@ -586,56 +690,30 @@
             const file = files[fIdx];
             setProgress(10, `File ${fIdx + 1}/${files.length}: Initializing upload (${(file.size / (1024 * 1024)).toFixed(1)} MB)...`);
             const init = await apiPost('/api/ai/init-resumable-upload', {
-              fileName: file.name,
-              mimeType: file.type || 'application/pdf',
-              fileSize: file.size
+              fileName: file.name, mimeType: file.type || 'application/pdf', fileSize: file.size
             });
 
             const CHUNK_SIZE = 8 * 1024 * 1024;
-            let offset = 0;
-            let uploadedFileUri = '';
-
+            let offset = 0, uploadedFileUri = '';
             while (offset < file.size) {
               const end = Math.min(offset + CHUNK_SIZE, file.size);
-              const chunk = file.slice(offset, end);
               const isFinal = end >= file.size;
-              const command = isFinal ? 'upload, finalize' : 'upload';
-
               const uploadRes = await fetch(init.uploadUrl, {
                 method: 'POST',
-                headers: {
-                  'X-Goog-Upload-Offset': String(offset),
-                  'X-Goog-Upload-Command': command
-                },
-                body: chunk
+                headers: { 'X-Goog-Upload-Offset': String(offset), 'X-Goog-Upload-Command': isFinal ? 'upload, finalize' : 'upload' },
+                body: file.slice(offset, end)
               });
-
-              if (!uploadRes.ok) {
-                throw new Error(`Upload interrupted at ${(offset / (1024 * 1024)).toFixed(1)} MB (HTTP ${uploadRes.status}).`);
-              }
-
-              if (isFinal) {
-                const meta = await uploadRes.json();
-                uploadedFileUri = meta.file?.uri || '';
-              }
-
+              if (!uploadRes.ok) throw new Error(`Upload interrupted at ${(offset / (1024 * 1024)).toFixed(1)} MB.`);
+              if (isFinal) { const meta = await uploadRes.json(); uploadedFileUri = meta.file?.uri || ''; }
               offset = end;
-              const uploadPct = 10 + (offset / file.size) * 45;
-              setProgress(uploadPct, `Uploaded ${(offset / (1024 * 1024)).toFixed(1)} / ${(file.size / (1024 * 1024)).toFixed(1)} MB...`);
+              setProgress(10 + (offset / file.size) * 45, `Uploaded ${(offset / (1024 * 1024)).toFixed(1)} / ${(file.size / (1024 * 1024)).toFixed(1)} MB...`);
             }
-
-            if (!uploadedFileUri) throw new Error('PDF upload completed, but file URI was not returned.');
 
             setProgress(68, `AI extracting structured questions from ${file.name}...`);
             const result = await apiPost('/api/ai/process-file-uri', {
-              jobId: init.jobId,
-              fileUri: uploadedFileUri,
-              fileName: file.name,
-              mimeType: file.type || 'application/pdf',
-              mode: document.getElementById('ai-pdf-mode').value,
-              examType: document.getElementById('ai-exam-type').value,
-              subject: document.getElementById('ai-subject').value,
-              count: Number(document.getElementById('ai-count').value),
+              jobId: init.jobId, fileUri: uploadedFileUri, fileName: file.name, mimeType: file.type || 'application/pdf',
+              mode: document.getElementById('ai-pdf-mode').value, examType: document.getElementById('ai-exam-type').value,
+              subject: document.getElementById('ai-subject').value, count: Number(document.getElementById('ai-count').value),
               pageRange: document.getElementById('ai-pdf-pages').value.trim() || 'all'
             });
             totalGenerated += result.count || 0;
@@ -660,13 +738,9 @@
         setProgress(45, 'Generating MCQs from notes...');
         try {
           const res = await apiPost('/api/ai/process-content', {
-            sourceType: 'notes',
-            sourceDocument: 'Pasted Study Notes',
-            mode: 'generate',
-            examType: document.getElementById('ai-exam-type').value,
-            subject: document.getElementById('ai-subject').value,
-            text,
-            count: Number(document.getElementById('ai-count').value)
+            sourceType: 'notes', sourceDocument: 'Pasted Study Notes', mode: 'generate',
+            examType: document.getElementById('ai-exam-type').value, subject: document.getElementById('ai-subject').value,
+            text, count: Number(document.getElementById('ai-count').value)
           });
           setProgress(100, `Generated ${res.count} MCQs from notes!`);
           showToast(`${res.count} questions added to Review Queue!`, 'success');
@@ -698,13 +772,9 @@
         setProgress(50, `Scanning ${capturedPhotos.length} page image(s) with Vision AI...`);
         try {
           const res = await apiPost('/api/ai/process-content', {
-            sourceType: 'photo',
-            sourceDocument: `Scanned Pages (${capturedPhotos.length})`,
-            mode: document.getElementById('ai-photo-mode').value,
-            examType: document.getElementById('ai-exam-type').value,
-            subject: document.getElementById('ai-subject').value,
-            images: capturedPhotos,
-            count: Number(document.getElementById('ai-count').value)
+            sourceType: 'photo', sourceDocument: `Scanned Pages (${capturedPhotos.length})`,
+            mode: document.getElementById('ai-photo-mode').value, examType: document.getElementById('ai-exam-type').value,
+            subject: document.getElementById('ai-subject').value, images: capturedPhotos, count: Number(document.getElementById('ai-count').value)
           });
           setProgress(100, `Extracted ${res.count} questions from photos!`);
           capturedPhotos = [];
@@ -724,12 +794,7 @@
       if (!currentProfile || !currentInstitute) return;
       const qQuery = currentProfile.role === 'institute_owner'
         ? query(collection(db, 'questionBank'), where('instituteId', '==', currentInstitute.id), limit(250))
-        : query(
-            collection(db, 'questionBank'),
-            where('instituteId', '==', currentInstitute.id),
-            where('createdBy', '==', currentProfile.uid),
-            limit(250)
-          );
+        : query(collection(db, 'questionBank'), where('instituteId', '==', currentInstitute.id), where('createdBy', '==', currentProfile.uid), limit(250));
 
       const snap = await getDocs(qQuery);
       bankQuestionsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -753,7 +818,6 @@
           <div class="card-header-row">
             <div class="badge-row">
               <span class="badge badge-cyan">${escapeHtml(q.examType)} • ${escapeHtml(q.subject)} • ${escapeHtml(q.topic)}</span>
-              ${q.sourcePage ? `<span class="badge">Page ${q.sourcePage}</span>` : ''}
               <span class="badge ${q.reviewStatus === 'needs_review' ? 'badge-amber' : 'badge-green'}">
                 ${q.reviewStatus === 'needs_review' ? '⚠️ Flagged: Verify Answer' : 'Ready for Approval'}
               </span>
@@ -805,19 +869,13 @@
           btn.textContent = 'Regenerating...';
           try {
             const res = await apiPost('/api/ai/regenerate-question', {
-              examType: draft.examType,
-              subject: draft.subject,
-              topic: draft.topic,
-              question: draft.question
+              examType: draft.examType, subject: draft.subject, topic: draft.topic, question: draft.question
             });
             if (res.question) {
               await updateDoc(doc(db, 'questionBank', id), {
-                question: res.question.question,
-                options: res.question.options,
-                correctOption: res.question.correctOption,
-                explanation: res.question.explanation,
-                reviewStatus: 'pending',
-                uncertain: false
+                question: res.question.question, options: res.question.options,
+                correctOption: res.question.correctOption, explanation: res.question.explanation,
+                reviewStatus: 'pending', uncertain: false
               });
               showToast('Question regenerated!', 'success');
               await loadQuestionBank();
@@ -841,13 +899,8 @@
 
     document.getElementById('approve-all-review-btn').addEventListener('click', async () => {
       const readyDrafts = bankQuestionsCache.filter((q) => q.reviewStatus === 'pending');
-      if (readyDrafts.length === 0) {
-        showToast('No unflagged drafts ready for bulk approval.', 'warning');
-        return;
-      }
-      for (const d of readyDrafts) {
-        await updateDoc(doc(db, 'questionBank', d.id), { reviewStatus: 'approved' });
-      }
+      if (readyDrafts.length === 0) { showToast('No unflagged drafts ready for bulk approval.', 'warning'); return; }
+      for (const d of readyDrafts) await updateDoc(doc(db, 'questionBank', d.id), { reviewStatus: 'approved' });
       showToast(`Approved ${readyDrafts.length} ready questions into your Question Bank!`, 'success');
       await loadQuestionBank();
     });
@@ -888,27 +941,16 @@
       });
     }
 
-    document.getElementById('bank-search-input')?.addEventListener('input', () => {
-      renderApprovedBank(bankQuestionsCache.filter((q) => q.reviewStatus === 'approved'));
-    });
-    document.getElementById('bank-exam-filter')?.addEventListener('change', () => {
-      renderApprovedBank(bankQuestionsCache.filter((q) => q.reviewStatus === 'approved'));
-    });
+    document.getElementById('bank-search-input')?.addEventListener('input', () => renderApprovedBank(bankQuestionsCache.filter((q) => q.reviewStatus === 'approved')));
+    document.getElementById('bank-exam-filter')?.addEventListener('change', () => renderApprovedBank(bankQuestionsCache.filter((q) => q.reviewStatus === 'approved')));
 
     document.getElementById('use-selected-bank-btn').addEventListener('click', () => {
       const chosen = bankQuestionsCache.filter((q) => selectedBankIds.has(q.id));
       if (chosen.length === 0) { showToast('Select at least 1 question from the bank.', 'error'); return; }
       chosen.forEach((q) => {
         builderQuestions.push({
-          text: q.question,
-          optA: q.options.A,
-          optB: q.options.B,
-          optC: q.options.C,
-          optD: q.options.D,
-          correct: q.correctOption,
-          topic: q.topic,
-          subject: q.subject,
-          explanation: q.explanation || ''
+          text: q.question, optA: q.options.A, optB: q.options.B, optC: q.options.C, optD: q.options.D,
+          correct: q.correctOption, topic: q.topic, subject: q.subject, explanation: q.explanation || ''
         });
       });
       renderBuilderQuestions();
@@ -929,21 +971,11 @@
       try {
         const testsQuery = currentProfile.role === 'institute_owner'
           ? query(collection(db, 'tests'), where('instituteId', '==', currentInstitute.id), limit(100))
-          : query(
-              collection(db, 'tests'),
-              where('instituteId', '==', currentInstitute.id),
-              where('createdBy', '==', currentProfile.uid),
-              limit(100)
-            );
+          : query(collection(db, 'tests'), where('instituteId', '==', currentInstitute.id), where('createdBy', '==', currentProfile.uid), limit(100));
 
         const resultsQuery = currentProfile.role === 'institute_owner'
           ? query(collection(db, 'results'), where('instituteId', '==', currentInstitute.id), limit(250))
-          : query(
-              collection(db, 'results'),
-              where('instituteId', '==', currentInstitute.id),
-              where('teacherId', '==', currentProfile.uid),
-              limit(250)
-            );
+          : query(collection(db, 'results'), where('instituteId', '==', currentInstitute.id), where('teacherId', '==', currentProfile.uid), limit(250));
 
         const [tSnap, rSnap] = await Promise.all([getDocs(testsQuery), getDocs(resultsQuery)]);
         myTestsCache = tSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
@@ -964,17 +996,13 @@
 
     function renderIsolatedTestsAndResults() {
       const selectedTestId = document.getElementById('teacher-test-filter').value;
-      const filteredResults = selectedTestId === 'all'
-        ? myResultsCache
-        : myResultsCache.filter((r) => r.testId === selectedTestId);
-
+      const filteredResults = selectedTestId === 'all' ? myResultsCache : myResultsCache.filter((r) => r.testId === selectedTestId);
       filteredResults.sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
 
       document.getElementById('kpi-my-tests').textContent = myTestsCache.length;
       document.getElementById('kpi-my-submissions').textContent = filteredResults.length;
       const avgAcc = filteredResults.length > 0
-        ? Math.round(filteredResults.reduce((s, r) => s + (Number(r.accuracy) || 0), 0) / filteredResults.length)
-        : 0;
+        ? Math.round(filteredResults.reduce((s, r) => s + (Number(r.accuracy) || 0), 0) / filteredResults.length) : 0;
       document.getElementById('kpi-my-avg-acc').textContent = `${avgAcc}%`;
 
       document.getElementById('teacher-tests-list').innerHTML = myTestsCache.length === 0
@@ -1027,7 +1055,6 @@
             <span class="badge badge-cyan" style="margin-left:0.4rem;">${escapeHtml(r.testTitle)}</span>
             <div class="text-muted small-text">
               Correct: ${r.correctCount} • Wrong: ${r.incorrectCount} • Accuracy: ${Math.round(r.accuracy || 0)}%
-              ${(r.weakTopics || []).length ? ` • Weak: ${escapeHtml(r.weakTopics.slice(0, 2).join(', '))}` : ''}
             </div>
           </div>
           <div style="text-align:right;">
@@ -1144,10 +1171,7 @@
       });
     }
 
-    const handleLogout = async () => {
-      await signOut(auth);
-      window.location.href = '/login.html';
-    };
+    const handleLogout = async () => { await signOut(auth); window.location.href = '/login.html'; };
     document.getElementById('logout-btn').addEventListener('click', handleLogout);
     document.getElementById('mobile-logout-btn').addEventListener('click', handleLogout);
 
@@ -1159,10 +1183,7 @@
       if (!user) { window.location.href = '/login.html'; return; }
       const uSnap = await getDoc(doc(db, 'users', user.uid));
       const profile = uSnap.exists() ? uSnap.data() : null;
-      if (!profile || (profile.role !== 'teacher' && profile.role !== 'institute_owner')) {
-        window.location.href = '/login.html';
-        return;
-      }
+      if (!profile || (profile.role !== 'teacher' && profile.role !== 'institute_owner')) { window.location.href = '/login.html'; return; }
       currentProfile = { uid: user.uid, ...profile };
       const iSnap = await getDoc(doc(db, 'institutes', profile.instituteId));
       currentInstitute = { id: iSnap.id, ...iSnap.data() };
@@ -1170,9 +1191,7 @@
       document.getElementById('inst-brand-name').textContent = currentInstitute.name || 'Faculty Portal';
       document.getElementById('teacher-name-display').textContent = profile.name || 'Teacher';
       const enabled = currentInstitute.enabledExams || ['CUET'];
-      const lockedSubject = profile.role === 'teacher' && profile.assignedSubject && profile.assignedSubject !== 'ALL'
-        ? profile.assignedSubject
-        : '';
+      const lockedSubject = profile.role === 'teacher' && profile.assignedSubject && profile.assignedSubject !== 'ALL' ? profile.assignedSubject : '';
 
       document.getElementById('teacher-exams-badges').innerHTML =
         enabled.map((ex) => `<span class="badge badge-cyan">${escapeHtml(ex)}</span>`).join('') +
@@ -1182,34 +1201,19 @@
         const aiSubSelect = document.getElementById('ai-subject');
         aiSubSelect.innerHTML = `<option value="${escapeHtml(lockedSubject)}">${escapeHtml(lockedSubject)} (Assigned)</option>`;
         aiSubSelect.disabled = true;
-
         const testSubInput = document.getElementById('test-subject');
         testSubInput.value = lockedSubject;
         testSubInput.readOnly = true;
       }
 
       const examLabels = {
-        CUET: 'CUET UG (+5 / -1)',
-        NEET: 'NEET UG (+4 / -1)',
-        JEE: 'JEE Main (+4 / -1)',
-        NDA: 'NDA (+2.5 / -0.83)',
-        CTET: 'CTET (+1 / 0)',
-        PTET: 'PTET (+3 / 0)',
-        UPSC: 'UPSC Prelims (+2 / -0.66)',
-        SCHOOL: 'School / College (+1 / 0)'
+        CUET: 'CUET UG (+5 / -1)', NEET: 'NEET UG (+4 / -1)', JEE: 'JEE Main (+4 / -1)',
+        NDA: 'NDA (+2.5 / -0.83)', CTET: 'CTET (+1 / 0)', PTET: 'PTET (+3 / 0)',
+        UPSC: 'UPSC Prelims (+2 / -0.66)', SCHOOL: 'School / College (+1 / 0)'
       };
       document.getElementById('ai-exam-type').innerHTML = enabled.map((ex) => `<option value="${escapeHtml(ex)}">${escapeHtml(examLabels[ex] || ex)}</option>`).join('');
       document.getElementById('test-exam-type').innerHTML = enabled.map((ex) => `<option value="${escapeHtml(ex)}">${escapeHtml(examLabels[ex] || ex)}</option>`).join('');
       document.getElementById('bank-exam-filter').innerHTML = `<option value="all">All Exams</option>` + enabled.map((ex) => `<option value="${escapeHtml(ex)}">${escapeHtml(ex)}</option>`).join('');
-
-      document.getElementById('test-exam-type').addEventListener('change', (e) => {
-        const val = e.target.value;
-        document.getElementById('test-pos-marks').value = val === 'CUET' ? 5 : 4;
-        document.getElementById('test-neg-marks').value = 1;
-        if (val === 'NEET') document.getElementById('test-duration').value = 200;
-        else if (val === 'JEE') document.getElementById('test-duration').value = 180;
-        else document.getElementById('test-duration').value = 45;
-      });
 
       await Promise.all([loadBatches(), loadQuestionBank(), loadMyTestsAndResults()]);
     });
