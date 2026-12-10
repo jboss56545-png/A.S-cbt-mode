@@ -72,7 +72,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
     .brand-title { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.02rem; }
     .brand-sub { display: block; font-size: 0.74rem; color: var(--text-muted); }
@@ -152,11 +151,7 @@
     .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 700; display: block; }
     .kpi-val { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; font-weight: 800; margin-top: 0.2rem; display: block; }
 
-    .ai-modes-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-    }
+    .ai-modes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
     .ai-mode-card {
       background: rgba(15, 23, 42, 0.92);
       border: 1px solid rgba(148, 163, 184, 0.2);
@@ -164,15 +159,13 @@
       padding: 1.15rem 1rem;
       text-align: left;
       cursor: pointer;
-      transition: all 0.2s ease;
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
     }
-    .ai-mode-card:hover, .ai-mode-card.active {
+    .ai-mode-card.active {
       border-color: var(--accent-cyan);
-      background: linear-gradient(145deg, rgba(37, 99, 235, 0.22), rgba(6, 182, 212, 0.14));
-      transform: translateY(-2px);
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.25), rgba(6, 182, 212, 0.16));
     }
     .ai-mode-icon { font-size: 1.65rem; margin-bottom: 0.2rem; }
     .ai-mode-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1rem; color: #FFFFFF; }
@@ -362,7 +355,7 @@
         gap: 0.12rem;
         font-size: 1rem;
         cursor: pointer;
-        padding: 0.35rem 0.35rem;
+        padding: 0.35rem;
         border-radius: 12px;
       }
       .bottom-nav-item span { font-size: 0.63rem; font-weight: 700; }
@@ -376,7 +369,7 @@
   <div class="app-shell">
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <span class="brand-badge" id="inst-logo-badge">T</span>
+        <span class="brand-badge">T</span>
         <div>
           <span class="brand-title" id="inst-brand-name">Faculty Portal</span>
           <span class="brand-sub">ASVIRO AI + CBT Engine</span>
@@ -444,7 +437,11 @@
             <div class="grid-3">
               <div class="form-group">
                 <label>Exam Category *</label>
-                <select id="ai-exam-type" class="input-field"></select>
+                <select id="ai-exam-type" class="input-field">
+                  <option value="CUET">CUET UG (+5 / -1)</option>
+                  <option value="NEET">NEET UG (+4 / -1)</option>
+                  <option value="JEE">JEE Main (+4 / -1)</option>
+                </select>
               </div>
               <div class="form-group">
                 <label>Subject *</label>
@@ -581,7 +578,11 @@
               <div class="grid-2 mt-md">
                 <div class="form-group">
                   <label>Examination Category *</label>
-                  <select id="test-exam-type" class="input-field" required></select>
+                  <select id="test-exam-type" class="input-field" required>
+                    <option value="CUET">CUET UG (+5 / -1)</option>
+                    <option value="NEET">NEET UG (+4 / -1)</option>
+                    <option value="JEE">JEE Main (+4 / -1)</option>
+                  </select>
                 </div>
                 <div class="form-group">
                   <label>Primary Subject *</label>
@@ -595,7 +596,9 @@
                 </div>
                 <div class="form-group">
                   <label>Assign to Student Batch *</label>
-                  <select id="test-batch" class="input-field" required></select>
+                  <select id="test-batch" class="input-field" required>
+                    <option value="general">All Institute Students (General)</option>
+                  </select>
                 </div>
               </div>
               <div class="grid-3 mt-md">
@@ -738,6 +741,7 @@
     }
 
     async function callWorker(endpoint, payload) {
+      if (!auth.currentUser) throw new Error('Session loading, please wait 2 seconds and retry.');
       const token = await auth.currentUser.getIdToken(true);
       const res = await fetch(`${WORKER_URL}${endpoint}`, {
         method: 'POST',
@@ -762,6 +766,60 @@
       if (label) document.getElementById('ai-job-status-text').textContent = label;
     }
 
+    function compressImageToBase64(file, maxDim, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPhotoPreviews() {
+      const box = document.getElementById('photo-preview-list');
+      box.innerHTML = capturedPhotos.map((p, i) => `
+        <div class="photo-thumb-card">
+          <img src="${p.base64}" alt="Page ${i + 1}" />
+          <div class="small-text">Page ${i + 1}</div>
+          <div class="badge-row" style="justify-content:center;margin-top:0.3rem;">
+            ${i > 0 ? `<button type="button" class="btn btn-ghost btn-sm" data-move-up="${i}">↑</button>` : ''}
+            <button type="button" class="btn btn-danger btn-sm" data-del-photo="${i}">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('[data-del-photo]').forEach((b) => {
+        b.addEventListener('click', () => {
+          capturedPhotos.splice(Number(b.dataset.delPhoto), 1);
+          renderPhotoPreviews();
+        });
+      });
+      box.querySelectorAll('[data-move-up]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const idx = Number(b.dataset.moveUp);
+          [capturedPhotos[idx - 1], capturedPhotos[idx]] = [capturedPhotos[idx], capturedPhotos[idx - 1]];
+          renderPhotoPreviews();
+        });
+      });
+    }
+
     function initNavigation() {
       const navButtons = document.querySelectorAll('[data-view]');
       const views = document.querySelectorAll('.dashboard-view');
@@ -779,54 +837,11 @@
           views.forEach((el) => el.classList.toggle('hidden', el.id !== `view-${v}`));
           navButtons.forEach((b) => b.classList.toggle('active', b.dataset.view === v));
           if (heading && titles[v]) heading.textContent = titles[v];
-          if (v === 'review' || v === 'bank') loadQuestionBank();
-          if (v === 'tests') loadMyTestsAndResults();
+          if ((v === 'review' || v === 'bank') && currentProfile) loadQuestionBank();
+          if (v === 'tests' && currentProfile) loadMyTestsAndResults();
         });
       });
     }
-
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) { window.location.href = '/login.html'; return; }
-      const uSnap = await getDoc(doc(db, 'users', user.uid));
-      const profile = uSnap.exists() ? uSnap.data() : null;
-      if (!profile || (profile.role !== 'teacher' && profile.role !== 'institute_owner')) {
-        window.location.href = '/login.html';
-        return;
-      }
-      currentProfile = { uid: user.uid, ...profile };
-      const iSnap = await getDoc(doc(db, 'institutes', profile.instituteId));
-      currentInstitute = { id: iSnap.id, ...iSnap.data() };
-
-      document.getElementById('inst-brand-name').textContent = currentInstitute.name || 'Faculty Portal';
-      document.getElementById('teacher-name-display').textContent = profile.name || 'Teacher';
-      const enabled = currentInstitute.enabledExams || ['CUET', 'NEET', 'JEE'];
-      document.getElementById('teacher-exams-badges').innerHTML = enabled.map((ex) => `<span class="badge badge-cyan">${escapeHtml(ex)}</span>`).join('');
-      const examLabels = {
-        CUET: 'CUET UG (+5 / -1)',
-        NEET: 'NEET UG (+4 / -1)',
-        JEE: 'JEE Main (+4 / -1)'
-      };
-      document.getElementById('ai-exam-type').innerHTML = enabled.map((ex) => `<option value="${escapeHtml(ex)}">${escapeHtml(examLabels[ex] || ex)}</option>`).join('');
-      document.getElementById('test-exam-type').innerHTML = enabled.map((ex) => `<option value="${escapeHtml(ex)}">${escapeHtml(examLabels[ex] || ex)}</option>`).join('');
-
-      document.getElementById('test-exam-type').addEventListener('change', (e) => {
-        const val = e.target.value;
-        document.getElementById('test-pos-marks').value = val === 'CUET' ? 5 : 4;
-        document.getElementById('test-neg-marks').value = 1;
-        if (val === 'NEET') document.getElementById('test-duration').value = 200;
-        else if (val === 'JEE') document.getElementById('test-duration').value = 180;
-        else document.getElementById('test-duration').value = 45;
-      });
-
-      const handleLogout = async () => {
-        await signOut(auth);
-        window.location.href = '/login.html';
-      };
-      document.getElementById('logout-btn').addEventListener('click', handleLogout);
-      document.getElementById('mobile-logout-btn').addEventListener('click', handleLogout);
-
-      await Promise.all([loadBatches(), loadQuestionBank(), loadMyTestsAndResults()]);
-    });
 
     function setupAiStudio() {
       const modeCards = document.querySelectorAll('[data-ai-card]');
@@ -1011,23 +1026,8 @@
       });
     }
 
-    initNavigation();
-    setupAiStudio();
-    setupBuilder();
-            canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
     async function loadQuestionBank() {
-      // Teacher sees ONLY their own created questions (zero mess across faculty!)
+      if (!currentProfile || !currentInstitute) return;
       const qQuery = currentProfile.role === 'institute_owner'
         ? query(collection(db, 'questionBank'), where('instituteId', '==', currentInstitute.id), limit(250))
         : query(
@@ -1096,7 +1096,7 @@
       });
     }
 
-    document.getElementById('approve-all-review-btn')?.addEventListener('click', async () => {
+    document.getElementById('approve-all-review-btn').addEventListener('click', async () => {
       const drafts = bankQuestionsCache.filter((q) => q.reviewStatus === 'pending' || q.reviewStatus === 'needs_review');
       for (const d of drafts) {
         await updateDoc(doc(db, 'questionBank', d.id), { reviewStatus: 'approved' });
@@ -1133,7 +1133,7 @@
       });
     }
 
-    document.getElementById('use-selected-bank-btn')?.addEventListener('click', () => {
+    document.getElementById('use-selected-bank-btn').addEventListener('click', () => {
       const chosen = bankQuestionsCache.filter((q) => selectedBankIds.has(q.id));
       if (chosen.length === 0) { showToast('Select at least 1 question from the bank.', 'error'); return; }
       chosen.forEach((q) => {
@@ -1162,8 +1162,8 @@
         batches.map((b) => `<option value="${b.id}">${escapeHtml(b.name)} (${escapeHtml(b.examType)})</option>`).join('');
     }
 
-    // STRICTLY ISOLATED: Load ONLY tests created by this teacher & ONLY student results for this teacher's tests
     async function loadMyTestsAndResults() {
+      if (!currentProfile || !currentInstitute) return;
       try {
         const testsQuery = currentProfile.role === 'institute_owner'
           ? query(collection(db, 'tests'), where('instituteId', '==', currentInstitute.id), limit(100))
@@ -1206,7 +1206,6 @@
         ? myResultsCache
         : myResultsCache.filter((r) => r.testId === selectedTestId);
 
-      // Sort highest score first (Rank Leaderboard)
       filteredResults.sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
 
       document.getElementById('kpi-my-tests').textContent = myTestsCache.length;
@@ -1264,8 +1263,8 @@
       `).join('');
     }
 
-    document.getElementById('teacher-test-filter')?.addEventListener('change', renderIsolatedTestsAndResults);
-    document.getElementById('refresh-my-results-btn')?.addEventListener('click', loadMyTestsAndResults);
+    document.getElementById('teacher-test-filter').addEventListener('change', renderIsolatedTestsAndResults);
+    document.getElementById('refresh-my-results-btn').addEventListener('click', loadMyTestsAndResults);
 
     function setupBuilder() {
       document.getElementById('auto-fill-bank-btn').addEventListener('click', () => {
@@ -1359,6 +1358,53 @@
         btn.addEventListener('click', () => { builderQuestions.splice(Number(btn.dataset.rmBq), 1); renderBuilderQuestions(); });
       });
     }
+
+    const handleLogout = async () => {
+      await signOut(auth);
+      window.location.href = '/login.html';
+    };
+    document.getElementById('logout-btn').addEventListener('click', handleLogout);
+    document.getElementById('mobile-logout-btn').addEventListener('click', handleLogout);
+
+    initNavigation();
+    setupAiStudio();
+    setupBuilder();
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) { window.location.href = '/login.html'; return; }
+      const uSnap = await getDoc(doc(db, 'users', user.uid));
+      const profile = uSnap.exists() ? uSnap.data() : null;
+      if (!profile || (profile.role !== 'teacher' && profile.role !== 'institute_owner')) {
+        window.location.href = '/login.html';
+        return;
+      }
+      currentProfile = { uid: user.uid, ...profile };
+      const iSnap = await getDoc(doc(db, 'institutes', profile.instituteId));
+      currentInstitute = { id: iSnap.id, ...iSnap.data() };
+
+      document.getElementById('inst-brand-name').textContent = currentInstitute.name || 'Faculty Portal';
+      document.getElementById('teacher-name-display').textContent = profile.name || 'Teacher';
+      const enabled = currentInstitute.enabledExams || ['CUET', 'NEET', 'JEE'];
+      document.getElementById('teacher-exams-badges').innerHTML = enabled.map((ex) => `<span class="badge badge-cyan">${escapeHtml(ex)}</span>`).join('');
+      const examLabels = {
+        CUET: 'CUET UG (+5 / -1)',
+        NEET: 'NEET UG (+4 / -1)',
+        JEE: 'JEE Main (+4 / -1)'
+      };
+      document.getElementById('ai-exam-type').innerHTML = enabled.map((ex) => `<option value="${escapeHtml(ex)}">${escapeHtml(examLabels[ex] || ex)}</option>`).join('');
+      document.getElementById('test-exam-type').innerHTML = enabled.map((ex) => `<option value="${escapeHtml(ex)}">${escapeHtml(examLabels[ex] || ex)}</option>`).join('');
+
+      document.getElementById('test-exam-type').addEventListener('change', (e) => {
+        const val = e.target.value;
+        document.getElementById('test-pos-marks').value = val === 'CUET' ? 5 : 4;
+        document.getElementById('test-neg-marks').value = 1;
+        if (val === 'NEET') document.getElementById('test-duration').value = 200;
+        else if (val === 'JEE') document.getElementById('test-duration').value = 180;
+        else document.getElementById('test-duration').value = 45;
+      });
+
+      await Promise.all([loadBatches(), loadQuestionBank(), loadMyTestsAndResults()]);
+    });
   </script>
 </body>
 </html>
