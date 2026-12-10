@@ -433,6 +433,74 @@
         </div>
         <div class="topbar-right">
           <button type="button" id="mobile-logout-btn" class="btn btn-ghost btn-sm show-mobile-only">Exit</button>
+        </div>
+      </header>
+
+      <main class="content-container">
+        <!-- 1. ASSIGNED INSTITUTE TESTS -->
+        <section id="view-tests" class="dashboard-view">
+          <div id="student-tests-grid" class="cards-grid"></div>
+        </section>
+
+        <!-- 2. YOUR QUESTION & SELF PRACTICE HUB -->
+        <section id="view-practice" class="dashboard-view hidden">
+          <div class="small-text text-muted" style="text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">SELF PRACTICE</div>
+          <div class="practice-grid-4">
+            <button type="button" class="practice-card-btn" data-open-practice="topic">
+              <span class="practice-card-icon">🧪</span>
+              <span class="practice-card-title">AI Practice</span>
+              <span class="practice-card-sub">Generate custom test</span>
+            </button>
+            <button type="button" class="practice-card-btn" data-open-practice="pdf">
+              <span class="practice-card-icon">📄</span>
+              <span class="practice-card-title">Question Paper</span>
+              <span class="practice-card-sub">Extract from PDF</span>
+            </button>
+            <button type="button" class="practice-card-btn" data-open-practice="notes">
+              <span class="practice-card-icon">📝</span>
+              <span class="practice-card-title">From Notes</span>
+              <span class="practice-card-sub">AI generates MCQs</span>
+            </button>
+            <button type="button" class="practice-card-btn" data-open-practice="photo">
+              <span class="practice-card-icon">📷</span>
+              <span class="practice-card-title">From Photo</span>
+              <span class="practice-card-sub">Extract from image</span>
+            </button>
+          </div>
+
+          <div class="mt-lg">
+            <div class="small-text text-amber" style="font-weight:800;letter-spacing:0.03em;">
+              ⚠️ WEAK TOPICS IN YOUR QUESTIONS (PCB / PCM SUBJECT-WISE)
+            </div>
+            <p class="text-muted small-text" style="margin-top:0.25rem;">
+              Physics, Chemistry, Biology & Maths weak topics are kept strictly separate so PCB/PCM topics never mix.
+            </p>
+            <div class="stream-pills-row">
+              <button type="button" class="stream-pill active" data-stream="ALL">All (PCB + PCM)</button>
+              <button type="button" class="stream-pill" data-stream="PCB">PCB Only</button>
+              <button type="button" class="stream-pill" data-stream="PCM">PCM Only</button>
+            </div>
+            <div id="subject-weak-topics-container" class="mt-md"></div>
+          </div>
+        </section>
+
+        <!-- 3. RESULTS & SCORECARDS -->
+        <section id="view-history" class="dashboard-view hidden">
+          <div class="glass-card">
+            <h3>Completed Tests & Scorecards</h3>
+            <div id="student-results-history" class="responsive-list mt-md"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav">
+    <button type="button" class="bottom-nav-item active" data-view="tests">🖥️<span>Tests</span></button>
+    <button type="button" class="bottom-nav-item" data-view="practice">🧪<span>Practice</span></button>
+    <button type="button" class="bottom-nav-item" data-view="history">🏆<span>Results</span></button>
+  </nav>
+
   <!-- STUDENT SELF-PRACTICE LIVE CBT MODAL -->
   <div id="practice-modal" class="modal-backdrop hidden">
     <div class="modal-box glass-card">
@@ -462,13 +530,6 @@
           <option value="15">15 Questions (20 Mins)</option>
           <option value="20">20 Questions (30 Mins)</option>
         </select>
-          <select id="sp-count" class="input-field">
-            <option value="5">5 Questions (7 Mins)</option>
-            <option value="10" selected>10 Questions (15 Mins)</option>
-            <option value="15">15 Questions (20 Mins)</option>
-            <option value="20">20 Questions (30 Mins)</option>
-          </select>
-        </div>
 
         <div id="sp-topic-box">
           <input type="text" id="sp-topic-input" class="input-field" placeholder="Enter chapter/topic (e.g., Electric Charges and Fields)" />
@@ -1023,6 +1084,12 @@
         });
 
         const maxMarks = spQuestions.length * posMarks;
+        const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+        let weakCount = 0;
+        Object.values(topicBreakdown).forEach((st) => {
+          if (st.attempted > 0 && (st.correct / st.attempted) * 100 < 60) weakCount += 1;
+        });
+
         saveSelfPracticeAttempt({
           date: new Date().toISOString(),
           score,
