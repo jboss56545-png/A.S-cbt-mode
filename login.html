@@ -32,12 +32,9 @@
       justify-content: center;
       padding: 1.25rem;
     }
-    .auth-wrapper {
-      width: 100%;
-      max-width: 440px;
-    }
+    .auth-wrapper { width: 100%; max-width: 440px; }
     .glass-card {
-      background: linear-gradient(180deg, rgba(17, 25, 48, 0.9) 0%, rgba(10, 16, 33, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(17, 25, 48, 0.92) 0%, rgba(10, 16, 33, 0.96) 100%);
       border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 18px;
       padding: 1.45rem;
@@ -66,17 +63,8 @@
       justify-content: center;
       box-shadow: 0 6px 20px rgba(6, 182, 212, 0.35);
     }
-    .brand-title {
-      display: block;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 1.05rem;
-    }
-    .brand-sub {
-      display: block;
-      font-size: 0.75rem;
-      color: #94A3B8;
-    }
+    .brand-title { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.05rem; }
+    .brand-sub { display: block; font-size: 0.75rem; color: #94A3B8; }
     .tab-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -100,26 +88,10 @@
       background: linear-gradient(135deg, #2563EB, #06B6D4);
       color: #FFFFFF;
     }
-    .stack-form {
-      display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-    }
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.38rem;
-    }
-    .form-group label, .label-row label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #CBD5E1;
-    }
-    .label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .stack-form { display: flex; flex-direction: column; gap: 0.95rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.38rem; }
+    .form-group label, .label-row label { font-size: 0.85rem; font-weight: 600; color: #CBD5E1; }
+    .label-row { display: flex; justify-content: space-between; align-items: center; }
     .input-field {
       width: 100%;
       background: rgba(5, 8, 20, 0.92);
@@ -131,11 +103,7 @@
       font-family: inherit;
       min-height: 46px;
     }
-    .input-field:focus {
-      outline: none;
-      border-color: #22D3EE;
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
-    }
+    .input-field:focus { outline: none; border-color: #22D3EE; box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2); }
     .uppercase-input { text-transform: uppercase; }
     .btn {
       display: inline-flex;
@@ -156,14 +124,7 @@
       color: #FFFFFF;
       box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42);
     }
-    .link-btn {
-      background: none;
-      border: none;
-      color: #22D3EE;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
+    .link-btn { background: none; border: none; color: #22D3EE; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
     .info-banner {
       background: rgba(6, 182, 212, 0.12);
       border: 1px solid rgba(34, 211, 238, 0.35);
@@ -210,34 +171,11 @@
       padding: 1rem;
       overflow-y: auto;
     }
-    .modal-box {
-      width: 100%;
-      max-width: 460px;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
-    }
-    .modal-header h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.12rem;
-    }
-    .icon-close {
-      background: rgba(255, 255, 255, 0.12);
-      border: none;
-      color: #F8FAFC;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1rem;
-    }
+    .modal-box { width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .modal-header h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.12rem; }
+    .icon-close { background: rgba(255, 255, 255, 0.12); border: none; color: #F8FAFC; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 1rem; }
   </style>
-  <link rel="stylesheet" href="/assets/css/design-system.css" />
 </head>
 <body class="auth-body">
   <main class="auth-wrapper">
@@ -257,7 +195,6 @@
         <button type="button" class="tab-btn" id="tab-register">Join via Code</button>
       </div>
 
-      <!-- SIGN IN FORM -->
       <form id="login-form" class="stack-form">
         <div class="form-group">
           <label for="login-email">Email Address</label>
@@ -273,7 +210,6 @@
         <button type="submit" id="login-submit-btn" class="btn btn-primary">Sign In to Portal</button>
       </form>
 
-      <!-- ACCESS CODE REGISTRATION FORM -->
       <form id="register-form" class="stack-form hidden">
         <div class="info-banner">
           Enter the Institute Access Code provided by your Institute Owner or Administrator.
@@ -305,7 +241,6 @@
     </div>
   </main>
 
-  <!-- ONE-TIME SUPER ADMIN BOOTSTRAP MODAL -->
   <div id="bootstrap-modal" class="modal-backdrop hidden">
     <div class="modal-box glass-card">
       <div class="modal-header">
@@ -313,7 +248,7 @@
         <button type="button" class="icon-close" id="close-bootstrap-modal">✕</button>
       </div>
       <p class="text-muted small-text" style="margin-bottom: 0.9rem;">
-        Provisions the root ASVIRO Super Admin account using your Cloudflare Worker secret key.
+        Provisions the root ASVIRO Super Admin account using your Netlify <code>BOOTSTRAP_SECRET</code> variable.
       </p>
 
       <div id="boot-status-box" class="status-box hidden"></div>
@@ -321,18 +256,18 @@
       <form id="bootstrap-form" class="stack-form">
         <div class="form-group">
           <label for="boot-name">Super Admin Name</label>
-          <input type="text" id="boot-name" class="input-field" placeholder="Arpit Kushwaha" required />
+          <input type="text" id="boot-name" class="input-field" placeholder="Full Name" required />
         </div>
         <div class="form-group">
           <label for="boot-email">Super Admin Email</label>
-          <input type="email" id="boot-email" class="input-field" placeholder="admin@asviro.in" required />
+          <input type="email" id="boot-email" class="input-field" placeholder="admin@institute.com" required />
         </div>
         <div class="form-group">
           <label for="boot-password">Password (min 8 chars)</label>
           <input type="password" id="boot-password" class="input-field" minlength="8" required />
         </div>
         <div class="form-group">
-          <label for="boot-secret">Cloudflare Worker Bootstrap Secret</label>
+          <label for="boot-secret">Bootstrap Secret</label>
           <input type="password" id="boot-secret" class="input-field" placeholder="Enter BOOTSTRAP_SECRET" required />
         </div>
         <button type="submit" id="boot-submit-btn" class="btn btn-primary">Provision Super Admin</button>
@@ -341,35 +276,16 @@
   </div>
 
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { auth, db } from '/config/firebase-config.js';
+    import { apiPost } from '/services/worker-api.js';
     import {
-      getAuth,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
       updateProfile,
       sendPasswordResetEmail,
       onAuthStateChanged
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-    import {
-      getFirestore,
-      doc,
-      getDoc
-    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-
-    const FIREBASE_CONFIG = {
-      apiKey: 'AIzaSyCC0NeAmO-LG2EKpP5LEdhTM2H-k4CkRec',
-      authDomain: 'as-cbt.firebaseapp.com',
-      projectId: 'as-cbt',
-      storageBucket: 'as-cbt.firebasestorage.app',
-      messagingSenderId: '350548396491',
-      appId: '1:350548396491:web:293b999a999ddd466bce4e'
-    };
-
-    const WORKER_URL = 'https://round-surf-4e95asviro-cbt-worker.jboss56545.workers.dev';
-
-    const app = initializeApp(FIREBASE_CONFIG);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
     function showStatus(boxId, message, type) {
       const box = document.getElementById(boxId);
@@ -386,26 +302,6 @@
       else if (role === 'student') window.location.href = '/student/index.html';
     }
 
-    async function callWorker(endpoint, payload) {
-      const user = auth.currentUser;
-      if (!user) throw new Error('Authentication session not active.');
-      const token = await user.getIdToken(true);
-      const res = await fetch(WORKER_URL + endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + token
-        },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data.error || ('Worker error (' + res.status + ')'));
-      }
-      return data;
-    }
-
-    // Tab switching
     const tabLogin = document.getElementById('tab-login');
     const tabRegister = document.getElementById('tab-register');
     const loginForm = document.getElementById('login-form');
@@ -429,7 +325,6 @@
       document.getElementById('reg-code').value = params.get('code').toUpperCase();
     }
 
-    // Auto-redirect if already signed in with a role
     let busy = false;
     onAuthStateChanged(auth, async (user) => {
       if (!user || busy) return;
@@ -441,7 +336,6 @@
       } catch (_) {}
     });
 
-    // Sign In
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('login-email').value.trim();
@@ -473,7 +367,6 @@
       }
     });
 
-    // Join via Access Code
     registerForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const code = document.getElementById('reg-code').value.trim().toUpperCase();
@@ -499,7 +392,7 @@
           }
         }
 
-        const res = await callWorker('/api/redeem-invite', { code, name });
+        const res = await apiPost('/api/redeem-invite', { code, name });
         await auth.currentUser.getIdToken(true);
         showStatus('main-status-box', 'Joined ' + (res.instituteName || 'institute') + '! Redirecting...', 'success');
         redirectByRole(res.role);
@@ -511,7 +404,6 @@
       }
     });
 
-    // Forgot Password
     document.getElementById('forgot-password-btn').addEventListener('click', async () => {
       const email = document.getElementById('login-email').value.trim();
       if (!email) {
@@ -526,7 +418,6 @@
       }
     });
 
-    // Super Admin Bootstrap Modal
     const bootModal = document.getElementById('bootstrap-modal');
     document.getElementById('open-bootstrap-modal').addEventListener('click', () => {
       bootModal.classList.remove('hidden');
@@ -560,8 +451,8 @@
           }
         }
 
-        showStatus('boot-status-box', 'Step 2/2: Assigning Super Admin privileges via Worker...', '');
-        await callWorker('/api/bootstrap-super-admin', { name, bootstrapSecret });
+        showStatus('boot-status-box', 'Step 2/2: Assigning Super Admin privileges via Netlify Function...', '');
+        await apiPost('/api/bootstrap-super-admin', { name, bootstrapSecret });
         await auth.currentUser.getIdToken(true);
 
         showStatus('boot-status-box', 'Super Admin created! Opening Admin Dashboard...', 'success');
