@@ -1,26 +1,23 @@
-import { auth, WORKER_API_BASE_URL } from '/config/firebase-config.js';
-
-const LIVE_WORKER_URL = 'https://round-surf-4e95asviro-cbt-worker.jboss56545.workers.dev';
+import { auth, API_BASE_URL } from '/config/firebase-config.js';
 
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then((regs) => {
-    regs.forEach((r) => r.unregister());
-  }).catch(() => {});
+  navigator.serviceWorker
+    .getRegistrations()
+    .then((regs) => {
+      regs.forEach((r) => r.unregister());
+    })
+    .catch(() => {});
 }
 
-export async function workerPost(endpoint, body = {}) {
-  const baseUrl =
-    WORKER_API_BASE_URL && WORKER_API_BASE_URL.startsWith('https://')
-      ? WORKER_API_BASE_URL.replace(/\/$/, '')
-      : LIVE_WORKER_URL;
-
+export async function apiPost(endpoint, body = {}) {
   const user = auth.currentUser;
   if (!user) {
     throw new Error('Authentication session expired. Please sign in again.');
   }
 
   const idToken = await user.getIdToken(true);
-  const url = `${baseUrl}${endpoint}`;
+  const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+  const url = `${API_BASE_URL}${cleanEndpoint}`;
 
   let response;
   try {
@@ -41,7 +38,7 @@ export async function workerPost(endpoint, body = {}) {
 
   if (!contentType.includes('application/json')) {
     throw new Error(
-      `Backend returned non-JSON response (HTTP ${response.status}). Verify Worker deployment.`
+      `Backend returned non-JSON response (HTTP ${response.status}). Verify Netlify Functions deployment.`
     );
   }
 
@@ -58,3 +55,5 @@ export async function workerPost(endpoint, body = {}) {
 
   return data;
 }
+
+export const workerPost = apiPost;
